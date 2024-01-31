@@ -1,0 +1,91 @@
+.jcarousel-wrapper {
+    margin: 0px;
+    position: relative;
+    float:right;
+    height: 258px;
+    width: 62px;
+    padding:20px 10px;
+}
+
+/** Carousel **/
+.jcarousel {
+    position: relative;
+    height: 100%;
+    overflow:hidden;
+}
+
+.jcarousel ul {
+    height: 20000em;
+    position: absolute;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.jcarousel li {
+    /*float: left;*/
+    width: 60px;
+    height: 60px;
+    border:1px solid #dddddd;
+    margin:2px 0;
+    
+}
+
+.jcarousel img {
+    display: block;
+    max-width: 100%;
+    height: auto !important;
+}
+
+/** Carousel Controls **/
+.jcarousel-control-prev{
+   top: 0px;
+}
+
+.jcarousel-control-next {
+   bottom: 0px;
+}
+
+
+
+.jcarousel-control-prev,
+.jcarousel-control-next {
+   position: absolute;
+   width: 20px;
+   height: 20px;
+   text-align: center;
+   background: #4E443C;
+   color: #fff;
+   text-decoration: none;
+   text-shadow: 0 0 1px #000;
+   font: 16px/19px Arial, sans-serif;
+   -webkit-border-radius: 20px;
+   -moz-border-radius: 20px;
+   border-radius: 20px;
+   -webkit-box-shadow: 0 0 2px #999;
+   -moz-box-shadow: 0 0 2px #999;
+   box-shadow: 0 0 2px #999;
+}
+a.jcarousel-control-prev:link, a.jcarousel-control-prev:visited,
+a.jcarousel-control-next:link, a.jcarousel-control-next:visited {
+    color: #fff;
+}
+.jcarousel-control-prev {
+    left: 34px;
+}
+
+.jcarousel-control-next {
+   left: 34px;
+}
+
+.jcarousel-control-prev:hover span,
+.jcarousel-control-next:hover span {
+    display: block;
+}
+
+.jcarousel-control-prev.inactive,
+.jcarousel-control-next.inactive {
+    opacity: .5;
+    cursor: default;
+}
+

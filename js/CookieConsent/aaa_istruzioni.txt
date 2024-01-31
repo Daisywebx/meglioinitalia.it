@@ -1,0 +1,47 @@
+COOKIE CONSENT
+-------------
+
+1) copiare cartella \js\CookieConsent 
+
+2) aggiungere in easyAdmin/ASPheader.asp - in fondo a tutto, fuori dai tag ASP
+
+<!--#include virtual="/js/CookieConsent/fncCookieConsent.asp"-->
+
+3) Aprire fncCookieConsent.asp e configurare le righe contrassegnate
+
+******************************************** COOKIES ALDER *********************************************
+
+4) aggiungere in \pagine\stile_inc.asp la seguente riga - dopo tutti i css, fuori dai tag ASP e da tutti gli IF:
+
+<link rel="stylesheet" type="text/css" href="/js/CookieConsent/popupConsent.css">
+
+
+5) aggiungere in \pagine\javascript_inc.asp la seguente riga PRIMA dell'istruzione (fuori da <script> e da tag asp)
+
+$(document).ready(function(){  
+    - oppure -
+$( () => {  
+
+<% If AttivaCookieConsent = "alder" Then CookieConsentPopup() %>
+
+
+
+******************************************** COOKIES IUBENDA *********************************************
+5) inserire lo script di iubenda all'inizio di /pagine/taghead_inc.asp (se presente) oppure alla fine di /pagine/stile_inc.asp (prima di qualsiasi altro script)
+
+
+******************************************** ALDER E IUBENDA *********************************************
+
+ATTENZIONE
+----------
+- disabilitare eventuali popup di cookie pre-esistenti
+
+- Abilitare IF di verifica per:
+    - Pixel di Facebook
+    - Analytics 
+    - Zoopim Chat 
+    - Social condivisione etc.
+    - TrustPilot
+    - ....
+
+

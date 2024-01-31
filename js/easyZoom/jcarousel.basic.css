@@ -1,0 +1,97 @@
+.zoom-container .jcarousel-wrapper {
+    margin: 0px;
+    position: relative;
+    float:right;
+    height: 258px;
+    width: 62px;
+    padding: 26px 10px;
+}
+
+/** Carousel **/
+.zoom-container .jcarousel {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+}
+
+.zoom-container .jcarousel ul {
+    height: 20000em;
+    position: absolute;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.zoom-container .jcarousel li {
+    /*float: left;*/
+    width: 60px;
+    height: 60px;
+    border: 1px solid #dddddd;
+    margin: 2px 0;
+    
+}
+
+.zoom-container .jcarousel img {
+    display: block;
+    max-width: 100%;
+    height: auto !important;
+}
+
+/** Carousel Controls **/
+.zoom-container .jcarousel-control-prev{
+   top: 0px;
+}
+
+.zoom-container .jcarousel-control-next {
+   bottom: 0px;
+}
+
+
+
+.zoom-container .jcarousel-control-prev,
+.zoom-container .jcarousel-control-next {
+   position: absolute;
+   width: 20px;
+   height: 20px;
+   text-align: center;
+   /*background: #4E443C;*/
+   color: #fff;
+   text-decoration: none;
+   text-shadow: 0 0 1px #000;
+   font: 16px/19px Arial, sans-serif;
+   -webkit-border-radius: 20px;
+   -moz-border-radius: 20px;
+   border-radius: 20px;
+   -webkit-box-shadow: 0 0 2px #999;
+   -moz-box-shadow: 0 0 2px #999;
+   box-shadow: 0 0 2px #999;
+}
+.zoom-container a.jcarousel-control-prev:link,.zoom-container  a.jcarousel-control-prev:visited,
+zoom-container a..jcarousel-control-next:link,.zoom-container  a.jcarousel-control-next:visited {
+   color: #fff;
+}
+.zoom-container .jcarousel-control-prev {
+   left: 32px;
+   background-image: url(../../../Pagine/Sfondi/Trg_su.png);
+   background-position: 4px center;
+   background-repeat: no-repeat;
+}
+
+.zoom-container .jcarousel-control-next {
+   left: 32px;
+   background-image: url(../../../Pagine/Sfondi/Trg_giu.png);
+   background-position: 4px center;
+   background-repeat: no-repeat;
+}
+
+.zoom-container .jcarousel-control-prev:hover span,
+.zoom-container .jcarousel-control-next:hover span {
+    display: block;
+}
+
+.zoom-container .jcarousel-control-prev.inactive,
+.zoom-container .jcarousel-control-next.inactive {
+    opacity: 0.7;
+    cursor: default;
+}
+

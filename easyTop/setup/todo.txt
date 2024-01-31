@@ -1,0 +1,19 @@
+inserisce una stringa
+controllo tabella eccezioni (se la parola è presente capitalizzo, altrimenti no)
+salvo la stringa
+
+es.
+
+TABELLA ECCEZIONI:
+DJ
+ACDC
+Oro
+
+Stringa SEO:
+la collana d'oro del dj degli acdc
+
+Sistema vecchio:
+la Collana d'oro del dj degli acdc
+
+Sistema nuovo:
+la Collana d'Oro del DJ degli ACDC

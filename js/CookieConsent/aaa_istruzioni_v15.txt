@@ -1,0 +1,81 @@
+v1.6 - 29/01/2022 DAVIDE, MAURO
+- revisione colore pulsanti e opzioni scelta inattive per default
+v1.5 - 29/01/2022 SILVIA
+- aggiunto pulsante "Rifiuta tutti"
+- aggiunto stile: popup-bottom
+- modificato script iubenda (consenso marketing)
+v1.4 - 24/01/2022 MAURO
+- variabilizzato testo CookiePolicy
+
+v1.3 - 12/01/2022 SILVIA, MAURO
+- procedure generali
+COOKIE CONSENT
+-------------
+********************** COOKIES ALDER **********************
+1) copiare cartella \js\CookieConsent 
+
+2) aggiungere in easyAdmin/ASPheader.asp - in fondo a tutto, fuori dai tag ASP
+
+<!--#include virtual="/js/CookieConsent/fncCookieConsent.asp"-->
+
+3) Aprire fncCookieConsent.asp e configurare le righe contrassegnate
+
+4) aggiungere in \pagine\stile_inc.asp la seguente riga - dopo tutti i css, fuori dai tag ASP e da tutti gli IF:
+
+<link rel="stylesheet" type="text/css" href="/js/CookieConsent/popupConsent.css">
+
+5) aggiungere in \pagine\javascript_inc.asp la seguente riga PRIMA dell'istruzione (fuori da <script> e da tag asp)
+<script>
+	$(document).ready(function(){  
+		- oppure -
+	$( () => {  
+
+<% If AttivaCookieConsent = "alder" Then CookieConsentPopup() %>
+
+
+
+********************** COOKIES IUBENDA **********************
+1) copiare cartella \js\CookieConsent 
+
+2) aggiungere in easyAdmin/ASPheader.asp - in fondo a tutto, fuori dai tag ASP
+
+<!--#include virtual="/easyAdmin/class/aspJSON.asp"--> 
+<!--#include virtual="/js/CookieConsent/fncCookieConsent.asp"-->
+
+3) Aprire fncCookieConsent.asp e configurare le righe contrassegnate
+
+4) inserire lo script di iubenda all'inizio di /pagine/taghead_inc.asp (se presente) oppure alla fine di /pagine/stile_inc.asp (prima di qualsiasi altro script javascript)
+
+
+
+
+ATTENZIONE
+----------
+- disabilitare eventuali popup di cookie pre-esistenti (es. Idrografico)
+
+- Aggiorna testo Coookie Policy 
+
+- Abilitare IF di verifica per:
+    - Pixel di Facebook
+    - Analytics 
+    - Zoopim Chat 
+    - Social condivisione etc.
+    - TrustPilot
+    - ....
+
+'*** CHAT, SOCIAL
+<% If ConsentPreferences = "true" Then %>
+<% End If 'ConsentPreferences %>
+
+'*** ANALYTICS
+<% If ConsentStatistics = "true" Then %>
+<% End If 'ConsentStatistics %>
+
+'*** PIXEL di FACEBOOK, TAG MANAGER
+<% If ConsentMarketing = "true" Then %>
+<% End If 'ConsentMarketing %>
+
+'*** MAPPE
+<% If ConsentGeolocalization = "true" Then %>
+<% End If 'ConsentGeolocalization %>
+

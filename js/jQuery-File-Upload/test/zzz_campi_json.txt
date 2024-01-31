@@ -1,0 +1,48 @@
+{"files": [
+  {
+    "name": "picture1.jpg",
+    "size": 902604,
+    "url": "http:\/\/aldersoft.com\/easyUp\/picture1.jpg",
+    "thumbnailUrl": "http:\/\/example.org\/files\/thumbnail\/picture1.jpg",
+    "deleteUrl": "http:\/\/example.org\/files\/picture1.jpg",
+    "deleteType": "DELETE"
+  },
+  {
+    "name": "picture2.jpg",
+    "size": 841946,
+    "url": "http:\/\/aldersoft.com\/easyUp\/picture2.jpg",
+    "thumbnailUrl": "http:\/\/example.org\/files\/thumbnail\/picture2.jpg",
+    "deleteUrl": "http:\/\/example.org\/files\/picture2.jpg",
+    "deleteType": "DELETE"
+  }
+]}
+
+
+
+To return errors to the UI, just add an error property to the individual file objects:
+
+{"files": [
+  {
+    "name": "picture1.jpg",
+    "size": 902604,
+    "error": "Filetype not allowed"
+  },
+  {
+    "name": "picture2.jpg",
+    "size": 841946,
+    "error": "Filetype not allowed"
+  }
+]}
+
+When removing files using the delete button, the response should be like this:
+
+{"files": [
+  {
+    "picture1.jpg": true
+  },
+  {
+    "picture2.jpg": true
+  }
+]}
+
+Note that the response should always be a JSON object containing a files array even if only one file is uploaded.

@@ -1,0 +1,155 @@
+<p class="text-justify">La presente pagina ha lo scopo di illustrare le tipologie e le finalit&agrave; dei cookie utilizzati su questo sito e di consentirti di manifestare le tue preferenze in merito all&rsquo;uso dei cookie. Tali preferenze verranno registrate in un apposito &ldquo;cookie tecnico di consenso&rdquo;, relativo al browser con cui stai navigando in questo momento, che verr&agrave; aggiornato in base ad eventuali modifiche alle preferenze che volessi esprimere nel tempo.</p>
+<p class="text-justify">Se dovessi accedere al sito con un browser diverso o un altro dispositivo oppure decidessi di cancellare i cookie, sar&agrave; nuovamente necessario esprimere la manifestazione del consenso e verr&agrave; generato un ulteriore cookie tecnico.</p>
+<p class="text-justify">Per ulteriori informazioni in merito all&rsquo;esercizio dei diritti di cui all&rsquo;art. 7 del Codice della Privacy, ti invitiamo a consultare la <a href="/easyUsers/PrivacyPolicy.asp">Privacy Policy</a></p>
+<h4 class="text-justify">Cookie</h4>
+<p class="text-justify">I cookie sono piccoli file di testo che i siti visitati inviano al terminale (computer, tablet, smartphone, notebook) dell&rsquo;utente, dove vengono memorizzati, per poi essere ritrasmessi agli stessi siti alla visita successiva. Sono usati per eseguire autenticazioni informatiche, monitoraggio di sessioni e memorizzazione di informazioni varie.</p>
+<ul>
+  <li>Alcuni cookie sono necessari alla corretta erogazione del sito<strong>: la loro inibizione potrebbe compromettere alcune funzionalit&agrave; del sito</strong>. Per questi non &egrave; necessario esprimere il consenso.</li>
+  <li>Alcuni cookie consentono una fruizione personalizzata del sito, ad esempio la lingua preferita o la regione geografica di appartenenza. Questi cookie sono mirati alla fruizione di specifici servizi e <strong> non sono comunicati a terzi </strong></li>
+  <li>Altri cookie sono invece mirati alla profilazione delle tue preferenze: potresti trovare su questo sito inserzioni pubblicitarie, pubblicate direttamente o tramite terzi, corrispondenti ai tuoi interessi, dedotti sulla base delle tue attivit&agrave; online e delle tue abitudini di navigazione.</li>
+</ul>
+<p class="text-justify">Di default quasi tutti i browser web sono impostati per accettare automaticamente i cookie. I visitatori/utenti possono comunque modificare la configurazione predefinita, come meglio illustrato pi&ugrave; sotto in questa stessa Policy.</p>
+<h4>Tipologie di cookie</h4>
+<ul>
+  <li class="text-justify"><strong>cookie persistenti</strong>: questi cookie rimangono memorizzati fino ad un massimo di sei mesi sul dispositivo dell&rsquo;utente/visitatore o sino alla cancellazione dei cookie nel browser.</li>
+  <li class="text-justify"><strong class="text-justify">cookie di sessione</strong>: questi cookie svaniscono con la chiusura del browser.</li>
+  <li class="text-justify"><strong class="text-justify">cookie di prima parte</strong>: possono essere sia persistenti sia di sessione; sono gestiti direttamente dal proprietario e/o responsabile del sito e vengono utilizzati, ad esempio, per garantirne il funzionamento tecnico (i cosiddetti &ldquo;cookie tecnici&rdquo;) o tenere traccia di preferenze espresse in merito all&rsquo;uso del sito stesso.</li>
+  <li class="text-justify"><strong class="text-justify">cookie di terza parte</strong>: anch&rsquo;essi possono essere sia persistenti sia di sessione; sono generati e gestiti da responsabili estranei al sito visitato dall&rsquo;utente e vengono utilizzati, ad esempio, per conoscere il numero di pagine visitate all&rsquo;interno del sito stesso (i cosiddetti &ldquo;cookie statistici&rdquo; o &ldquo;cookie analytics&rdquo;) oppure per pubblicare contenuto o pubblicit&agrave; sul sito che si sta visitando.</li>
+</ul>
+<h4 class="text-justify"><br />
+  Principali finalit&agrave; dei cookie</h4>
+<ul>
+  <li><strong>cookie tecnici</strong> sono indispensabili per la navigazione della pagina, l&rsquo;accesso alle aree protette del sito e l&rsquo;erogazione dei servizi previsti dal sito. <span style="color:#e74c3c;">Il sito web non pu&ograve; funzionare correttamente senza questi cookie.</span></li>
+  <li><strong>cookie per interazioni e servizi </strong>ti permettono di accedere a determinate risorse e contenuti, quali ad esempio condivisioni sui social network, mappe interattive, video o live chat. Possono essere forniti da terze parti e impostare cookie esterni.</li>
+  <li>
+    <p><strong>cookie statistici </strong>aiutano a capire come gli utenti interagiscono con il sito raccogliendo e trasmettendo informazioni in forma anonima.</p>
+  </li>
+  <li>
+    <p><strong>cookie per il marketing </strong>vengono utilizzati per monitorare gli utenti nei siti web. L&rsquo;intento &egrave; quello di visualizzare annunci pertinenti e coinvolgenti per il singolo utente.</p>
+  </li>
+</ul>
+<h4><br />
+  Gestione dei cookie di prima parte</h4>
+<div class="panel panel-default">
+  <div class="panel-body">Su questo sito vengono usati esclusivamente cookie tecnici finalizzati alle attivit&agrave; strettamente necessarie al funzionamento del sito:
+    <ul>
+      <li class="text-justify">per consentire la navigazione dell&rsquo;utente ed abilitarne alcune funzionalit&agrave;</li>
+      <li class="text-justify">per mantenere sotto controllo i livelli di performance del sito</li>
+      <li class="text-justify">per consentire agli utenti di fruire dei servizi da autenticato (es. authentication cookie)</li>
+      <li class="text-justify">per migliorarne la customer experience e memorizzare le scelte del visitatore (es. la lingua o le pagine viste)</li>
+    </ul>
+  </div>
+</div>
+<h4>Gestione dei cookie di terza parte</h4>
+<ol>
+  <li>Il sito pu&ograve; utilizzare cookie di terze parti con <strong>scopi statistici</strong>, ad esempio, per conoscere il numero di pagine viste e il numero di utenti unici (es. Google Analytics) o per<strong> funzioni aggiuntive</strong>, come ad esempio le mappe (Google Maps).</li>
+  <li>E&rsquo; previsto l&rsquo;utilizzo di cookie dei <strong>Social Network</strong> pi&ugrave; diffusi.</li>
+  <li>Inoltre, il sito pu&ograve; utilizzare cookie anonimi di terze parti anche al fine di <strong>mostrare pubblicit&agrave; in modalit&agrave; dinamica </strong>ed evoluta ovvero messaggi pubblicitari basati sulle scelte di navigazione effettuate dagli utenti anche su altri siti estranei a questo.</li>
+</ol>
+<p class="text-justify evidword">Si precisa che <%= ucase(CDSN) %>&nbsp; non ha accesso n&eacute; pu&ograve; controllare le informazioni che potrebbero raccogliere le terze parti attraverso i loro cookie.</p>
+<p class="text-justify">Puoi consultare l&rsquo;Informativa privacy ed esprimere le tue preferenze in merito ai cookie delle terze parti presenti su questo sito, collegandoti direttamente ai loro siti, elencati pi&ugrave; sotto.</p>
+<hr />
+<h4>Protezione dallo SPAM</h4>
+<p style="text-align: justify;">Questo tipo di servizi analizza il traffico di questo Sito Web, potenzialmente contenente Dati Personali degli Utenti, al fine di filtrarlo da parti di traffico, messaggi e contenuti riconosciuti come SPAM.<br />
+  <strong>Google</strong> <strong>reCAPTCHA</strong> (Google Ireland Limited)<br />
+  Google reCAPTCHA &egrave; un servizio di protezione dallo SPAM fornito da Google Inc.<br />
+  Dati Personali trattati: Cookie e Dati di utilizzo.<br />
+  Luogo del trattamento: Irlanda &ndash; <a href="https://policies.google.com/privacy" target="_blank">Privacy Policy</a>.</p>
+<hr />
+<h4 style="text-align: justify;">Statistica</h4>
+<p><strong>Google Analytics</strong> (Google Ireland Limited)<br />
+  Google Analytics &egrave; un servizio di analisi web fornito da Google Inc. (&ldquo;Google&rdquo;). Google utilizza i Dati Personali raccolti allo scopo di tracciare ed esaminare l&rsquo;utilizzo di questo Sito Web, compilare report e condividerli con gli altri servizi sviluppati da Google.<br />
+  Google potrebbe utilizzare i Dati Personali per contestualizzare e personalizzare gli annunci del proprio network pubblicitario.<br />
+  Dati Personali trattati: Cookie e Dati di utilizzo.<br />
+  Luogo del trattamento: Irlanda &ndash; <a href="https://policies.google.com/privacy" target="_blank">Privacy Policy</a>.</p>
+<p><strong>Google Tag Manager (</strong>Google Ireland Limited)<br />
+  Google Tag Manager &egrave; un servizio di statistica fornito da Google Inc.<br />
+  Dati Personali trattati: Cookie e Dati di utilizzo.<br />
+  Luogo del trattamento: Irlanda &ndash; <a href="https://policies.google.com/privacy" target="_blank">Privacy Policy</a>.</p>
+<p><strong>Monitoraggio conversioni di Facebook Ads</strong> (pixel di Facebook) (Facebook, Inc.)<br />
+  Il monitoraggio conversioni di Facebook Ads (pixel di Facebook) &egrave; un servizio di statistiche fornito da Facebook, Inc. che collega i dati provenienti dal network di annunci Facebook con le azioni compiute all&rsquo;interno di questo Sito Web. Il pixel di Facebook monitora le conversioni che possono essere attribuite alle inserzioni di Facebook, Instagram e Audience Network.<br />
+  Dati Personali trattati: Cookie e Dati di utilizzo.<br />
+  Luogo del trattamento: USA &ndash; <a href="https://www.facebook.com/about/privacy/" target="_blank">Privacy Policy</a>.</p>
+<p><strong>Monitoraggio conversioni di Google Ads</strong> (Google Ireland Limited)<br />
+  Il monitoraggio conversioni di Google Ads &egrave; un servizio di statistiche fornito da Google Ireland Limited che collega i dati provenienti dal network di annunci Google Ads con le azioni compiute all&rsquo;interno di questo Sito Web.<br />
+  Dati Personali trattati: Cookie e Dati di utilizzo.<br />
+  Luogo del trattamento: Irlanda &ndash; <a href="https://policies.google.com/privacy" target="_blank">Privacy Policy.</a></p>
+<hr />
+<h4>Interazione con social network e piattaforme esterne</h4>
+<p><strong>Pulsante e widget di PayPal</strong> (Paypal)<br />
+  Il pulsante e widget di PayPal sono servizi di interazione con la piattaforma PayPal, forniti da PayPal Inc.<br />
+  Dati Personali trattati: Cookie e Dati di utilizzo.<br />
+  Luogo del trattamento: Consulta la privacy policy di Paypal &ndash; <a href="https://www.paypal.com/cgi-bin/webscr?cmd=p/gen/ua/policy_privacy-outside" target="_blank">Privacy Policy</a>.</p>
+<p><strong>Pulsante e widget sociali di Linkedin</strong> (LinkedIn Corporation)<br />
+  Il pulsante e i widget sociali di LinkedIn sono servizi di interazione con il social network Linkedin, forniti da LinkedIn Corporation.<br />
+  Dati Personali trattati: Cookie e Dati di utilizzo.<br />
+  Luogo del trattamento: USA &ndash; <a href="https://www.linkedin.com/legal/privacy-policy" target="_blank">Privacy Policy</a>.</p>
+<p><strong>Pulsante Mi Piace e widget sociali di Facebook </strong>(Facebook, Inc.)<br />
+  Il pulsante &ldquo;Mi Piace&rdquo; e i widget sociali di Facebook sono servizi di interazione con il social network Facebook, forniti da Facebook, Inc.<br />
+  Dati Personali trattati: Cookie e Dati di utilizzo.<br />
+  Luogo del trattamento: USA &ndash; <a href="https://www.facebook.com/privacy/explanation" target="_blank">Privacy Policy</a>.</p>
+<p><strong>Pulsante Tweet e widget sociali di Twitter </strong>(Twitter, Inc.)<br />
+  Il pulsante Tweet e i widget sociali di Twitter sono servizi di interazione con il social network Twitter, forniti da Twitter, Inc.<br />
+  Dati Personali trattati: Cookie e Dati di utilizzo.<br />
+  Luogo del trattamento: USA &ndash;<a href="https://twitter.com/privacy" target="_blank"> Privacy Policy.</a></p>
+<hr />
+<h4>Visualizzazione di contenuti da piattaforme esterne</h4>
+<p><strong>Widget Google Maps</strong> (Google Ireland Limited)<br />
+  Google Maps &egrave; un servizio di visualizzazione di mappe gestito da Google Inc. che permette a questo Sito Web di integrare tali contenuti all&rsquo;interno delle proprie pagine.<br />
+  Dati Personali trattati: Cookie e Dati di utilizzo.<br />
+  Luogo del trattamento: Irlanda &ndash; <a href="https://policies.google.com/privacy" target="_blank">Privacy Policy</a>.</p>
+<p><strong>Widget Video YouTube</strong> (Google Ireland Limited)<br />
+  YouTube &egrave; un servizio di visualizzazione di contenuti video gestito da Google Inc. che permette a questo Sito Web di integrare tali contenuti all&rsquo;interno delle proprie pagine.<br />
+  Dati Personali trattati: Cookie e Dati di utilizzo.<br />
+  Luogo del trattamento: Irlanda &ndash; <a href="https://policies.google.com/privacy" target="_blank">Privacy Policy</a>.</p>
+<p><strong>Video Vimeo</strong> (Vimeo, LLC)<br />
+  Vimeo &egrave; un servizio di visualizzazione di contenuti video gestito da Vimeo, LLC che permette a questo Sito Web di integrare tali contenuti all&rsquo;interno delle proprie pagine.<br />
+  Dati Personali trattati: Cookie e Dati di utilizzo.<br />
+  Luogo del trattamento: USA &ndash; <a href="https://vimeo.com/privacy" target="_blank">Privacy Policy</a>.</p>
+<hr />
+<p>Alcuni cookie vengono installati sul sito del proprietario o responsabile anche indipendentemente da accordi diretti con le terze parti (per esempio tramite altri siti che gestiscono la vendita di spazi pubblicitari); per una gestione agevole dei cookie di terze parti suggeriamo di fare riferimento al sito di <a href="http://www.youronlinechoices.com/ch-it" target="_blank">Your Online Choices</a>. Tale sito consente, infatti, di scoprire quali cookie sono attivi sul proprio computer nel rispetto di quanto prescritto da <a href="http://www.networkadvertising.org/choices/" target="_blank">Network Advertising Initiative</a>.</p>
+<p class="text-justify">Per disabilitare i cookie di terze parti collegati a <a href="http://www.youronlinechoices.com/it/le-tue-scelte" target="_blank">questo sito</a>.<br />
+  Per disabilitare i cookie di Google Analytics collegati a <a href="https://tools.google.com/dlpage/gaoptout" target="_blank">questo sito</a>.</p>
+<h4>Gestione dei cookie tramite browser</h4>
+<p class="text-justify">E&rsquo; possibile rimuovere i cookie esistenti e bloccare l&rsquo;installazione di nuovi cookie anche mediante le impostazioni del browser. Se gli utenti/visitatori vogliono decidere di volta in volta se accettare o meno i cookie, possono anche configurare il proprio browser affinch&eacute; generi un avviso ogni volta che viene salvato un cookie.</p>
+<p class="text-justify">I browser pi&ugrave; diffusi prevedono la possibilit&agrave; di bloccare esclusivamente i cookie di terze parti, accettando solo quelli propri del sito. La procedura per la gestione dei cookie &egrave; diversa per ciascun browser. Si riportano di seguito le istruzioni per i browser pi&ugrave; diffusi.</p>
+<p><strong>Google Chrome </strong></p>
+<ul>
+  <li><a href="http://www.google.it/intl/it/policies/technologies/managing/">Gestire i cookie</a> tramite le impostazioni di questo browser.</li>
+  <li><a href="https://support.google.com/chrome/answer/95464?hl=it">Attivare la modalit&agrave; di navigazione in incognito</a>.</li>
+  <li><a href="https://support.google.com/chrome/answer/95647?hl=it">Eliminare i cookie</a>, bloccarli eventualmente anche in modo selettivo, ricevere alert sulle tue impostazioni relative ai cookie.</li>
+</ul>
+<p><strong>Internet Explorer</strong></p>
+<ul>
+  <li><a href="http://windows.microsoft.com/it-it/internet-explorer/delete-manage-cookies#ie=ie-11-win-7">Gestire i cookie, eliminarli, bloccarli, selezionarli</a> tramite le impostazioni di questo browser.</li>
+</ul>
+<p><strong>Firefox</strong></p>
+<ul>
+  <li><a href="https://support.mozilla.org/it/kb/Gestione%20dei%20cookie">Gestire i cookie</a> tramite le impostazioni di questo browser.</li>
+  <li><a href="https://support.mozilla.org/it/kb/Impostazioni%20di%20Firefox%20-%20pannello%20Privacy">Gestire il pannello delle impostazioni privacy</a> e inibire il tracciamento delle tue attivit&agrave; in rete.</li>
+  <li><a href="https://support.mozilla.org/it/kb/Attivare%20e%20disattivare%20i%20cookie">Attivare e disattivare i cookie</a>.</li>
+  <li><a href="https://support.mozilla.org/it/kb/Eliminare%20i%20cookie">Eliminare i cookie</a>.</li>
+  <li><a href="https://support.mozilla.org/it/kb/Bloccare%20i%20cookie">Bloccare i cookie</a>.</li>
+  <li><a href="https://support.mozilla.org/it/kb/Disattivare%20i%20cookie%20di%20terze%20parti">Disattivare solo i cookie di terza parte</a>.</li>
+</ul>
+<p><strong>Safari</strong></p>
+<ul>
+  <li><a href="http://supporto.teletu.it/assistenza-tecnica/configurazioni/browser-internet/safari/gestione-cookies/">Gestire i cookie</a> tramite le impostazioni di questo browser.</li>
+</ul>
+<p><strong>Opera</strong></p>
+<ul>
+  <li><a href="http://help.opera.com/Windows/10.00/it/cookies.html">Gestire i cookie</a> tramite le impostazioni di questo browser.</li>
+</ul>
+<hr />
+<h4>Modifiche alla Cookie Policy</h4>
+<p class="text-justify">La presente Cookie Policy pu&ograve; subire modifiche nel tempo &ndash; anche connesse all&rsquo;eventuale entrata in vigore di nuove normative di settore, all&rsquo;aggiornamento o erogazione di nuovi servizi ovvero ad intervenute innovazioni tecnologiche &ndash; per cui ti invitiamo a consultare periodicamente questa pagina.</p>
+<p class="text-justify">Ultimo aggiornamento <strong>11/01/2022</strong></p>
+<p>&nbsp;</p>
+<% If AttivaCookieConsent = "alder"  Then %>
+<div class="jumbotron mt-5"><span class="lead">Aggiorna preferenze Cookie</span>
+  <div class="float-end">
+    <button type="button" class="btn btn-primary" onClick="goToURL('parent','/js/CookieConsent/CookieUpdate.asp');return false">Clicca qui</button>
+  </div>
+</div>
+<% End If %>
+
