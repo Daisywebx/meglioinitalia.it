@@ -31,6 +31,10 @@
             .trim();
     }
 
+    function escapeRegExp(str) {
+        return String(str).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
     function showPromptError(msg) {
         const box = byId('prompt-error');
         if (!box) return;
@@ -88,6 +92,99 @@
         return presenti.filter(function (regionName) {
             return regionName !== currentRegion;
         });
+    }
+
+    function findPromptTargetRegion(prompt) {
+        const normPrompt = normalizeText(prompt);
+        const currentSlug = String(App.config.regionSlug || '');
+        const localitaRegioni = App.config.localitaRegioni || {};
+        const regioniLabels = App.config.regioniLabels || {};
+        const matches = [];
+
+        Object.keys(localitaRegioni).forEach(function (placeName) {
+            const normPlace = normalizeText(placeName);
+            const targetSlug = String(localitaRegioni[placeName] || '');
+
+            if (!normPlace || !targetSlug || targetSlug === currentSlug) return;
+
+            const re = new RegExp('(^|[^a-z0-9])' + escapeRegExp(normPlace) + '([^a-z0-9]|$)', 'i');
+            if (re.test(normPrompt)) {
+                matches.push({
+                    placeName: placeName,
+                    targetSlug: targetSlug,
+                    targetName: regioniLabels[targetSlug] || targetSlug,
+                    len: normPlace.length
+                });
+            }
+        });
+
+        matches.sort(function (a, b) {
+            return b.len - a.len;
+        });
+
+        return matches[0] || null;
+    }
+
+    function switchRegionForPrompt(prompt) {
+        const target = findPromptTargetRegion(prompt);
+
+        if (!target) return false;
+
+        try {
+            sessionStorage.setItem('mii_pending_prompt', prompt);
+            sessionStorage.setItem('mii_pending_region_notice', 'Ricerca spostata su ' + target.targetName + ' per "' + target.placeName + '".');
+            sessionStorage.setItem('mii_pending_autorun', '1');
+        } catch (e) {
+            // Se sessionStorage non e disponibile, il redirect resta comunque corretto.
+        }
+
+        const url = new URL(window.location.href);
+        url.searchParams.set('r', target.targetSlug);
+        window.location.href = url.toString();
+        return true;
+    }
+
+    function restorePendingPrompt() {
+        let prompt = '';
+        let notice = '';
+        let autorun = '';
+
+        try {
+            prompt = sessionStorage.getItem('mii_pending_prompt') || '';
+            notice = sessionStorage.getItem('mii_pending_region_notice') || '';
+            autorun = sessionStorage.getItem('mii_pending_autorun') || '';
+            sessionStorage.removeItem('mii_pending_prompt');
+            sessionStorage.removeItem('mii_pending_region_notice');
+            sessionStorage.removeItem('mii_pending_autorun');
+        } catch (e) {
+            return;
+        }
+
+        if (prompt) {
+            fillPrompt(prompt);
+        }
+
+        if (notice) {
+            const help = byId('prompt-help');
+            if (help) help.textContent = notice;
+        }
+
+        if (prompt && autorun === '1') {
+            runSearchWhenMapReady(0);
+        }
+    }
+
+    function runSearchWhenMapReady(attempt) {
+        if (App.map) {
+            handleSearch();
+            return;
+        }
+
+        if (attempt >= 30) return;
+
+        setTimeout(function () {
+            runSearchWhenMapReady(attempt + 1);
+        }, 150);
     }
 
     function validatePrompt(prompt) {
@@ -230,6 +327,10 @@
             return;
         }
 
+        if (switchRegionForPrompt(prompt)) {
+            return;
+        }
+
         hidePromptError();
 
         btn.disabled = true;
@@ -238,7 +339,10 @@
         try {
             const response = await fetch(App.config.apiUrl || 'api-mappa.php', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-Token': App.config.csrfToken || ''
+                },
                 body: JSON.stringify({
                     prompt: prompt,
                     regione: App.config.regione || ''
@@ -319,5 +423,6 @@
 
     window.addEventListener('DOMContentLoaded', function () {
         bindUi();
+        restorePendingPrompt();
     });
 })();

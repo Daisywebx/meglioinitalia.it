@@ -1,6 +1,10 @@
 <?php
 declare(strict_types=1);
 
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
 header('Content-Type: application/json; charset=utf-8');
 
 // =====================================================
@@ -8,19 +12,132 @@ header('Content-Type: application/json; charset=utf-8');
 // =====================================================
 require_once __DIR__ . '/config/config.php';
 
+const MII_MAPS_PROMPT_MAX_CHARS = 800;
+const MII_MAPS_RAW_BODY_MAX_BYTES = 20000;
+const MII_MAPS_RATE_WINDOW_SECONDS = 600;
+const MII_MAPS_RATE_LIMIT_IP = 10;
+const MII_MAPS_RATE_LIMIT_SESSION = 6;
+
+function mapsJsonError(int $statusCode, string $message, array $extra = []): void
+{
+    http_response_code($statusCode);
+    echo json_encode(array_merge(['error' => $message], $extra), JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
+    exit;
+}
+
+function mapsStringLength(string $value): int
+{
+    return function_exists('mb_strlen') ? mb_strlen($value, 'UTF-8') : strlen($value);
+}
+
+function mapsClientIp(): string
+{
+    return (string)($_SERVER['REMOTE_ADDR'] ?? 'unknown');
+}
+
+function mapsRateLimitDir(): string
+{
+    return rtrim(sys_get_temp_dir(), DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR . 'meglioinitalia-maps-rate-limit';
+}
+
+function mapsEnforceRateLimit(string $scope, string $identifier, int $limit, int $windowSeconds): void
+{
+    $dir = mapsRateLimitDir();
+
+    if (!is_dir($dir) && !mkdir($dir, 0755, true) && !is_dir($dir)) {
+        mapsJsonError(503, 'Rate limit non disponibile');
+    }
+
+    $file = $dir . '/' . hash('sha256', $scope . ':' . $identifier) . '.json';
+    $now = time();
+    $fp = fopen($file, 'c+');
+
+    if ($fp === false) {
+        mapsJsonError(503, 'Rate limit non disponibile');
+    }
+
+    $retryAfter = null;
+
+    try {
+        if (!flock($fp, LOCK_EX)) {
+            mapsJsonError(503, 'Rate limit non disponibile');
+        }
+
+        $contents = stream_get_contents($fp);
+        $timestamps = json_decode($contents !== false ? $contents : '', true);
+        $timestamps = is_array($timestamps) ? $timestamps : [];
+        $timestamps = array_values(array_filter($timestamps, static function ($timestamp) use ($now, $windowSeconds): bool {
+            return is_int($timestamp) && $timestamp > ($now - $windowSeconds);
+        }));
+
+        if (count($timestamps) >= $limit) {
+            $oldest = min($timestamps);
+            $retryAfter = max(1, ($oldest + $windowSeconds) - $now);
+        } else {
+            $timestamps[] = $now;
+            rewind($fp);
+            ftruncate($fp, 0);
+            fwrite($fp, json_encode($timestamps));
+            fflush($fp);
+        }
+    } finally {
+        flock($fp, LOCK_UN);
+        fclose($fp);
+    }
+
+    if ($retryAfter !== null) {
+        header('Retry-After: ' . $retryAfter);
+        mapsJsonError(429, 'Troppe richieste. Riprova tra qualche minuto.', [
+            'retry_after' => $retryAfter,
+        ]);
+    }
+}
+
+if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+    header('Allow: POST');
+    mapsJsonError(405, 'Metodo non consentito');
+}
+
+$csrfToken = (string)($_SERVER['HTTP_X_CSRF_TOKEN'] ?? '');
+$sessionToken = (string)($_SESSION['maps_csrf_token'] ?? '');
+
+if ($csrfToken === '' || $sessionToken === '' || !hash_equals($sessionToken, $csrfToken)) {
+    mapsJsonError(419, 'Sessione non valida. Ricarica la pagina e riprova.');
+}
+
+mapsEnforceRateLimit('ip', mapsClientIp(), MII_MAPS_RATE_LIMIT_IP, MII_MAPS_RATE_WINDOW_SECONDS);
+mapsEnforceRateLimit('session', session_id(), MII_MAPS_RATE_LIMIT_SESSION, MII_MAPS_RATE_WINDOW_SECONDS);
+
 $model  = 'gemini-2.5-flash';
 $url    = "https://generativelanguage.googleapis.com/v1beta/models/{$model}:generateContent";
 
 $rawInput = file_get_contents('php://input');
+
+if ($rawInput === false) {
+    mapsJsonError(400, 'Richiesta non leggibile');
+}
+
+if (strlen($rawInput) > MII_MAPS_RAW_BODY_MAX_BYTES) {
+    mapsJsonError(413, 'Richiesta troppo grande');
+}
+
 $inputData = json_decode($rawInput, true);
 
+if (!is_array($inputData)) {
+    mapsJsonError(400, 'JSON non valido');
+}
+
 $userPrompt = trim((string)($inputData['prompt'] ?? ''));
-$regione    = trim((string)($inputData['regione'] ?? 'Toscana'));
+$regione    = trim(substr((string)($inputData['regione'] ?? 'Toscana'), 0, 80));
 
 if ($userPrompt === '') {
-    http_response_code(400);
-    echo json_encode(['error' => 'Prompt vuoto'], JSON_UNESCAPED_UNICODE);
-    exit;
+    mapsJsonError(400, 'Prompt vuoto');
+}
+
+if (mapsStringLength($userPrompt) > MII_MAPS_PROMPT_MAX_CHARS) {
+    mapsJsonError(422, 'Prompt troppo lungo', [
+        'max_chars' => MII_MAPS_PROMPT_MAX_CHARS,
+    ]);
 }
 
 $systemInstruction = <<<TXT

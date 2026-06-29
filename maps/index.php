@@ -7,6 +7,10 @@ require_once __DIR__ . '/config/config.php';
 require_once __DIR__ . '/includes/portal_region_helper.php';
 require_once __DIR__ . '/includes/suggestion_chip_helper.php';
 
+if (empty($_SESSION['maps_csrf_token'])) {
+    $_SESSION['maps_csrf_token'] = bin2hex(random_bytes(32));
+}
+
 // Database connection
 use App\Core\Db\DatabaseManager;
 
@@ -62,6 +66,9 @@ $portalConfig = [
     'zoom' => (int)$regioneData['zoom'],
     'apiUrl' => 'api-mappa.php',
     'regioniNomi' => $regioniNomi,
+    'regioniLabels' => array_map(static fn($row) => (string)($row['nome'] ?? ''), $regioni),
+    'localitaRegioni' => $localitaRegioni ?? [],
+    'csrfToken' => $_SESSION['maps_csrf_token'],
 ];
 ?>
 <!DOCTYPE html>
@@ -220,7 +227,10 @@ $portalConfig = [
             center: <?= json_encode($regioneData['center'], JSON_UNESCAPED_UNICODE) ?>,
             zoom: <?= (int)$regioneData['zoom'] ?>,
             apiUrl: 'api-mappa.php',
-            regioniNomi: <?= json_encode(array_values(array_map(fn($x) => $x['nome'], $regioni)), JSON_UNESCAPED_UNICODE) ?>
+            regioniNomi: <?= json_encode(array_values(array_map(fn($x) => $x['nome'], $regioni)), JSON_UNESCAPED_UNICODE) ?>,
+            regioniLabels: <?= json_encode(array_map(static fn($x) => (string)($x['nome'] ?? ''), $regioni), JSON_UNESCAPED_UNICODE) ?>,
+            localitaRegioni: <?= json_encode($localitaRegioni ?? [], JSON_UNESCAPED_UNICODE) ?>,
+            csrfToken: <?= json_encode($_SESSION['maps_csrf_token'], JSON_UNESCAPED_UNICODE) ?>
         };
     </script>
     <script defer src="/maps/assets/js/portal-region.js?v=1.0.1"></script>
