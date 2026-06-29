@@ -1,0 +1,936 @@
+/* Per dashboard View As (scelta utente) */
+/* Stile base per tutte le card utente */
+.admin-user-card-clickable {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background: #ffffff;
+  height: 100%;
+}
+
+.admin-user-card-clickable:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+  border-color: #215ea1;
+}
+
+/* Titoli delle card */
+.card-text-title {
+  font-weight: 600;
+  color: #334155;
+  font-size: 0.95rem;
+}
+
+/* Icona tonda per card standard */
+.icon-circle {
+  width: 42px;
+  height: 42px;
+  background: #f1f5f9;
+  border-radius: 10px; /* Leggermente squadrato per un look moderno */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #215ea1;
+  margin-right: 15px;
+  flex-shrink: 0;
+}
+
+/* DASHBOARD OPERATIVA - Stile Speciale (Larghezza intera) */
+.card-operational {
+  background: linear-gradient(135deg, #215ea1 0%, #0d3a6b 100%);
+  border: none;
+  color: white;
+}
+
+.card-operational .card-text-title {
+  color: #ffffff !important;
+  font-size: 1.15rem;
+}
+
+.card-operational .icon-circle {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  width: 55px;
+  height: 55px;
+}
+
+.card-operational .text-subtitle {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.85rem;
+}
+
+.card-operational i.bi-chevron-right {
+  color: rgba(255, 255, 255, 0.5) !important;
+}
+
+/* ------------------------------------------------------ */
+
+/* ── Wrapper ──────────────────────────────────────────────────────────────── */
+.dash-filter-bar {
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+  padding: 0 8px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.dash-filter-form {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-height: 60px;
+  padding: 10px 8px;
+}
+
+/* ── Preset pills ─────────────────────────────────────────────────────────── */
+.dash-filter-presets {
+  display: flex;
+  gap: 4px;
+}
+
+.dash-preset-btn {
+  background: transparent;
+  border: 1.5px solid #dee2e6;
+  border-radius: 20px;
+  color: #6c757d;
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 4px 13px;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+
+.dash-preset-btn:hover {
+  border-color: #4e73df;
+  color: #4e73df;
+  background: rgba(78, 115, 223, 0.06);
+}
+
+.dash-preset-btn.active {
+  background: #4e73df;
+  border-color: #4e73df;
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(78, 115, 223, 0.35);
+}
+
+/* ── Divider ──────────────────────────────────────────────────────────────── */
+.dash-filter-divider {
+  width: 1px;
+  height: 32px;
+  background: #dee2e6;
+  margin: 0 8px;
+  flex-shrink: 0;
+}
+
+/* ── Date fields ──────────────────────────────────────────────────────────── */
+.dash-filter-dates {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dash-date-field {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #f8f9fc;
+  border: 1.5px solid #dee2e6;
+  border-radius: 10px;
+  padding: 5px 12px;
+  transition: border-color 0.18s;
+}
+
+.dash-date-field:focus-within {
+  border-color: #4e73df;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(78, 115, 223, 0.12);
+}
+
+.dash-date-field i {
+  color: #4e73df;
+  font-size: 0.78rem;
+  flex-shrink: 0;
+}
+
+.dash-date-field label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #adb5bd;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.dash-date-field input[type="date"] {
+  border: none;
+  background: transparent;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #344767;
+  padding: 0;
+  outline: none;
+  cursor: pointer;
+  min-width: 120px;
+}
+
+.dash-date-field input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 0.4;
+  cursor: pointer;
+}
+
+.dash-filter-arrow {
+  color: #adb5bd;
+  font-size: 0.75rem;
+}
+
+/* ── Azioni ───────────────────────────────────────────────────────────────── */
+.dash-filter-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dash-btn-apply {
+  background: #4e73df;
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 7px 18px;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(78, 115, 223, 0.3);
+}
+
+.dash-btn-apply:hover {
+  background: #3756c0;
+  box-shadow: 0 4px 12px rgba(78, 115, 223, 0.4);
+  transform: translateY(-1px);
+}
+
+.dash-btn-reset {
+  background: transparent;
+  border: 1.5px solid #dee2e6;
+  border-radius: 10px;
+  color: #adb5bd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  width: 34px;
+  font-size: 0.8rem;
+  text-decoration: none;
+  transition: all 0.18s ease;
+}
+
+.dash-btn-apply-criteri {
+  background: #4e73df;
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 7px 18px;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+
+.dash-btn-apply-criteri:hover {
+  background: #3756c0;
+  transform: translateY(-1px);
+}
+
+.dash-btn-reset:hover {
+  border-color: #e74a3b;
+  color: #e74a3b;
+  background: rgba(231, 74, 59, 0.06);
+}
+
+.dash-btn-reset-criteri {
+  background: #e74a3b;
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 7px 18px;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+
+.dash-btn-reset-criteri:hover {
+  background: #ac392e;
+  transform: translateY(-1px);
+}
+
+/* ── Periodo attivo ───────────────────────────────────────────────────────── */
+.dash-active-period {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #f0f4ff 0%, #e8f0fe 100%);
+  border: 1px solid rgba(78, 115, 223, 0.2);
+  border-radius: 10px;
+  padding: 6px 14px;
+  color: #4e73df;
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.dash-active-period i {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.dash-active-period em {
+  font-style: normal;
+  color: #a0b0e0;
+  margin: 0 3px;
+}
+
+/* ── Responsive ───────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .dash-filter-divider {
+    display: none;
+  }
+
+  .dash-filter-form {
+    gap: 10px;
+  }
+
+  .dash-active-period {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .dash-date-field input[type="date"] {
+    min-width: 100px;
+  }
+}
+
+/* ── Card base ────────────────────────────────────────────────────────────── */
+.kpi-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  padding: 12px 20px 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  border: none;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+  cursor: default;
+  height: 100%;
+}
+
+.kpi-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
+}
+
+/* ── Icona ────────────────────────────────────────────────────────────────── */
+.kpi-icon-wrap {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  backdrop-filter: blur(4px);
+}
+
+/* ── Testo ────────────────────────────────────────────────────────────────── */
+.kpi-content {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.kpi-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-bottom: 4px;
+  opacity: 0.75;
+}
+
+.kpi-value {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.kpi-sub {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.76rem;
+  margin-top: 5px;
+  opacity: 0.7;
+}
+
+.kpi-sub-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* ── Icona decorativa di sfondo ───────────────────────────────────────────── */
+.kpi-bg-icon {
+  position: absolute;
+  right: -10px;
+  bottom: -10px;
+  font-size: 5.5rem;
+  opacity: 0.07;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ── Varianti colore ──────────────────────────────────────────────────────── */
+.kpi-blue {
+  background: linear-gradient(135deg, #4e73df 0%, #3756c0 100%);
+  color: #fff;
+}
+.kpi-blue .kpi-icon-wrap {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+.kpi-green {
+  background: linear-gradient(135deg, #1cc88a 0%, #13a673 100%);
+  color: #fff;
+}
+.kpi-green .kpi-icon-wrap {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+.kpi-yellow {
+  background: linear-gradient(135deg, #f6c23e 0%, #dfa616 100%);
+  color: #fff;
+}
+.kpi-yellow .kpi-icon-wrap {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+.kpi-red {
+  background: linear-gradient(135deg, #e74a3b 0%, #c0392b 100%);
+  color: #fff;
+}
+.kpi-red .kpi-icon-wrap {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+/* ── Responsive ───────────────────────────────────────────────────────────── */
+@media (max-width: 576px) {
+  .kpi-value {
+    font-size: 1.6rem;
+  }
+  .kpi-icon-wrap {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+  }
+  .kpi-bg-icon {
+    font-size: 4rem;
+  }
+}
+
+/* ── Card base ────────────────────────────────────────────────────────────── */
+.chart-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.chart-card:hover {
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.11);
+  transform: translateY(-2px);
+}
+
+/* ── Header ───────────────────────────────────────────────────────────────── */
+.chart-card-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Accent bar sinistra */
+.chart-card-header::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  border-radius: 0 2px 2px 0;
+}
+
+.chart-header-blue {
+  background: linear-gradient(135deg, #f0f4ff 0%, #e8f0fe 100%);
+}
+.chart-header-blue::before {
+  background: #4e73df;
+}
+
+.chart-header-green {
+  background: linear-gradient(135deg, #f0faf6 0%, #e2f5ec 100%);
+}
+.chart-header-green::before {
+  background: #1cc88a;
+}
+
+.chart-header-yellow {
+  background: linear-gradient(135deg, #fffbf0 0%, #fef6dc 100%);
+}
+.chart-header-yellow::before {
+  background: #f6c23e;
+}
+
+/* ── Loader dei Grafici ───────────────────────────────────────────────────── */
+.chart-card-body {
+  position: relative; /* Indispensabile per il posizionamento del loader */
+  min-height: 240px; /* Evita che la card collassi mentre carica */
+}
+
+.chart-loader {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.9); /* Sfondo semi-trasparente */
+  z-index: 5;
+  transition:
+    opacity 0.4s ease,
+    visibility 0.4s ease;
+}
+
+/* Animazione di dissolvenza quando il caricamento è finito */
+.chart-loader.fade-out {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Customizzazione Spinner basata sul tema della card */
+.chart-header-blue ~ .chart-card-body .spinner-border {
+  color: #4e73df;
+}
+.chart-header-green ~ .chart-card-body .spinner-border {
+  color: #1cc88a;
+}
+.chart-header-yellow ~ .chart-card-body .spinner-border {
+  color: #f6c23e;
+}
+
+.loader-text {
+  margin-top: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #344767;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* ── Titolo header ────────────────────────────────────────────────────────── */
+.chart-card-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.chart-header-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.chart-header-blue .chart-header-icon {
+  background: rgba(78, 115, 223, 0.15);
+  color: #4e73df;
+}
+.chart-header-green .chart-header-icon {
+  background: rgba(28, 200, 138, 0.15);
+  color: #1cc88a;
+}
+.chart-header-yellow .chart-header-icon {
+  background: rgba(246, 194, 62, 0.2);
+  color: #c49a0a;
+}
+
+.chart-title-text {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #344767;
+  line-height: 1.2;
+}
+
+.chart-title-sub {
+  font-size: 0.72rem;
+  color: #adb5bd;
+  margin-top: 2px;
+  font-weight: 500;
+}
+
+/* ── Body ─────────────────────────────────────────────────────────────────── */
+.chart-card-body {
+  padding: 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.chart-card-body.chart-center {
+  align-items: center;
+  justify-content: center;
+}
+
+.chart-card-body canvas {
+  max-height: 260px;
+  width: 100% !important;
+}
+
+/* ── Responsive ───────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .chart-title-sub {
+    display: none;
+  }
+  .chart-card-body canvas {
+    max-height: 200px;
+  }
+}
+
+/* Stile base dei badge in tabella */
+.seo-tag {
+  display: inline-block;
+  padding: 2px 10px;
+  margin: 2px 1px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  border-radius: 12px; /* Arrotondato elegante */
+  cursor: pointer;
+  background-color: #f8f9fa;
+  color: #495057;
+  border: 1px solid #e9ecef;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  user-select: none;
+  white-space: nowrap;
+}
+
+/* Hover: leggero approfondimento */
+.seo-tag:hover {
+  background-color: #e2e6ea;
+  border-color: #adb5bd;
+  color: #212529;
+  transform: translateY(-1px);
+}
+
+/* Stato Attivo (Selezionato) - Verde GSC */
+.seo-tag.active {
+  background-color: #1cc88a !important; /* Il tuo verde */
+  color: #ffffff !important;
+  border-color: #1cc88a;
+}
+
+/* Effetto al click (pressione) */
+.seo-tag:active {
+  transform: translateY(0px) scale(0.95);
+}
+
+.seo-tag.group-active {
+  color: #fff !important;
+  border: 1px solid rgba(0, 0, 0, 0.1) !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Animazione di selezione */
+.seo-tag.group-active {
+  transform: scale(1.05);
+}
+
+/* Contenitore principale delle zone di drag */
+.drag-zone-source,
+.drop-zone-row {
+  transition: all 0.2s ease;
+  border-radius: 6px;
+}
+
+/* Colonna di sinistra (Sorgente) */
+.drag-zone-source {
+  min-height: 350px;
+  background: #f8f9fc;
+  border: 1px solid #e3e6f0;
+  padding: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 8px;
+}
+
+/* Le singole parole (Badge trascinabili) */
+.draggable-item {
+  display: inline-block;
+  padding: 2px 10px;
+  background-color: #ffffff;
+  border: 1px solid #4e73df;
+  color: #4e73df;
+  border-radius: 50px; /* Effetto pillola */
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: grab;
+  user-select: none;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  transition:
+    transform 0.1s,
+    box-shadow 0.1s;
+}
+
+.draggable-item:hover {
+  background-color: #f1f3ff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.draggable-item.dragging {
+  opacity: 0.4;
+  cursor: grabbing;
+  transform: scale(0.95);
+}
+
+/* Container principale dell'input */
+.custom-query-input-group {
+  background-color: #ffffff;
+  border: 1px solid #4e73df; /* Stesso bordo dei draggable-item */
+  border-radius: 50px; /* Effetto pillola coerente */
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  transition: box-shadow 0.2s;
+}
+
+.custom-query-input-group:focus-within {
+  box-shadow: 0 4px 8px rgba(78, 115, 223, 0.15);
+}
+
+/* Campo di testo */
+#custom-criterion-input {
+  border: none !important;
+  box-shadow: none !important;
+  padding-left: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #4e73df; /* Testo blu come i tag */
+}
+
+#custom-criterion-input::placeholder {
+  color: #a3b6ee !important; /* Blu più chiaro per il placeholder */
+  font-weight: 400;
+}
+
+/* Bottone Aggiungi */
+.btn-add-query {
+  background-color: #4e73df;
+  color: #ffffff;
+  border: none;
+  padding: 0 20px;
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+
+.btn-add-query:hover {
+  background-color: #3e5fbd;
+  color: #ffffff;
+}
+
+/* Le righe di composizione (Destinazione) */
+.query-row {
+  background: #ffffff;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+  border: 1px solid #e3e6f0;
+  transition: border-color 0.2s;
+}
+
+.query-row:hover {
+  border-color: #b7b9cc;
+}
+
+.drop-zone-row {
+  min-height: 60px;
+  background-color: #ffffff;
+  border: 2px dashed #eaecf4;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 8px;
+  padding: 12px;
+}
+
+/* Feedback visivo quando trascini sopra una zona */
+.drop-zone-row:hover,
+.drag-zone-source:hover {
+  background-color: #f0f3ff;
+  border-color: #4e73df;
+}
+
+/* Header della riga nel modal */
+.query-row .badge {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05rem;
+  padding: 5px 10px;
+}
+
+/* Bottone per aggiungere righe */
+#add-row {
+  font-weight: 600;
+  border-radius: 20px;
+  padding: 5px 15px;
+  font-size: small;
+}
+
+/* Personalizzazione scrollbar per la colonna sorgente se ci sono troppe parole */
+.drag-zone-source {
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+.drag-zone-source::-webkit-scrollbar {
+  width: 6px;
+}
+
+.drag-zone-source::-webkit-scrollbar-thumb {
+  background: #d1d3e2;
+  border-radius: 10px;
+}
+
+/* Animazione di "unione" */
+.query-token.active {
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Personalizzazione Row Builder */
+.query-row {
+  position: relative;
+  transition: all 0.3s ease;
+  border-left: 4px solid #4e73df !important; /* Indica che è una riga attiva */
+}
+
+.query-row .btn-remove-row {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.query-row:hover .btn-remove-row {
+  opacity: 1;
+}
+
+.string-preview-box {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.9rem;
+  color: #1cc88a;
+  background: #f8f9fc;
+  border-radius: 4px;
+  padding: 4px 8px;
+  display: inline-block;
+}
+
+/* Scrollbar minimale per il container righe */
+#rows-container::-webkit-scrollbar {
+  width: 4px;
+}
+#rows-container::-webkit-scrollbar-thumb {
+  background: #e3e6f0;
+  border-radius: 10px;
+}
+
+/* Indicatore tasto Control attivo */
+#ctrl-indicator {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  padding: 10px 20px;
+  background: #4e73df;
+  color: white;
+  border-radius: 50px;
+  font-weight: bold;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  display: none;
+  pointer-events: none;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Quando Ctrl è premuto, i badge suggeriscono l'unione */
+body.ctrl-down .query-token:hover {
+  box-shadow: 0 0 0 3px rgba(55, 87, 192, 0.349);
+  border-color: #3756c0;
+}
+
+/* Stato della tabella quando si preme Ctrl */
+body.ctrl-down .query-token:not(.active) {
+  border: 1px dashed #4e73df !important;
+  background-color: #f0f3ff !important;
+}
+
+.trash-active {
+  border-color: #dc3545 !important;
+  background-color: #fff1f2 !important;
+}
+.trash-active #trash-text {
+  color: #dc3545 !important;
+}

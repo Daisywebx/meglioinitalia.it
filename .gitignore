@@ -13,7 +13,6 @@ Thumbs.db
 # FILE DI CONFIGURAZIONE E DATI SENSIBILI
 # ==========================================
 .env
-config.php
 /easyCommerce/PayPal/setup/
 /easyCommerce/XPAY/setup/
 /easyCommerce/axerve/config.php

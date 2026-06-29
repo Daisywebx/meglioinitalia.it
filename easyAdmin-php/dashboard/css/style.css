@@ -1,0 +1,486 @@
+.divErr {
+  width: 100%;
+  background-color: antiquewhite;
+  padding: 40px;
+}
+
+/* Sovrascrivi il container standard solo per desktop */
+@media (min-width: 1200px) {
+  .container {
+    max-width: 1440px; /* Larghezza ideale per dashboard con tabelle */
+  }
+}
+
+@media (min-width: 1400px) {
+  .container {
+    max-width: 1600px;
+  }
+}
+
+/* Definiamo l'animazione del bagliore */
+@keyframes glow-pulse {
+  0% {
+    box-shadow: 0 0 0 0px rgba(255, 255, 255, 0.7);
+    border-color: #fff;
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(255, 255, 255, 0);
+    border-color: #ffc107;
+  } /* Giallo */
+  100% {
+    box-shadow: 0 0 0 0px rgba(255, 255, 255, 0.7);
+    border-color: #fff;
+  }
+}
+
+/* Applichiamo l'animazione SOLO quando l'input ha il focus */
+.input-focus-glow:focus {
+  outline: none !important;
+  border: 4px solid #ffc107 !important; /* Forza un bordo giallo */
+  animation: glow-pulse 1.5s infinite ease-in-out !important;
+  background-color: #fff !important;
+  position: relative;
+  z-index: 10;
+}
+
+/* Effetto sullo SPAN quando l'input ha il focus */
+.custom-input-group:focus-within .input-group-text {
+  background-color: #ffc107 !important; /* Giallo */
+  color: #000 !important; /* Icona nera */
+  border: 4px solid #ffc107 !important;
+  border-right: none !important; /* Unisce visivamente allo span */
+}
+
+.custom-input-group {
+  height: 50px !important; /* Definisci l'altezza totale desiderata */
+}
+
+.custom-input-group .form-control,
+.custom-input-group .input-group-text {
+  height: 100% !important; /* Forza gli elementi a riempire il contenitore */
+  font-size: 1.3rem !important;
+}
+
+:root {
+  --bs-primary: #0284c7;
+  --bs-primary-rgb: 2, 132, 199;
+  --bs-primary-bg-subtle: #f0f9ff;
+  --bs-primary-border-subtle: #bae6fd;
+  --bs-primary-text-emphasis: #075985;
+
+  /* DANGER (Nuova definizione speculare) */
+  --bs-danger: #e11d48; /* Un rosso moderno e vibrante, simile allo stile Tailwind/Sky */
+  --bs-danger-rgb: 225, 29, 72;
+  --bs-danger-bg-subtle: #fff1f2;
+  --bs-danger-border-subtle: #fecdd3;
+  --bs-danger-text-emphasis: #9f1239;
+}
+
+/* --- PRIMARY SOLID ENTERPRISE --- */
+.btn-primary {
+  /* Puntiamo alle variabili root stabilite */
+  --bs-btn-bg: var(--bs-primary);
+  --bs-btn-border-color: var(--bs-primary);
+
+  /* Hover: un blu più profondo e tecnico (#0369a1) */
+  --bs-btn-hover-bg: #0369a1;
+  --bs-btn-hover-border-color: #075985;
+
+  /* Active: il punto più scuro della scala (#075985) */
+  --bs-btn-active-bg: #075985;
+  --bs-btn-active-border-color: #0c4a6e;
+
+  --bs-btn-color: #fff;
+  --bs-btn-focus-shadow-rgb: var(--bs-primary-rgb);
+
+  background-color: var(--bs-btn-bg);
+  border-color: var(--bs-btn-border-color);
+  color: var(--bs-btn-color);
+  border-radius: 0; /* Square Style */
+
+  /* Tipografia tecnica Enterprise */
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+  transition: all 0.2s ease-in-out;
+}
+
+/* --- PRIMARY OUTLINE ENTERPRISE (Sbiadito) --- */
+.btn-outline-primary {
+  --bs-btn-color: var(--bs-primary);
+  --bs-btn-border-color: var(--bs-primary);
+
+  /* Hover sbiadito: usa il bg-subtle (#f0f9ff) per l'effetto "tint" professionale */
+  --bs-btn-hover-bg: var(--bs-primary-bg-subtle);
+  --bs-btn-hover-border-color: var(--bs-primary);
+  --bs-btn-hover-color: var(--bs-primary-text-emphasis);
+
+  /* Active: leggermente più saturo al click usando il border-subtle */
+  --bs-btn-active-bg: var(--bs-primary-border-subtle);
+  --bs-btn-active-border-color: var(--bs-primary);
+  --bs-btn-active-color: var(--bs-primary-text-emphasis);
+
+  --bs-btn-focus-shadow-rgb: var(--bs-primary-rgb);
+
+  border-radius: 0; /* Square Style */
+
+  /* Tipografia tecnica Enterprise */
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+  transition: all 0.2s ease-in-out;
+}
+
+/* --- DANGER SOLID ENTERPRISE --- */
+.btn-danger {
+  /* Usiamo il rosso rubino profondo come base */
+  --bs-btn-bg: var(--bs-danger);
+  --bs-btn-border-color: var(--bs-danger);
+
+  /* Hover: un tono più scuro e freddo per un feedback deciso ma sobrio */
+  --bs-btn-hover-bg: #9f1239;
+  --bs-btn-hover-border-color: #881337;
+
+  /* Active: il punto più scuro della palette */
+  --bs-btn-active-bg: #881337;
+  --bs-btn-active-border-color: #4c0519;
+
+  --bs-btn-color: #fff;
+  --bs-btn-focus-shadow-rgb: var(--bs-danger-rgb);
+
+  background-color: var(--bs-btn-bg);
+  border-color: var(--bs-btn-border-color);
+  color: var(--bs-btn-color);
+  border-radius: 0; /* Square Style */
+
+  /* Tipografia tecnica */
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+  transition: all 0.2s ease-in-out;
+}
+
+/* --- DANGER OUTLINE ENTERPRISE (Sbiadito) --- */
+.btn-outline-danger {
+  --bs-btn-color: var(--bs-danger);
+  --bs-btn-border-color: var(--bs-danger);
+
+  /* Hover sbiadito: usa il bg-subtle (#fff1f2) per un effetto "tint" */
+  --bs-btn-hover-bg: var(--bs-danger-bg-subtle);
+  --bs-btn-hover-border-color: var(--bs-danger);
+  --bs-btn-hover-color: var(--bs-danger-text-emphasis);
+
+  /* Active: leggermente più saturo al click */
+  --bs-btn-active-bg: var(--bs-danger-border-subtle);
+  --bs-btn-active-border-color: var(--bs-danger);
+  --bs-btn-active-color: var(--bs-danger-text-emphasis);
+
+  --bs-btn-focus-shadow-rgb: var(--bs-danger-rgb);
+
+  border-radius: 0; /* Square Style */
+
+  /* Tipografia coerente */
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+  transition: all 0.2s ease-in-out;
+}
+
+.btn-primary:hover {
+  background-color: var(--bs-btn-hover-bg);
+  border-color: var(--bs-btn-hover-border-color);
+}
+
+/* Container della tabella per gestire lo scroll */
+.table-permissions-container {
+  border: 1px solid #dee2e6;
+}
+
+/* Stile per la tabella principale */
+.table-permissions {
+  font-size: 0.95rem; /* Testo leggermente più grande dello standard */
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+/* Celle della tabella */
+.table-permissions td,
+.table-permissions th {
+  padding: 0.5rem !important; /* Molta più aria tra i contenuti */
+  border-color: #f0f0f0 !important;
+}
+
+/* Colonna Ruoli: Sticky e con separazione netta */
+.col-role {
+  background-color: #f8fafc !important; /* Grigio più freddo */
+  color: #334155;
+  font-weight: 700;
+  min-width: 220px;
+  border-right: 2px solid #e2e8f0 !important;
+}
+
+/* Stile per i singoli item dei permessi */
+.permesso-item {
+  padding: 6px 8px;
+  margin-bottom: 4px;
+  background-color: transparent;
+  transition: background-color 0.2s;
+}
+
+.permesso-item:hover {
+  background-color: #f1f4f9; /* Leggera evidenza al passaggio del mouse */
+}
+
+/* Checkbox più grandi per una UX migliore */
+.table-permissions .form-check-input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0;
+  cursor: pointer;
+}
+
+.table-permissions .form-check-input:checked {
+  background-color: var(--bs-primary);
+  border-color: var(--bs-primary);
+}
+
+.table-permissions .form-check-label {
+  cursor: pointer;
+  padding-left: 8px;
+  color: #333;
+}
+
+/* Container principale */
+.breadcrumb-container {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 0.5rem 1rem; /* Ridotto leggermente il padding laterale */
+  display: inline-flex;
+  align-items: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+  border: 1px solid #f1f1f1;
+}
+
+/* Reset e Flexbox per la lista */
+.breadcrumb {
+  display: flex;
+  align-items: center; /* Centra verticalmente tutti i li */
+  margin-bottom: 0;
+  padding: 0px;
+  list-style: none;
+  background-color: transparent;
+  font-size: 0.85rem; /* Un pelo più piccolo è più elegante */
+  font-weight: 400;
+}
+
+/* Ogni elemento della lista deve essere un flex container */
+.breadcrumb-item {
+  display: flex;
+  align-items: center;
+}
+
+/* Link e testo */
+.breadcrumb-item a {
+  color: #6c757d;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  padding: 4px 8px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center; /* Centra l'eventuale icona home col testo */
+}
+
+.breadcrumb-item a:hover {
+  color: #212529;
+  background-color: #f8f9fa;
+}
+
+/* L'elemento attivo */
+.breadcrumb-item.active {
+  color: #212529;
+  font-weight: 600;
+  padding: 4px 8px; /* Allineato ai link */
+}
+
+/* Separatore: il cuore del problema */
+.breadcrumb-item + .breadcrumb-item::before {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  content: "\F285"; /* Chevron-right */
+  font-family: "bootstrap-icons" !important;
+  font-size: 0.65rem; /* Leggermente più piccola è più raffinata */
+  color: #ced4da;
+
+  padding-right: 8px;
+  padding-left: 4px;
+
+  /* Rimuove interferenze dell'altezza riga del font */
+  line-height: 1;
+  /* Correzione ottica manuale: se il font dell'icona è sbilanciato */
+  transform: translateY(1px);
+}
+
+/* Personalizzazione dell'input file */
+.form-control.custom-file-input {
+  border-radius: 8px;
+  border: 2px dashed #dee2e6;
+  padding: 1.5rem 1rem;
+  background-color: #f8f9fa;
+  transition: all 0.3s ease;
+}
+
+.form-control.custom-file-input:focus {
+  border-color: #0d6efd !important;
+  box-shadow: none;
+  background-color: #fff;
+}
+
+/* Bottone con transizione */
+.btn-upload {
+  border-radius: 10px;
+  padding: 10px;
+  font-weight: 600;
+  transition: transform 0.2s ease;
+}
+
+.btn-upload:hover {
+  transform: translateY(-2px);
+}
+
+.drop-zone {
+  border: 2px dashed #dee2e6;
+  border-radius: 12px;
+  padding: 40px 20px;
+  background-color: #f8f9fa;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  position: relative;
+}
+
+.drop-zone.drag-over {
+  border-color: #0d6efd;
+  background-color: #e9ecef;
+  transform: scale(1.02);
+}
+
+/* Nascondiamo l'input originale ma lo rendiamo cliccabile su tutta l'area */
+.file-input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.btn-upload {
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+/* ── Alert ────────────────────────────────────────────────────────────────── */
+#alertMessage {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  animation: alertFadeIn 0.3s ease-out forwards;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Barra accent sinistra */
+#alertMessage::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  border-radius: 0 2px 2px 0;
+}
+
+/* ── Varianti ─────────────────────────────────────────────────────────────── */
+#alertMessage.alert-success {
+  background: rgba(28, 200, 138, 0.08);
+  border-color: rgba(28, 200, 138, 0.25);
+  color: #0e7a53;
+}
+#alertMessage.alert-success::before {
+  background: #1cc88a;
+}
+
+#alertMessage.alert-danger,
+#alertMessage.alert-error {
+  background: rgba(231, 74, 59, 0.08);
+  border-color: rgba(231, 74, 59, 0.25);
+  color: #b91c1c;
+}
+#alertMessage.alert-danger::before,
+#alertMessage.alert-error::before {
+  background: #e74a3b;
+}
+
+#alertMessage.alert-warning {
+  background: rgba(246, 194, 62, 0.1);
+  border-color: rgba(246, 194, 62, 0.3);
+  color: #92620a;
+}
+#alertMessage.alert-warning::before {
+  background: #f6c23e;
+}
+
+#alertMessage.alert-info,
+#alertMessage.alert-primary {
+  background: rgba(78, 115, 223, 0.08);
+  border-color: rgba(78, 115, 223, 0.25);
+  color: #2b4bb5;
+}
+#alertMessage.alert-info::before,
+#alertMessage.alert-primary::before {
+  background: #4e73df;
+}
+
+/* ── Animazione entrata ───────────────────────────────────────────────────── */
+@keyframes alertFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Auto-dismiss (opzionale via JS) ─────────────────────────────────────── */
+#alertMessage.alert-dismissing {
+  animation: alertFadeOut 0.4s ease-in forwards;
+}
+
+@keyframes alertFadeOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+    max-height: 80px;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+    max-height: 0;
+    padding: 0;
+  }
+}
