@@ -32,7 +32,7 @@ If PageID = 0 Then errore = errore + 1
 If CategoriaCOD = "" Then CategoriaCOD = CategoriaCODNavPred
 
 TitoloPagina = "Ordinamento pagine"
-BackPage = "/easyPages/PagesElenco.asp?PageID=" & PageID & ParamBack 
+BackPage = "/easyPages/PagesElenco.asp?pageid=" & PageID & ParamBack 
 
 %>
 <!doctype html>

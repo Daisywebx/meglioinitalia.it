@@ -3,17 +3,12 @@ require_once $_SERVER['DOCUMENT_ROOT'] . '/easyAdmin-php/init.php';
 require_once $pathSysfile . "dashboard/dashboard_init.php";
 require_once $pathSysfile . 'dbConn.php'; 
 
-use App\AutoLoader;
-
-$autoloader = new AutoLoader;
-
 $autoloader->ClassLoader("Utility", "AldClDb");
 
 $Db = new AldClDb($conn);
 
-$terminiEccezioni = json_decode($_POST['terminiEccezioni']);
-$presetID = $_POST['presetID'];
-
+$terminiEccezioni = json_decode($Frm::fncVerify($_POST["terminiEccezioni"] ?? null, "0"));
+$presetID = $Frm::fncVerify($_POST["presetID"] ?? null, "");
 //-------------------------------------TERMINI-------------------------------------------------
 
 // Aggiunta termini nuovi

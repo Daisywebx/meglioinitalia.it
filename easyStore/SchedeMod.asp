@@ -58,6 +58,9 @@ ReDim SchTxtML(3,LangMax)
 
 If request("save")="1" Then MsgCase = "PaginaSalvata"
 SchedaID = FixNumInt(Request("SchedaID"),0)
+PortaleID = FixNumInt(Request("PortaleID"),0)
+PortaleID =  FixNumInt(Request.cookies("store")("PortaleID"),0)
+AnagraficaID = FixNumInt(Request("AnagraficaID"),IDUtente)
 
 ParamBack = ParamPagina(Request.QueryString, "SchedaID")
 ParamBack = ParamPagina(ParamBack, "ID")
@@ -98,7 +101,7 @@ End If
 '****Portale
 If ModPortale=True AND cnfPortalStoreMax>0 Then
   Dim arrRecord, totRecord
-  SQL = "SELECT `PortaleID`, `PoAzienda` FROM `portale` " 
+  SQL = "SELECT `PortaleID`, `PoAzienda` FROM `portale` ORDER BY PoAzienda ASC" 
   rs.Open SQL, Connection, adOpenStatic, adLockReadOnly 
   If not rs.EOF Then
 	  arrRecord = rs.GetRows()
@@ -110,11 +113,7 @@ If ModPortale=True AND cnfPortalStoreMax>0 Then
 End If
 
 '*** UltimoRif
-If BaseDatiSito = "MySql" Then
-	SQL = "SELECT SchCod FROM CatSchede ORDER BY SchCod DESC LIMIT 1"
-Else
-	SQL = "SELECT TOP 1 SchCod FROM CatSchede ORDER BY SchCod DESC"
-End If
+SQL = "SELECT SchCod FROM CatSchede ORDER BY SchCod DESC LIMIT 1"
 rs.Open SQL, Connection, adOpenKeyset, adLockOptimistic 
 If not rs.EOF Then
 	UltimoRif = rs("SchCod")
@@ -127,8 +126,7 @@ If azione="correggi" Then
 	SchCod = Request("SchCod")
 	'CategoriaID = Request.Form("CategoriaID")	'attenzione: deve essere da form!!
 	CategoriaCOD = Request.Form("Categoria" & extDB)'attenzione: deve essere da form!!
-	PortaleID = FixNumInt(Request("PortaleID"),0)
-	AnagraficaID = FixNumInt(Request("AnagraficaID"),IDUtente)
+	
 	VariantiID = Request("VariantiID")
 	MisureID = Request("MisureID")
 	SchPrezzo = Request("SchPrezzo")
@@ -1120,8 +1118,8 @@ function AggiornaElencoMarche(action)
                     <input type="hidden" name="back" value="<%= request("back") %>" />
                     <input type="hidden" value="<%= SchedaID %>" name="SchedaID" />
                     <input type="hidden" value="<%= ParamBack %>" name="ParamBack" />
-                    <div >
-                      <button class=" btn btn-primary" type="submit" ><%= BtnSalvaDati %></button>
+                    <div class="text-center">
+                      <button class=" btn btn-lg btn-primary" type="submit" ><%= BtnSalvaDati %></button>
                     </div></td>
                 </tr>
               </table>

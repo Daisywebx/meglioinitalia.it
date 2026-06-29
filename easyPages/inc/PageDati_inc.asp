@@ -11,7 +11,7 @@ Dim PageSEO, PageMetaDescr
 Dim PageFrame, PageModel 	  		
 Dim PageExist, bolPageCanc, bolPageMod 
 Dim riservato, visibile						'pagina ad accesso riservato
-Dim PageAutoreFirma, PageAutoreID, PageAutoreTipo, PageDataPub, PageDataDurata
+Dim PageAutoreFirma, PageAutoreID, PageAutoreTipo, PageDataPub, PageDataMod, PageDataDurata
 Dim NewsCorrelate, SchedeCorrelate
 Dim FileNome, FilePos
 Dim NascondiMenuSx, NascondiMenuDx, NascondiFooter, NascondiHeader, NascondiTitolo, NascondiTopSlider, NascondiCommenti
@@ -72,7 +72,7 @@ If opzNewsCalendario = True AND opzNewsFiltraXData=True Then
 	SelectSQL = SelectSQL & " AND datainizio<= Curdate()  AND (datafine>=Curdate()  OR IsNull(datafine) OR datafine='0000-00-00 00:00:00')"
 End If
 '*** Lettura Dati
-SQL = "SELECT Pages.PageID, Pages.PageCod, categoria.CategoriaCOD, Pages.PageTipo, Pages.PageLayout, Pages.DataPubblicazione, Pages.DataInizio, Pages.DataFine, Pages.Foto1, CONCAT_ws(' ', anagrafica.nome,anagrafica.cognome) AS nick, SchedeCorrelate,  Pages.FileNome, Pages.FilePos, Pages.MenuPos, Pages.MenuParent, Pages.MenuParent2,  anagrafica.TipoUtente, Pages.LinkAlternativo, Pages.ContaSub, AllegatiTot, MediaTot, FotoTot, Pages.hit, Pages.hitMobile"
+SQL = "SELECT Pages.PageID, Pages.PageCod, categoria.CategoriaCOD, Pages.PageTipo, Pages.PageLayout, Pages.DataPubblicazione, Pages.DataIns, Pages.DataMod, Pages.DataInizio, Pages.DataFine, Pages.Foto1, CONCAT_ws(' ', anagrafica.nome,anagrafica.cognome) AS nick, SchedeCorrelate,  Pages.FileNome, Pages.FilePos, Pages.MenuPos, Pages.MenuParent, Pages.MenuParent2,  anagrafica.TipoUtente, Pages.LinkAlternativo, Pages.ContaSub, AllegatiTot, MediaTot, FotoTot, Pages.hit, Pages.hitMobile"
 SQL = SQL & ", Pages.PageGallery, Pages.NascondiMenuSx, Pages.NascondiMenuDx, Pages.NascondiFooter, Pages.NascondiHeader, Pages.NascondiTitolo, Pages.NascondiCommenti, Pages.AnagraficaID, Pages.GalleryPosiz, Pages.PageBannerID, Pages.NascondiTopSlider, Pages.NascondiTitolo, Pages.BarraCondivisione, Pages.Riservato, Pages.Visibile, Pages.GestoreCanc, Pages.GestoreMod"
 SQL = SQL & ", Titolo" & LangArea & ", sottotitolo"& LangArea &", occhiello"& LangArea & ", Testo" & LangArea & ", TestoLat" & LangArea & ", anteprima" & LangArea & ", VarNome"& LangArea &", Keywords"& LangArea & ", MetaDescr"& LangArea &" , UrlRewrite"& LangArea &" , SettoreNome"& LangArea & ", Settore.MenuPos as SettoreMenupos, NewsCorrelate"& LangArea & ", MenuSezioni.MenuSezLabel_" & l(lang) & ", Categoria.CatNome"& LangArea& ", MenuTit"& LangArea
 If lang<>LangPred Then 
@@ -180,7 +180,9 @@ Else
 	PageAutoreTipo = rs("TipoUtente")
 	PageAutoreID = rs("AnagraficaID")
 	PageDataPub = rs("DataPubblicazione")
-	PageDataDurata = MostraBoxData(rs("DataInizio"), rs("DataFine"))
+	If IsNull(PageDataPub) Then PageDataPub = rs("DataIns")
+	PageDataMod = rs("DataMod")
+	PageDataDurata = MostraBoxData(rs("DataInizio"), rs("DataFine"), 0,"")
 	PageHit = rs("hit")
 	PageHitMobile = rs("hitMobile")
 	riservato = rs("riservato")
@@ -397,7 +399,7 @@ END SELECT
 
 '**Campi opzionali per categoria
 If CategoriaCOD<>CategoriaCODNavPred Then 
-	'TrovaNomeCategoriaFull(CategoriaCOD)
+	TrovaNomeCategoriaFull CategoriaCOD,lang
 	PagesImpostaCampiOpz(CategoriaCOD)
 	NascondiMenuSx = "1"
 End If

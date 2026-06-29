@@ -229,7 +229,7 @@ Else
 		  %>
 
           <% If TipoUtente=999 Then %>
-          <div class="text-center mb-3"> <a class="fancybox-media btn btn-pill btn-danger" target="_blank" data-fancybox="media-gallery" href="<%= CampoUrl(i) %>" title="Guarda il video"><i class="bi bi-camera-reels"></i> &nbsp;<%= NewsUrl(i) %> - Popup</a> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a class="btn btn-pill btn-info" title="<%= NewsUrl(i) %>" target="_blank" href="/easyAdmin/media/VideoYouTubeBg.asp?PageID=<%= PageID %>&Url=<%= i %>"><i class="bi bi-camera-reels"></i> &nbsp;<%= NewsUrl(i) %> -  Full Screen</a> </div>
+          <div class="text-center mb-3"> <a class="fancybox-media btn btn-pill btn-danger" target="_blank" data-fancybox="media-gallery" href="<%= CampoUrl(i) %>" title="Guarda il video"><i class="bi bi-camera-reels"></i> &nbsp;<%= NewsUrl(i) %> - Popup</a> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a class="btn btn-pill btn-info" title="<%= NewsUrl(i) %>" target="_blank" href="/easyAdmin/media/VideoYouTubeBg.asp?pageid=<%= PageID %>&Url=<%= i %>"><i class="bi bi-camera-reels"></i> &nbsp;<%= NewsUrl(i) %> -  Full Screen</a> </div>
           <!-- text-center -->
           <% End If 'TipoUtente=999 %>
           <%
@@ -254,14 +254,14 @@ Else
 			If PageModel=11	Then	'Tiles Grid (link esterno)
 			%>
           <!--<div class="text-center">
-			<button type="button" onClick="goToURL('parent','/easyPages/foto/ViewTilesGrid.asp?PageID=<%= PageID %>');return false" class="btn btn-large btn-light"><%= etiGallery %></button>
+			<button type="button" onClick="goToURL('parent','/easyPages/foto/ViewTilesGrid.asp?pageid=<%= PageID %>');return false" class="btn btn-large btn-light"><%= etiGallery %></button>
 		  </div>-->
           <% 
 		  If PageImg<>"" AND not IsNull(PageImg) Then 
 		  	PageIco = EsisteImg(eNImgPerc & "square/"& replace(PageImg,".","_m"))
 		  End If
 		  %>
-          <div id="btn-gallery" class="col-sm-12 text-center"> <a class="btn btn-lg btn-light" href="/easyPages/foto/ViewTilesGrid.asp?PageID=<%= PageID %>"><!--<img src="<%= PageIco %>" alt="View Gallery" style="max-width:300px; height:auto;" class="img-fluid img-circle">--> 
+          <div id="btn-gallery" class="col-sm-12 text-center"> <a class="btn btn-lg btn-light" href="/easyPages/foto/ViewTilesGrid.asp?pageid=<%= PageID %>"><!--<img src="<%= PageIco %>" alt="View Gallery" style="max-width:300px; height:auto;" class="img-fluid img-circle">--> 
             <span class="bi bi-camera fa-2x"></span> &nbsp;<%= etiGallery %></a> </div>
           <%
 			Else   	'**** Gallery in FancyBox (crea json immagini)
@@ -323,13 +323,15 @@ End If ' fine verifica se la pagina esiste
     <% If PageExist = True Then %>
     <!--#include virtual="/easyPages/inc/Modular_inc.asp"-->
     <div class="<%= cnfStileGriglia %>"> 
-        
-        
-        <!--CORRELATI --> 
-        <!--#include virtual="/easyPages/BoxPagesCorr_inc.asp"--> 
-        <!--include virtual="/easyPages/BoxSchedeCorr_inc.asp"-->
-        
-        
+
+	<!--CORRELATI -->
+	<!--#include virtual="/easyPages/BoxPagesCorr_inc.asp"--> 
+	<% 
+	If CategoriaCOD<>CategoriaCODNavPred Then %>
+	<!--#include virtual="/easyPortal/BoxAziende_inc.asp"-->
+	<% End If %>
+	<!--include virtual="/easyPages/BoxSchedeCorr_inc.asp"-->
+
 	<div id="page-buttons" class="row"> 
 		<div class="<%= MenuSxColumns %>"></div>
 		<div class="<%= ContColumns %>">
@@ -337,7 +339,7 @@ End If ' fine verifica se la pagina esiste
 				<div class="col-auto"><!--include virtual="/pagine/inc/UserButtons_inc.asp"--> </div>
 				<div class="col-auto"><!--include virtual="/pagine/inc/SocialBar_inc.asp"--></div>
 			</div>
-			<% ContaVisite PageID,1 %>
+			<% call ContaVisite(PageID,1) %>
 	  </div>
 	</div>
 		

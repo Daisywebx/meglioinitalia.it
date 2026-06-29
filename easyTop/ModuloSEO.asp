@@ -2,26 +2,35 @@
 
 Modifiche:
 
-Ultima modifica: 25/01/2024
+Ultima modifica: 24/07/2024
 Effettuata da: Davide
 
 -->
 
 <% If ModGoogle=True Then %>
+
 <tr>
-  <th class="hidden-xs" ><% rowcount = rowcount+1 %>
-    <%= rowcount %>
-  <% If ModLingue>1 Then Response.Write("." & i) %></th>
+  <td class="text-center" colspan="5">
+    <button id="btnAddSEO-<%= i %>" onclick="getAllValues(<%= i %>)" class="btn btn-success" type="button" style="margin-top:10px;"><%= etiCrea %> &nbsp;SEO</button>
+  </td>
+</tr>
+
+<tr>
+  <th ><% RowCounter rowcount, i %></th>
   <th><%= etiSEO1%>
   <br>
-    <button id="btnAddSEO1-<%= i %>" onclick="getValues('<%'= Keywords(i) %>', '<%= etiSEO1 %>', <%= i %>, 'Keywords')" class="btn btn-danger" type="button" style="margin-top:10px;"><%= etiCrea %> &nbsp;<%= etiSEO1 %></button> 
+    <button id="btnAddSEO1-<%= i %>" onclick="getValues('<%'= Keywords(i) %>', '<%= etiSEO1 %>', <%= i %>, 'Keywords')" class="btn btn-danger" type="button" style="margin-top:10px;" title="Rigenera Title" ><i class="bi bi-arrow-repeat bi-lg"></i>&nbsp;&nbsp;<%= etiSEO1 %></button> 
   </th>
 
   <td width="25%" id="TitleContainer">
+
+    <div class="input-group mb-3 titleInput<%= i %>" style="margin-bottom: 10px" id="Keywords1_Div<%= i %>">
+      <input type="text" name="Keywords<%= i %>" cols="50" rows="2" id="Keywords1_<%= i %>" class="form-control text-danger" required>
+    </div>
     <table>
-      <tbody id="tbody-sortable1" class="ui-sortable">
+      <tbody id="tbody-sortable1_lang<%= i %>" class="ui-sortable">
         <!-- Campi input Title -->
-        <% For y=1 to 3 %>
+        <% For y=2 to 4 %>
         <tr class="ui-sortable-handle">
         <td class="input-group mb-1 titleInput<%= i %>" style="margin-bottom: 10px" id="Keywords<%= y %>_Div<%= i %>" ondrop="drop(event, <%= i %>)" ondragover="allowDrop(event)">
           <i class="bi bi-arrow-down-up p-2" style="cursor: grab"></i>
@@ -39,12 +48,11 @@ Effettuata da: Davide
 
   <td rowspan="5">
     <!--  Select Preset -->
-    <select id="SEOpreset_<%= i %>" name="preset" size="1" class="form-control bg-dark text-white" style="margin-bottom: 15px; ">
-      <option value="0" <%= selected("",PresetID) %>><%= lScegli %></option>
-      <% For i_preset=0 to totPreset %>
-      <option value="<%= arrPreset(0,i_preset) %>" <%= selected(arrPreset(0,i_preset),PresetID) %>><%= arrPreset(1,i_preset) %></option>
-      <% Next %>
-    </select>
+
+    <div class="dropdown">
+      <input class="form-control mr-sm-2" type="text" name="cerca_<%= i %>" placeholder="Cerca il tuo Archivio SEO..." aria-label="cerca" id="cerca_<%= i %>" onkeyup="liveSearchList('cerca_<%= i %>', <%= i %>)">
+      <ul id="SEOpreset_<%= i %>" style="width: 100%; max-height: 49vh; overflow-x: hidden; padding: 0; margin-top: 10px" class="dropdown-menu" aria-labelledby="dropdownMenuButton1" name="preset" id="listaLiveDropdown"></ul>
+    </div>
     <!-- Lista criteri dai quali scegliere -->
     <div id="listCriteriSwap_<%= i %>" style="overflow-y: scroll; max-height: 300px">
     <!--  <table class="table" id="tabellaCriteri" style="max-height: 70vh; overflow: auto; width: 100%;">
@@ -64,6 +72,8 @@ Effettuata da: Davide
     <div class="snippet-titolo"><p id="snippetTitle_<%= i %>"></p></div>
     <div class="snippet-testo"><p id="snippetDescr_<%= i %>"></p></div>
   </div>  
+  <div class="text-center small"><button id="refreshSnippet" onclick="buildSnippet(<%= i %>)" class="btn btn-primary" type="button" style="margin-top:10px;" title="Aggiorna Snippet"><i class="bi bi-arrow-repeat bi-lg"></i>&nbsp;&nbsp;Snippet</button></div>
+
 
   </td>
 
@@ -88,12 +98,10 @@ Effettuata da: Davide
 </tr>
 <% End If 'ModGoogle=True%>
 <tr>
-  <th class="hidden-xs" > <% rowcount = rowcount+1 %>
-    <%= rowcount %>
-  <% If ModLingue>1 Then Response.Write("." & i) %></th>
+  <th ><% RowCounter rowcount, i %></th>
   <th ><%= etiSEO2 %>
     <br>
-    <button id="btnAddSEO2-<%= i %>" onclick="getValues('<%'= MetaDescr(i) %>', '<%= etiSEO2 %>', <%= i %>,'MetaDescr')" class="btn btn-warning" type="button"><%= etiCrea %> &nbsp;<%= etiSEO2 %></button> 
+    <button id="btnAddSEO2-<%= i %>" onclick="getValues('<%'= MetaDescr(i) %>', '<%= etiSEO2 %>', <%= i %>,'MetaDescr')" class="btn btn-warning" type="button" title="Rigenera Title" ><i class="bi bi-arrow-repeat bi-lg"></i>&nbsp;&nbsp;<%= etiSEO2 %></button> 
   </th>
 
   <!-- Campi input Description -->
@@ -102,11 +110,12 @@ Effettuata da: Davide
       <!-- Incipit -->
     <div class="input-group mb-3 descrInput<%= i %>" style="margin-bottom: 10px" id="MetaDescr99_Div<%= i %>">
       <button class="btn btn-outline-secondary" type="button" id="button-addon2" onclick="getValues('<%'= MetaDescr(i) %>', '<%= etiSEO2 %>', <%= i %>, 'MetaDescr', '99')"><i class="bi bi-arrow-repeat updateKeyBtn"></i></button>
-      <input type="text" name="MetaDescr<%= i %>" cols="50" id="MetaDescr99_<%= i %>" class="form-control text-danger">
+      <input type="text" name="MetaDescr<%= i %>" cols="50" rows="2" id="MetaDescr99_<%= i %>" class="form-control text-danger">
+      <button class="btn btn-outline-danger" type="button" id="button-addon2" onclick='removeValue(<%= i %>, "MetaDescr", 99)'><i class="bi bi-trash deleteKeyBtn"></i></button>
     </div>
 
     <table>
-      <tbody id="tbody-sortable2" class="ui-sortable">
+      <tbody id="tbody-sortable2_lang<%= i %>" class="ui-sortable">
         <!-- Campi Description dopo l'incipit -->
         <% For y=1 to 6 %>
         <tr class="ui-sortable-handle">

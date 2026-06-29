@@ -21,7 +21,7 @@ SELECT CASE lcase(BoxMostra)
 	  BoxOffset = eval( "BoxMax" & BoxMostra)
 	  BoxMax = BoxOffset*3
 	  If sezione <> "" Then 
-	  	BoxSezione = LabelMenu(sezione)	
+	  	BoxSezione = LabelMenu(sezione)
 	  Else
 	  	BoxSezione = eval("l" & BoxMostra)
 	  End If
@@ -62,7 +62,6 @@ SELECT CASE lcase(BoxMostra)
 END SELECT
 
 'If Home=True Then BoxSezione=""
-
 If BoxColStile = "" Then BoxColStile = "col-sm-" & BoxMaxEvid3
 
 BoxRndEvid =  False			'con il carosello la randomizzazzione è inutile (credo)
@@ -81,15 +80,15 @@ If BoxMax>0 Then
 	End If
 
 	If totBox>=0 Then
-		Response.Write("<section id=""boxcont-"& BoxMostra &""" class=""boxevidenza "& BoxContStile &""">")
-		If BoxSezione<>"" then Response.Write("<div class=""heading brd-std""><h4>"& BoxSezione &"</h4></div>")
-		Response.Write("<ul id=""owl-"& BoxMostra &""" class=""owl-carousel owl-theme list-unstyled"">")
+		Response.Write("<section id=""boxcont-"& BoxMostra &""" class=""boxevidenza "& BoxContStile &" mb-5"">")
+		If BoxSezione<>"" then Response.Write("<div class=""heading brd-std""><h2>"& BoxSezione &"</h2></div>")
+		Response.Write("<div class=""owl-"& BoxMostra &""" class=""owl-carousel owl-theme list-unstyled"">")
 		FOR Box_i = 0 TO TotBox
 		  BoxSkip = Box_i
 		  BoxNewsLeggiDati()
 		  BoxNewsCreaView()		' definita in FncBox
 		NEXT 
-		Response.Write("</ul><!--owl-->")
+		Response.Write("</di><!--owl-->")
 	  %>
 <%
 	Response.Write("</section><!--boxcont-->")

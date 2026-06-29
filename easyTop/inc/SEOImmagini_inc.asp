@@ -143,7 +143,7 @@ End If
 		FotoExtraID = rs("FotoExtraID")
 		IDcollegatoVal = rs(IDcollegato)
 		If IDcollegato="PageID" AND cint(IDcollegatoVal) = cint(pagNewsHome) Then 
-			LinkModificaFull = "/easyPages/foto/CoverMod.asp?PageID=" & pagNewsHome
+			LinkModificaFull = "/easyPages/foto/CoverMod.asp?pageid=" & pagNewsHome
 		Else
 			LinkModificaFull = LinkModifica & IDcollegatoVal
 		End If

@@ -43,7 +43,7 @@ testo = REPLACE(testo, vbCrLf, "<br />", 1, -1, 0)  'mantiene "a capo" nel corpo
 LinkScheda = CreaLinkCompleto(CreaLinkNews(PageTitolo, PageID,Lang))
 
 
-backpage = "/easyPages/Contatti.asp?PageID=" & PageID
+backpage = "/easyPages/Contatti.asp?pageid=" & PageID
 Titolopagina = etiLinkMail
 
 '*** Scelta destinatari

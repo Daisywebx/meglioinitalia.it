@@ -1,6 +1,10 @@
 <!--#include virtual="/easyAdmin/ASPheader.asp"-->
+<!--#include virtual="/easyAdmin/function/fncAdmin.asp"-->
 <!--#include virtual="/easyAdmin/function/fncSEO.asp"-->
 <%
+
+'*** REV. Davide 2024-07-25
+
 If TipoUtente<UtenteMinNews Then	'vedi aspheader.asp
 	Response.Redirect "/entra"
 End If 
@@ -9,17 +13,16 @@ ModuloID = 3
 bcLiv2 = etiGestione & " " & lPagina
 
 'on error resume next
-Dim PortaleID
+Dim PortaleID, POAzienda
 Dim AnagraficaID, TipoAnagrafica
-Dim Titolo, MetaDescr, Keywords, POSlug
+Dim Titolo, MetaDescr, Keywords, POSlug, strPaginaCanonical
 Dim PageSEO, PageMetaDescr', PageTitolo, PagePreview, 
 Dim LinkVedi
 Dim PresetID
 Dim SQL, rs
 Dim Tabsel, ParamBack
 Dim conta, i, y
-Dim rowcount
-
+Dim rowCount
 
 ReDim Titolo(LangMax)
 Redim MetaDescr(LangMax)
@@ -49,14 +52,14 @@ End If
 ConnectionApri()
 If tokenSEO <> "" Then CreaSEOPresetAttiviArr(0)
 If request("error") = 1 Then	'correzione dati sbagliati
-  Titolo = Request("POAzienda")
+  Titolo(1) = Request("POAzienda")
   MetaDescr(1) = Request("MetaDescr_it")
   Keywords(1) = Request("Keywords_it")
   POSlug = Request("POSlug")
 Else
 	Set rs = Server.CreateObject("ADODB.Recordset")
 	'*** verifica esistenza PortaleID (in caso di lingua aggiunta successivamente
-	SQL = "SELECT PortaleID, CategoriaID FROM Portale WHERE PortaleID=" & PortaleID
+	SQL = "SELECT PortaleID, CategoriaID FROM Portale WHERE PortaleID=" & FixNumInt(PortaleID,0)
 	rs.Open SQL, Connection, adOpenStatic, adLockOptimistic
 	If rs.EOF Then
 		errore = errore + 1
@@ -75,12 +78,12 @@ Else
 			conta = 1
 			For i=1 to Langmax	
 				If Eval("lang"&i)=True Then
-					Titolo = rs("POAzienda")
-					MetaDescr = rs("MetaDescr_it")
-					Keywords = rs("Keywords_it")
-					POSlug = rs("POSlug")
+					Titolo(i) = rs("POAzienda")
+					MetaDescr(i) = rs("MetaDescr_it")
+					Keywords(i) = rs("Keywords_it")
 				End If
 			Next
+      POSlug = rs("POSlug")
 		End If 		' rs.EOF (modifica)
 		rs.close
 	End If	'errore=0
@@ -110,9 +113,9 @@ SELECT CASE MsgCase
 	MsgTesto = ""		'"<strong>Attenzione!</strong> Non abbandonare la pagina prima di aver salvato i dati."
 END SELECT
 
-
-TitoloPagina = etiKeywords 
-TitoloPagina = "<em>" & TitoloPagina & "</em>: " & Titolo
+POAzienda = Titolo(1) 'serve per la creazione dello snippet
+TitoloPagina = Titolo(1) 
+TitoloPagina = "<em>" & TitoloPagina & "</em>: " & Titolo(1)
 defaultTitle = CDSN & " "& etiPDC&": " & TitoloPagina
 
 %>
@@ -128,7 +131,6 @@ defaultTitle = CDSN & " "& etiPDC&": " & TitoloPagina
 <!-- #EndEditable -->
 <!--#include virtual="/easyAdmin/dashboard/inc/AdmStile_inc.asp"-->
 <!-- #BeginEditable "head" -->
-<script src="/easyTop/assets/gestioneSEO.js"></script>
 <!-- #EndEditable -->
 </head>
 <body class="<%= cssBodyClass %>">
@@ -145,37 +147,50 @@ defaultTitle = CDSN & " "& etiPDC&": " & TitoloPagina
        
         <%   
 		If errore=0 Then %>
-        <form action="/easyPortal/POSEOAgg.asp" method="post" name="ModificaDati" id="ModificaDati"  >
+        <form action="/easyPortal/POSEOAgg.asp" method="post" name="ModificaDati" id="ModificaDati" novalidate>
         <% i=1 %>
           <div class="no-table-xs">
             <table width="100%" cellpadding="0" cellspacing="0" class="table table-bordered">
 
-              <!--#include virtual="/moduloSEO.asp" -->
+              <!--#include virtual="/easyTop/moduloSEO.asp" -->
 
               <tr>
-                <th class="hidden-xs"> <% rowcount = rowcount+1 %>
-                  <%= rowcount %> </th>
+                <th ><% RowCounter rowcount, i %></th>
                 <th > <%= EtiFullTitle %> <%= FncIconRequired%></th>
-                <td colspan="2" ><input name="titolo" type="text" id="titolo" value="<%= Titolo %>" class="form-control multilang">
+                <td colspan="2" ><input name="titolo" type="text" id="titolo<%= langPred %>" value="<%= Titolo(LangPred) %>" class="form-control multilang">
                   <% CheckLunghezzaTesto "titolo"& i, 100 %></td>
                 <td width="300" class="hidden-xs"><p>Scrivi un titolo che illustri in sintesi il contenuto della pagina.</p>
                   <p>&nbsp;</p></td>
               </tr>
               <tr>
-                <th class="hidden-xs"><%rowcount = rowcount+1 %>
-                  <%= rowcount %> </th>
+                <th ><% RowCounter rowcount, i %></th>
                 <th ><%= etiURLRewrite %></th>
-                <td colspan="2" ><input name="POSlug" type="text" id="POSlug" value="<%= POSlug %>" class="form-control multilang">
+                <td colspan="2" ><input class="form-control multilang" name="POSlug" type="text" id="POSlug" value="<%= POSlug %>" >
                   <% CheckLunghezzaTesto "POSlug"& i,50 %>
                   <% 
-PaginaCanonical = POSlug
-If POSlug="" Then PaginaCanonical = Titolo
-%>
-                  <p>URL attuale: <em><%= CreaLinkPortal(PaginaCanonical, PortaleID,lang) %></em></p></td>
-                <td width="300"  class="hidden-xs">Scrivi una frase significativa<br>
+                  strPaginaCanonical = POSlug
+                  If POSlug="" Then strPaginaCanonical = Titolo(1)
+                  strPaginaCanonical = CreaLinkPortal(strPaginaCanonical, PortaleID,lang)
+                  %>
+                  <p>URL attuale: <em><%= strPaginaCanonical %></em></p></td>
+                  <td width="300"  class="hidden-xs">Scrivi una frase significativa<br>
                   <strong>contenente criteri SEO</strong><br>
                   usando non più di 5/6 parole</td>
               </tr>
+              <!-- QR CODE -->  
+              <tr>
+                <th class="hidden-xs"><% RowCounter rowcount, i %></th>
+                <th >QR Code </th>
+                <td colspan="2" >
+                <%
+                '//*** QR CODE
+                 MostraQRCode strPaginaCanonical, 150 
+                %>
+                </td>
+              </tr>
+
+
+
             </table>
           </div>
           
@@ -231,7 +246,6 @@ If POSlug="" Then PaginaCanonical = Titolo
 <script src="/easyTop/assets/gestioneSEO.js"></script>
 
 <script type='text/javascript'>
-
 var linguaAttiva = "<%= ActiveLang %>";
 var langmax = "<%= LangMax %>";
 
@@ -241,18 +255,35 @@ var langmax = "<%= LangMax %>";
   var title = "<%= Keywords(i) %>";
   var descr ="<%= MetaDescr(i) %>";
 
-  if (title != "" && descr != ""){
-    $('#SEOpreset_<%= i %>').val(0);
+  var titleDefault ="<%= defaultTitle %>";
+  var descrDefault ="<%= defaultDescription %>";
 
-    getValues(title, "<%= etiSEO1 %>", <%= i %>, "Keywords");
-    getValues(descr, "<%= etiSEO2 %>", <%= i %>, "MetaDescr");     
+  if (title != "" || descr != ""){
+    if (title != ""){
+      getValues(title, "<%= etiSEO1 %>", <%= i %>, "Keywords");
+    }
+
+    if (descr != ""){
+      getValues(descr, "<%= etiSEO2 %>", <%= i %>, "MetaDescr");     
+    }
   }
 
-  $('#SEOpreset_' + <%= i %>).on('change', function (e) {
-    createSwapList(<%= i %>);
-  });
+  if (getCookie("presetID_" + <%= i %>)){
+      initSearchList('cerca_<%= i %>', <%= i %>, getCookie("presetID_" + <%= i %>));
+      createSwapList(<%= i %>, getCookie("presetID_" + <%= i %>));  
+  } 
+  
+  if (!getCookie("presetID_" + <%= i %>)){
+      initSearchList('cerca_<%= i %>', <%= i %>);
+  }
 
-  createSwapList(<%= i %>);
+  let titolo =  $("#titolo" + <%= i %>).val();
+  if($("#Keywords1_" + <%= i %>).val() == ""){
+    $("#Keywords1_" + <%= i %>).val(titolo)
+    buildSnippet(<%= i %>)
+  }
+  
+  initSortable(<%= i %>); // Inizializzo le liste riordinabili per ogni tab quindi a seconda della lingua
 <%
   End If
 Next

@@ -3,7 +3,7 @@ LangArea = "_" & l(lang)
 
 '*** Generale
 Const ePIco = True
-Const Portalemappa = False
+Const Portalemappa = True
 Const Portaleins = False
 Const Portalenews = False
 Const Portalegallery = False
@@ -66,4 +66,17 @@ ePlbool(1) = ""
 ePlbool(2) = ""
 ePlbool(3) = ""
 
+
+'*** easyMap - TEMP
+FUNCTION DefinisciCoordTipo
+	'SELECT CASE Left(CategoriaCOD,3) 'DA SISTEMARE DEFINITIVAMENTE!!!!
+	' 	CASE "002" 'Vendite
+	' 	DefinisciCoordTipo = 1
+	' 	CASE "003" 'Locazioni
+	' 	DefinisciCoordTipo = 2
+	' 	'CASE "004" 'Cessione attività
+	' 	'DefinisciCoordTipo = 3
+	' END SELECT
+	    If DefinisciCoordTipo="" OR IsNull(DefinisciCoordTipo) Then DefinisciCoordTipo = 1
+END FUNCTION
 %>

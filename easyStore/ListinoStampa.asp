@@ -99,7 +99,7 @@ rs.close
                 <% strSelect_onChange = " onChange=""document.FrmCerca.submit()""" %>
                 <div class="piccolo"><%= EtiCategorie %></div>
                 
-                <% SelectCategoria "CategoriaCOD", ModuloID, False  %> 
+                <% SelectCategoria "CategoriaCOD", ModuloID, False, ""  %> 
                 
               </div>
               <% If opzVarianti=True Then %>

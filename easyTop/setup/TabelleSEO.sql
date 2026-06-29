@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Creato il: Gen 12, 2024 alle 15:07
+-- Creato il: Mar 07, 2024 alle 10:02
 -- Versione del server: 5.7.37-log
 -- Versione PHP: 8.2.6
 
@@ -18,7 +18,7 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Database: `mItalia`
+-- Database: `mitalia`
 --
 
 -- --------------------------------------------------------
@@ -72,7 +72,7 @@ CREATE TABLE `seo_modulo` (
 
 CREATE TABLE `seo_preset` (
   `PresetID` int(11) NOT NULL,
-  `PresetNome` varchar(50) NOT NULL,
+  `PresetNome` varchar(150) NOT NULL,
   `PresetList` smallint(6) NOT NULL DEFAULT '9999',
   `PresetLang` tinyint(4) NOT NULL DEFAULT '1',
   `AnagraficaID` mediumint(9) NOT NULL DEFAULT '0',

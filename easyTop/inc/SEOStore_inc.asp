@@ -62,7 +62,7 @@ Else
 End If
 CreaPaginazione pg, conta, Paging, 10, strLink 
 
-SQL = "SELECT SchedaID, SchCOD, SchNome"& LangArea &", SchAnteprima"& LangArea & ", SchDescr"& LangArea & ", VarNome, SchKeywords"& LangArea &", SchMetaDescr" & LangArea &", Categoria.CategoriaCOD, SubcatCOD, SettoreNome" & LangArea & ", CatNome" & LangArea  & " , SubcatNome"& LangArea  &", SettoreSEO" & LangArea & ", CatSEO" & LangArea  & " , SubcatSEO"& LangArea 
+SQL = "SELECT SchedaID, SchCOD, SchSlug"& LangArea &",  SchNome"& LangArea &", SchAnteprima"& LangArea & ", SchDescr"& LangArea & ", VarNome, SchKeywords"& LangArea &", SchMetaDescr" & LangArea &", Categoria.CategoriaCOD, SubcatCOD, SettoreNome" & LangArea & ", CatNome" & LangArea  & " , SubcatNome"& LangArea  &", SettoreSEO" & LangArea & ", CatSEO" & LangArea  & " , SubcatSEO"& LangArea 
 SQL = SQL & " FROM (((CatSchede LEFT JOIN Varianti ON CatSchede.VariantiID = Varianti.VariantiID) LEFT JOIN SottoCategoria ON CatSchede.SubcatID = SottoCategoria.SubcatID) LEFT JOIN Categoria ON CatSchede.CategoriaID = Categoria.CategoriaID)"
 SQL = SQL & " LEFT JOIN Settore ON Categoria.SettoreID = Settore.SettoreID"
 SQL = SQL & SelectSQL
@@ -104,9 +104,9 @@ If Not rs.EOF Then
 		  SubcatBmk = rs("SubcatCOD")
 		  CategoriaCOD = rs("CategoriaCOD")
 		  If SubcatBmk<>"" And Not IsNull(SubcatBmk) AND SubcatBmk<>"" Then
-			  TrovaNomeCategoriaFull SubcatBmk
+			  TrovaNomeCategoriaFull SubcatBmk, lang
 		  Else
-			  TrovaNomeCategoriaFull CategoriaCOD
+			  TrovaNomeCategoriaFull CategoriaCOD, lang
 		  End If
 		  Response.Write("<tr class=""bg-warning bg-opacity-25""><td colspan=""8""><strong>"& ucase(NomeCategoriaFull) & "</strong></td></tr>" & vbcrlf)
 		 
@@ -115,7 +115,7 @@ If Not rs.EOF Then
 		PageTitolo = rs("SchNome" & LangArea)
 		If PageTitolo = "" Or IsNull(PageTitolo) Then PageTitolo = rs("SchCOD")
 		VarNome = rs("VarNome")
-		If VarNome<>"" AND Not IsNull(VarNome) Then PageTitolo = PageTitolo & " " &  VarNome
+		'If VarNome<>"" AND Not IsNull(VarNome) Then PageTitolo = PageTitolo & " " &  VarNome
 		PageSEO = rs("SchKeywords" & LangArea)
 		PageMetaDescr = rs("SchMetaDescr" & LangArea)
 		If PageMetaDescr="" Or IsNull(PageMetaDescr) Then
@@ -125,6 +125,12 @@ If Not rs.EOF Then
 		End If
 		If PageMetaDescr="" Or IsNull(PageMetaDescr) Then PageMetaDescr = metaDescription
 		PagePreview = rs("SchAnteprima" & LangArea)
+
+		If rs("schSlug" & LangArea)<>"" Then 
+			PaginaURLRewrite = rs("schSlug" & LangArea)
+		Else
+			PaginaURLRewrite = CreaSlug(PageTitolo)
+		End If
 
 		CreaSnippet 2, SchedaID
 		
@@ -136,7 +142,17 @@ If Not rs.EOF Then
 		Response.Write("<tr>"& vbcrlf)
 		Response.Write("<td  align=""right""><a href=""" & LinkVedi &""" target=""_blank""><strong>" & SchedaID &"</strong></a></td>")
 		Response.Write("<td  align=""center""><a class=""btn btn-danger"" href="""& LinkModifica &""" title="""& etiEditSEO1 &"""  style=""padding:4px 6px;""><img src=""/easyAdmin/dashboard/images/icoSEO1.png""></a></td><td>"& rs("SchCOD")&"</td>")
-		Response.Write("<td >" & rs("SchNome" & LangArea) & "</td><td>"& VarNome &"</td>")
+		'Response.Write("<td >" & rs("SchNome" & LangArea) & "</td>")
+		
+		Response.Write("<td><strong>" & PageTitolo &"</strong>")
+        If ModURLRewrite=True Then
+            Response.Write("<br /><span class=""text-primary "" title="""& etiURLRewrite &""" ><i>" & PaginaURLRewrite &"</i></span>")
+        End If
+        Response.Write("</td>")
+
+
+
+		Response.Write("<td>"& VarNome &"</td>")
 		Response.Write("<td><button type=""button"" class=""btn btn-success"" data-bs-toggle=""modal"" title=""Simulazione snippet"" data-bs-toggle=""tooltip"" data-bs-target=""#snippet"" data-snptitolo="""& SnippetTitolo &""" data-snptesto="""& SnippetTesto &""" data-snplink="""& SnippetLink &"""><i class=""fab fa-google"" aria-hidden=""true""></i></td>")
 		
 		Response.Write("<td >" & rs("SchKeywords" & LangArea) &"&nbsp;</td>")

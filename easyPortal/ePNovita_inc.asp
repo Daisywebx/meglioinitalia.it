@@ -36,7 +36,7 @@ Set rsNovita = Server.CreateObject("ADODB.Recordset")
 rsNovita.Open SQLnovita, Connection, adOpenKeyset, adLockOptimistic 
 
 If request("IDcat")="" OR rsNovita.EOF  Then
-	sottotitolo = "&sub1="& SezioneTit &"&sub2=+Nuovi iscritti"
+	sottotitolo = "&sub1=Novita&sub2=+Nuovi iscritti"
 Else
 	sottotitolo = "&sub1="& rsNovita("SettoreNome1") &"&sub2=+Nuovi iscritti"
 End If
@@ -80,9 +80,9 @@ Else
 		'*** DESCRIZIONE
 		NovDescr = Trim(NovDescr)
 		If Len(NovDescr)<4 OR ISNull(NovDescr) Then
-			NovDescr = NovDescr & " §§§ " 'corregge il campo incompleto per lo splittamento della traduzione
+			NovDescr = NovDescr & " ï¿½ï¿½ï¿½ " 'corregge il campo incompleto per lo splittamento della traduzione
 		End If
-		arrdescr = split(NovDescr,"§§§")
+		arrdescr = split(NovDescr,"ï¿½ï¿½ï¿½")
 		If lang = 2 And UBound(arrdescr)>1 Then
 				NovDescr = arrdescr(1)
 		Else

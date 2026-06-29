@@ -37,7 +37,7 @@ If PageID>0 Then
 	SQL = SQL & " WHERE PageID=" & PageID
 	Connection.Execute SQL 
 	'Response.Write(SQL)
-	'***visilità/riservato per subordinate
+	'***visilitï¿½/riservato per subordinate
 	If campo="riservato" OR campo="visibile" Then
 		SQL = "UPDATE Pages SET "& campo& "='"& NewValCampo &"' WHERE MenuParent=" & PageID & " OR  MenuParent2=" & PageID 
 		Connection.Execute SQL 
@@ -48,6 +48,6 @@ If PageID>0 Then
 End If
 
 BackPage = "/easyPages/PagesElenco.asp?" & Paramback & "#" & PageID
-If back = "pub" Then  BackPage = "/easyPages/Page.asp?PageID=" & PageID
+If back = "pub" Then  BackPage = "/easyPages/Page.asp?pageid=" & PageID
 If err=0 Then Response.Redirect BackPage
 %>

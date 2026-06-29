@@ -47,7 +47,7 @@ require_once $_SERVER['DOCUMENT_ROOT'] . "/easyAdmin-php/init.php";
     <div class="form-group privacy-cont"> 
       <label class="checkbox-cont">
         <input name="PresaVisione" id="PresaVisione" type="checkbox" value="True" required>
-        <span class="checkmark"></span> &nbsp;Inviando questo form, dichiaro di aver letto e accettato la Privacy Policy e le condizioni d'uso del sito pragaviaggi.it. <a data-fancybox="" title="Privacy Policy" rel="noopener" class="fancyboxIframe" data-type="iframe" data-src="/easyPages/PagePopUp.asp?PageID=28&amp;pop=1" href="javascript:;" target="_blank">Leggi tutto</a></label>
+        <span class="checkmark"></span> &nbsp;Inviando questo form, dichiaro di aver letto e accettato la Privacy Policy e le condizioni d'uso del sito pragaviaggi.it. <a data-fancybox="" title="Privacy Policy" rel="noopener" class="fancyboxIframe" data-type="iframe" data-src="/easyPages/PagePopUp.asp?pageid=28&amp;pop=1" href="javascript:;" target="_blank">Leggi tutto</a></label>
         <div class="invalid-feedback">Occorre la privacy</div>
     </div>
 
@@ -73,7 +73,7 @@ require_once $_SERVER['DOCUMENT_ROOT'] . "/easyAdmin-php/init.php";
 
     <div class="form-check privacy-cont">
         <input name="PresaVisione"  type="checkbox" value="True" required><label class="checkbox-cont">
-        <span class="checkmark"></span> &nbsp;Inviando questo form, dichiaro di aver letto e accettato la Privacy Policy e le condizioni d'uso del sito pragaviaggi.it. <a data-fancybox="" title="Privacy Policy" rel="noopener" class="fancyboxIframe" data-type="iframe" data-src="/easyPages/PagePopUp.asp?PageID=28&amp;pop=1" href="javascript:;" target="_blank">Leggi tutto</a></label>
+        <span class="checkmark"></span> &nbsp;Inviando questo form, dichiaro di aver letto e accettato la Privacy Policy e le condizioni d'uso del sito pragaviaggi.it. <a data-fancybox="" title="Privacy Policy" rel="noopener" class="fancyboxIframe" data-type="iframe" data-src="/easyPages/PagePopUp.asp?pageid=28&amp;pop=1" href="javascript:;" target="_blank">Leggi tutto</a></label>
         <div class="invalid-feedback">Occorre la privacy</div>
     </div>
 

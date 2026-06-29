@@ -1,5 +1,5 @@
 <?php
 return [
-'etiFiltri' => 'filtres',
-'etiAvviso' => 'avis '
+"etiFiltri" => "filtres",
+"etiAvviso" => "avis "
 ];

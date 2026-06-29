@@ -55,7 +55,7 @@ azione = "verifica"
 CancID = Trim(Request("cid"))
 PortaleID  = Trim(Request("PortaleID"))
 conferma = Trim(Request("conferma"))
-backpage = "/easyPortal/ePMod_Admin.asp?ID=" & PortaleID
+backpage = "/easyPortal/AdmSchedaMod.asp?ID=" & PortaleID
 ParamBack = Request("ParamBack")
 If ParamBack<>"" Then backpage = backpage &  ParamBack
 ParamBack = Request("ParamBack")

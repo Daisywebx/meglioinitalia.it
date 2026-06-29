@@ -96,9 +96,9 @@ if conta >0 then
     xml = xml & "<title><![CDATA[" & rs("Titolo"& Lang) & "]]></title>"
     xml = xml & "<description><![CDATA[" & descrizione & "]]></description>"
 	xml = xml & "<pubDate>" & DataRFC(rs("DataInizio")) & "</pubDate>"
-    xml = xml & "<link><![CDATA[http://www."& CDSN& "/easyPages/Page.asp?PageID=" & rs("PageID") & "]]></link>"
-	xml = xml & "<guid><![CDATA[http://www."& CDSN& "/easyPages/Page.asp?PageID=" & rs("PageID") & "]]></guid>"
-	xml = xml & "<category domain=""http://www."& CDSN& "/easyPages/Page.asp?PageID="& PageID &""">"& rs("CatNome"& Lang) &"</category>"
+    xml = xml & "<link><![CDATA[http://www."& CDSN& "/easyPages/Page.asp?pageid=" & rs("PageID") & "]]></link>"
+	xml = xml & "<guid><![CDATA[http://www."& CDSN& "/easyPages/Page.asp?pageid=" & rs("PageID") & "]]></guid>"
+	xml = xml & "<category domain=""http://www."& CDSN& "/easyPages/Page.asp?pageid="& PageID &""">"& rs("CatNome"& Lang) &"</category>"
 	If FotoURL<>"" Then
 		xml = xml & "<enclosure url=""" & FotoUrl & """ length="""& FileSize&""" type=""image/jpeg"" />"
 	End If

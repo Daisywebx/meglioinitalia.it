@@ -146,13 +146,13 @@ pageMetaTitle = CDSN & " "& etiPDC&": " & TitoloPagina
           <div class="h_title3"><%= etiElenco %> Archivi SEO</div>
           <table class="table table-striped">
             <tr>
-              <th width="30">ID</th>
-              <th width="80%"><%= FncIcoOrdina("PresetNome",etiordina, "t") %></th>
+              <th width="3%">ID</th>
+              <th width="65%"><%= FncIcoOrdina("PresetNome",etiordina, "t") %></th>
               <% If ModMultiLingua=True AND cnfSEOPresetLang = True Then %>
               <th><%= etiLang %></th>
               <% End If %>
-             <th>filtro</th>
-              <th width="100" class="text-right" nowrap="nowrap">n° criteri</th>
+             <th width="5%">filtro</th>
+              <th width="5%" class="text-right" nowrap="nowrap">n° criteri</th>
               <th colspan="5" class="text-center"><%= etiAzioni %></th>
             </tr>
             <% 
@@ -181,7 +181,7 @@ SQL = SQL & OrdinaSQL
 	%>
             <form action="/easyTop/PresetAgg.asp" method="post" name="FrmElenco" id="FrmElenco">
               <tr <%= bg %>>
-                <td class="text-right"><%= PresetID %></td>
+                <td class="text-center"><%= PresetID %></td>
                 <td><input class="form-control" type="text" name="PresetNome" value="<%= rs("PresetNome") %>" size="30"/></td>
                 <% If ModMultiLingua=True AND cnfSEOPresetLang = True Then %>
                 <td><select name="PresetLang">
@@ -195,7 +195,7 @@ SQL = SQL & OrdinaSQL
 %>
                   </select></td>
                 <% End If %>
-                <td><input class="form-control" name="filtropreset" value="<%= filtropreset %>" type="text"></td>
+                <td><input class="form-control text-center" name="filtropreset" value="<%= filtropreset %>" type="text"></td>
                 <td class="text-right"><%= TotCriteri %></td>
                 <td width="50" class="text-right"><input type="hidden" name="PresetID" value="<%= PresetID%>" />
                   <button class="btn btn-warning" type="submit" title="<%= EtiAggiornaRiga %>&nbsp;<%= PresetNome %>" data-bs-toggle="tooltip"><i class="bi bi-arrow-clockwise"></i></button></td>

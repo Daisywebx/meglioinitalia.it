@@ -126,7 +126,7 @@ ParamBack = ParamPagina(ParamBack,"FotoID")
 ParamBack = ParamPagina(ParamBack, "PageID")
 ParamBack = ParamPagina(ParamBack, "FotoGruppo")
 ParamBack = ParamPagina(ParamBack, "FotoGruppoSel")
-backPage = "/easyPages/Foto/FotoMod.asp?PageID="& PageID & "&FotoGruppoSel=" & FotoGruppo& ParamBack
+backPage = "/easyPages/Foto/FotoMod.asp?pageid="& PageID & "&FotoGruppoSel=" & FotoGruppo& ParamBack
 
 '*** parametri immagini
 SliderSize = eval("opzNewsSliderSize" & FotoGruppo)

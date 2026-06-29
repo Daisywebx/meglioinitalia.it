@@ -245,7 +245,7 @@ SELECT CASE MsgCase
 	If LinkAlternativo<>"" Then
 		MsgTesto = "Questa pagina è attualmente impostata come <br /><strong>Pagina di reindirizzamento verso l'URL: <strong>"& LinkAlternativo &"</strong> (URL alternativo)<br>Non è previsto l'inserimento di contenuti."
 	Else
-		MsgTesto = "Il parametro LAYOUT DI PAGINA di questa pagina è attualmente impostato come <br /><strong>Pagina di raccordo: nessun contenuto, solo anteprima delle pagine subordinate</strong>.<br /><br />Per questo motivo <strong>l'editor non è attivo</strong>.<br /><br />Se desideri aggiungere del contenuto, devi dapprima modificare il parametro LAYOUT DI PAGINA <br />nella sezione <a href=""/easyPages/DatiMod.asp?PageID="& PageID &  ParamBack&""">"&EtiPageDetails&"</a> [ LAYOUT DI PAGINA &gt;&gt; PageTipo ]"
+		MsgTesto = "Il parametro LAYOUT DI PAGINA di questa pagina è attualmente impostato come <br /><strong>Pagina di raccordo: nessun contenuto, solo anteprima delle pagine subordinate</strong>.<br /><br />Per questo motivo <strong>l'editor non è attivo</strong>.<br /><br />Se desideri aggiungere del contenuto, devi dapprima modificare il parametro LAYOUT DI PAGINA <br />nella sezione <a href=""/easyPages/DatiMod.asp?pageid="& PageID &  ParamBack&""">"&EtiPageDetails&"</a> [ LAYOUT DI PAGINA &gt;&gt; PageTipo ]"
 	ENd If
 
 	CASE "PaginaSalvata"	
@@ -283,14 +283,12 @@ pageMetaTitle = CDSN & " "& etiPDC&": " & EtiEditor
 <!--#include virtual="/easyAdmin/dashboard/inc/AdmStile_inc.asp"-->
 <!-- InstanceBeginEditable name="head" -->
 <script>
-<!--
 function submitform(lingua)
 {
   document.EditorForm.newlang.value = lingua
   CKEDITOR.instances.testo.updateElement();
   document.getElementById("EditorForm").submit();
 } 
--->
 </script>
 <!-- InstanceEndEditable -->
 </head>
@@ -370,7 +368,7 @@ function submitform(lingua)
                 </select>
                 </td>
               </tr>
-              <% If opzNewsOcchiello = True Then %>
+              <% If opzPageOcchiello = True Then %>
               <tr>
                 <th nowrap="nowrap" class="hidden-xs"><% rowcount = rowcount+1 %>
                   <%= rowcount %></th>
@@ -395,7 +393,7 @@ function submitform(lingua)
                 <td colspan="2"><input name="MenuTit" class="form-control multilang" type="text" id="MenuTit" value="<%= MenuTit %>" >
                   <% CheckLunghezzaTesto "MenuTit", 50 %></td>
               </tr>
-              <% If opzNewsSottotitolo = True  Then %>
+              <% If opzPageSottotitolo = True  Then %>
               <tr>
                 <th nowrap="nowrap" class="hidden-xs"><% rowcount = rowcount+1 %>
                   <%= rowcount %></th>
@@ -577,7 +575,7 @@ function submitform(lingua)
                 
       >
       </ul>
-      <p class="info"><font color="#CCCCCC"><%= nomefile %></font></p>
+      <p class="info"><%= nomefile %></p>
       <!-- InstanceEndEditable --></div>
     <!--#include virtual="/easyAdmin/dashboard/inc/AdmFooter_inc.asp" --> 
   </div>

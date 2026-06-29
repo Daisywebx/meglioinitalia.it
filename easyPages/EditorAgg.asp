@@ -519,26 +519,26 @@ If errore=0 Then
 	SELECT Case ModuloID
 		Case 1
 		  If newlang>0 Then
-			  Backpage = "Editor.asp?PageID=" & PageID & "&ActiveLang=" & newlang &  ParamBack
+			  Backpage = "Editor.asp?pageid=" & PageID & "&ActiveLang=" & newlang &  ParamBack
 		  Else
 			  If azione="inserisci" Then
 				  If cstr(PagXSettoreNewsVedi)="1" Then
-					 Backpage = "/easyPages/editor.asp?PageID=" & PageID &  ParamBack & "&PagXSettoreNewsVedi=" & PagXSettoreNewsVedi
+					 Backpage = "/easyPages/editor.asp?pageid=" & PageID &  ParamBack & "&PagXSettoreNewsVedi=" & PagXSettoreNewsVedi
 				  Else
-				     Backpage = "DatiMod.asp?PageID=" & PageID &  ParamBack & "&PagXSettoreNewsVedi=" & PagXSettoreNewsVedi
+				     Backpage = "DatiMod.asp?pageid=" & PageID &  ParamBack & "&PagXSettoreNewsVedi=" & PagXSettoreNewsVedi
 				  End if
 			  Else
 				If ParamBack="" OR IsNull(ParamBack) Then 
 					ParamBack = "CategoriaCOD="& CategoriaCOD &"&vedicod=" & cod1 & "#" & PageID
 				End If
 				'Backpage = "PagesElenco.asp?" & ParamBack
-				Backpage = "Editor.asp?PageID=" & PageID & "&save=1&" & ParamBack  & "&ActiveLang=" & ActiveLang
+				Backpage = "Editor.asp?pageid=" & PageID & "&save=1&" & ParamBack  & "&ActiveLang=" & ActiveLang
 			  End If
 		  End If
 		
 		Case Else			''Store, Gallery, Eventi etc.
 		If newlang>0 Then 
-			Backpage = "Editor.asp?PageID=" & PageID & "&ActiveLang=" & newlang & "&ModuloID=" & ModuloID & "&CategoriaCOD=" & CategoriaCOD
+			Backpage = "Editor.asp?pageid=" & PageID & "&ActiveLang=" & newlang & "&ModuloID=" & ModuloID & "&CategoriaCOD=" & CategoriaCOD
 		Else
 			If len(CategoriaCOD)=3 Then
 				Backpage = "/easyAdmin/categorie/SettoreMod.asp?ModuloID=" & ModuloID
@@ -554,7 +554,7 @@ If errore=0 Then
 		
 	End SELECT
 	'reindirizzamento alla pagina visibile
-	If request("back")="pub" AND newlang="" Then BackPage = "/easyPages/Page.asp?PageID=" & PageID
+	If request("back")="pub" AND newlang="" Then BackPage = "/easyPages/Page.asp?pageid=" & PageID
 	If errore = 0 Then
 		Response.Redirect Backpage
 	End If  'errore = 0

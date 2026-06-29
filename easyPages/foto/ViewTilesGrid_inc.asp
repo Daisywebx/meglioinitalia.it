@@ -11,7 +11,7 @@ If PageID>0 Then GalleryCreaSQL "PageID=" & PageID, "RAND()", PageID
       <div class="panel panel-default">
         <div class="panel-body">
           <% strSelect_onChange = " onChange=""document.FrmCerca.submit()""" %>
-          <% SelectCategoria "CategoriaCOD", ModuloID, False  %>
+          <% SelectCategoria "CategoriaCOD", ModuloID, False, ""  %>
           
           <% If opzEgVarianti=True AND totFiltri>=0 Then %>
           &nbsp;&nbsp;&nbsp; <a href="#ftg-set-ftgall">All</a>

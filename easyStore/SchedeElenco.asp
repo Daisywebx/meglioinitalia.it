@@ -306,7 +306,8 @@ End If		'SchedaIDsel
 '*** FILTRO - Fine
 
 '**** JoinSQL
-JoinSQL = "CatSchede LEFT JOIN CatProdotti ON CatSchede.SchedaID = CatProdotti.SchedaID"
+'JoinSQL = "CatSchede LEFT JOIN CatProdotti ON CatSchede.SchedaID = CatProdotti.SchedaID"
+JoinSQL = "(CatSchede LEFT JOIN CatProdotti ON CatSchede.SchedaID = CatProdotti.SchedaID LEFT JOIN portale ON CatSchede.PortaleID = portale.PortaleID)"
 If opzVarianti=True Then
 	JoinSQL = " Varianti RIGHT JOIN (" & JoinSQL & ") ON Varianti.VariantiID = CatSchede.VariantiID"
 End If
@@ -345,7 +346,7 @@ rs.close
 
 If conta>0 Then
 	''*** selezione schede
-	SQL = "SELECT DISTINCTROW CatSchede.SchedaID, CatSchede.SchFotoM, CatSchede.SchCod, CatSchede.SchNome"& LangAreaPred &", Categoria.CategoriaCOD, CatSchede.VariantiID, CatSchede.Schvisibile, CatSchede.SchRiservato, CatSchede.AnagraficaID, CatSchede.SchPrezzo, SchSconto, SchRigheTot , SchClassSpecial, SchFotoTot, SchAllegatiTot, SchMediaTot, SchDataMod, SchDataIns, SchDataInizio, SchDataFine, SchKeywords" & LangAreaPred', count(TblDocumentiRelaz.DocumentoID) as TotAllegati
+	SQL = "SELECT DISTINCTROW(CatSchede.SchedaID), CatSchede.SchFotoM, CatSchede.SchCod, CatSchede.SchNome"& LangAreaPred &", Categoria.CategoriaCOD, CatSchede.VariantiID, CatSchede.Schvisibile, CatSchede.SchRiservato, CatSchede.AnagraficaID, CatSchede.SchPrezzo, SchSconto, SchRigheTot , SchClassSpecial, SchFotoTot, SchAllegatiTot, SchMediaTot, SchDataMod, SchDataIns, SchDataInizio, SchDataFine, POAzienda, SchKeywords" & LangAreaPred', count(TblDocumentiRelaz.DocumentoID) as TotAllegati
 	If opzVarianti=True Then
 		SQL = SQL & ", VarNome"& LangAreaPred
 	End if
@@ -362,10 +363,9 @@ If conta>0 Then
 	SQL = SQL & SelectSQL 
 	SQL = SQL & " GROUP BY CatSchede.SchedaID"
 	SQL = SQL & OrdinaSQL
-	If BaseDatiSito = "MySql" Then
-		SQL = SQL & " LIMIT " & (AdminPaging*(pg -1))& ", " & AdminPaging
-	End If
-'	Response.Write SQL
+	SQL = SQL & " LIMIT " & (AdminPaging*(pg -1))& ", " & AdminPaging
+
+	'Response.Write SQL
 '	Response.End
 	rs.Open SQL, Connection, adOpenStatic, adLockReadOnly 
 	If not rs.EOF Then 'attenzione! serve per i back da cancellazione multipla!!!
@@ -613,7 +613,7 @@ WHILE NOT rs.EOF AND rowCount < AdminPaging
                 <% End If 'icoAdmin =True%>
                 <td rowspan="2" class="text-right" id="scheda<%= SchedaID %>"><%= SchedaID %>&nbsp;</td>
                 <% If ModPortale=True AND cnfPortalStoreMax>0 Then %>
-                <td rowspan="2" class="text-left"><%= POAzienda %></td>
+                <td rowspan="2" class="text-left"><%= rs("POAzienda") %></td>
                 <% End If %>
                 <% If SchCodVedi = True Then %>
                 <td rowspan="2" class="text-left"><%= rs("SchCod") %></td>

@@ -745,6 +745,7 @@ ConnectionChiudi()
 If errore=0 Then
 	Response.Cookies("store")("CategoriaCOD") = CategoriaCOD
 	Response.Cookies("store")("VariantiID") = VariantiID
+	If TipoUtente>=Redazione Then Response.Cookies("store")("PortaleID") = PortaleID
 	If request("back")="pub" Then
 		Response.Redirect "/easyStore/SchedeVedi.asp?VediAdmin=1&SchedaID=" & SchedaID
 	Else

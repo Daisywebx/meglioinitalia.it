@@ -1,7 +1,7 @@
 // File di controllo dei campi e gestione recaptcha
 // Last edit: Davide 06/12/2023
 
-let recaptchaLink = "/easyAdmin-php/reCAPTCHA_v3/reCAPTCHA_config.php";
+let recaptchaLink = "/easyAdmin-php/reCAPTCHA_v3/reCAPTCHA_validate.php";
 
 (() => {
   "use strict";
@@ -30,7 +30,8 @@ let recaptchaLink = "/easyAdmin-php/reCAPTCHA_v3/reCAPTCHA_config.php";
 function checkPwdValidity(form) {
   // Variabile formType impostata dalla pagina col form
   // formType 1 per validazione pwd e ripeti pwd
-  if (formType == 1) {
+  if (typeof formType === "undefined" || formType === null) {
+  } else if (formType == 1) {
     let password = form.password.value;
 
     if (!ValidatorsRegExp.pwdRegExp.test(password)) {
@@ -84,17 +85,19 @@ function checkPwd() {
   let password = $("#password");
   let passwordRepeat = $("#passwordRepeat");
 
-  if (!ValidatorsRegExp.pwdRegExp.test(password.val()) && password.val() != "") {
+  if (
+    !ValidatorsRegExp.pwdRegExp.test(password.val()) &&
+    password.val() != ""
+  ) {
     //$("#password").focus();
     $("#invalid-feedback-password").show();
   } else $("#invalid-feedback-password").hide();
   if (passwordRepeat.val() != password.val()) {
     //$("#passwordRepeat").focus();
     $("#invalid-feedback-passwordRepeat").show();
-    passwordRepeat.classList.remove('is-yvalid')
-
+    passwordRepeat.classList.remove("is-yvalid");
   } else {
     $("#invalid-feedback-passwordRepeat").hide();
-    passwordRepeat.classList.remove('is-invalid')
+    passwordRepeat.classList.remove("is-invalid");
   }
 }

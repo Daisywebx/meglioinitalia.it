@@ -35,7 +35,7 @@ ParamBack = ParamPagina(ParamBack, "ID")
 ParamBack = ParamPagina(ParamBack, "save")
 
 If NewsIDSel<>"" Then
-	BackPage = "/easyPages/foto/FotoMod.asp?PageID=" & NewsIDSel & ParamBack
+	BackPage = "/easyPages/foto/FotoMod.asp?pageid=" & NewsIDSel & ParamBack
 Else
 	If CategoriaCOD<>"" Then 
 		BackPage = "/easyPages/setup/PagesElenco.asp?ico=ok&CategoriaCOD=" & CategoriaCOD

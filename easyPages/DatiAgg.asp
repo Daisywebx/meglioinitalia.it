@@ -472,7 +472,7 @@ If errore = 0 AND test=0 Then
 	'Response.Redirect "PagesElenco.asp?"& Request("Paramback")
 	Response.Cookies("Pages")("CategoriaCOD") = CategoriaCOD
 	Response.Cookies("Pages")("MenuPos") = MenuPos
-	Response.Redirect "/easyPages/DatiMod.asp?PageID=" & PageID &"&save=1&"& Request("Paramback")
+	Response.Redirect "/easyPages/DatiMod.asp?pageid=" & PageID &"&save=1&"& Request("Paramback")
 '	Response.Write"<br />MenuPos: " & MenuPos & "<br />"
 '	Response.Write"<br />MenuList: " & MenuList & "<br />"
 '	Response.Write"<br />ContaSub: " & ContaSub & "<br />"

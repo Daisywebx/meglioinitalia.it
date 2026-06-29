@@ -19,4 +19,5 @@
   <li <%= FncMenuClassActive(MostraModulo,"4") %>><a href="/easyTop/SEORiepilogo.asp?mod=4&ActiveLang=<%= lang %>"><i class="bi bi-camera"></i> <%= arrModuloNome(4) %></a></a></li>
   <% End If %>
   <li <%= FncMenuClassActive(MostraModulo,"99") %>><a href="/easyTop/SEORiepilogo.asp?mod=99&ActiveLang=<%= lang %>"><%= etiImmagini %></a></li>
+  <li><a href="/easyAdmin-php/admin/analisi-gsc">Google Search Console</a></li>
 </ul>

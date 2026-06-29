@@ -28,14 +28,14 @@ Response.Write("<div class=""barramesi"">")
 For mese=MeseData to 12
 	imgmese = "/Pagine/Sfondi/btn"& mese &".png"
 	If mese = cint(meseSel) Then imgmese = "/Pagine/Sfondi/btn"& mese &"_sel.png" %>
-<a href="/easyPages/Page.asp?PageID=<%= PageID %>&m=<%= mese %>"><img src="<%= imgmese %>" width="58" alt="<%= MonthName(mese) %>" title="<%= MonthName(mese) %>" /></a>
+<a href="/easyPages/Page.asp?pageid=<%= PageID %>&m=<%= mese %>"><img src="<%= imgmese %>" width="58" alt="<%= MonthName(mese) %>" title="<%= MonthName(mese) %>" /></a>
 <% 
 Next
 If MeseData>1 Then
 	For mese=1 to MeseData-1
 	  imgmese = "/Pagine/Sfondi/btn"& mese &".png"
 	  If mese = cint(meseSel) Then imgmese = "/Pagine/Sfondi/btn"& mese &"_sel.png" %>
-<a href="/easyPages/Page.asp?PageID=<%= PageID %>&m=<%= mese %>"><img src="<%= imgmese %>" width="58" alt="<%= MonthName(mese) %>" title="<%= MonthName(mese) %>" /></a>
+<a href="/easyPages/Page.asp?pageid=<%= PageID %>&m=<%= mese %>"><img src="<%= imgmese %>" width="58" alt="<%= MonthName(mese) %>" title="<%= MonthName(mese) %>" /></a>
 <% 
 	Next
 End If

@@ -349,7 +349,7 @@ function CambiaPosiz() {
 							<span class="input-group-text" title="<%= etiCategoria %>"><i class="bi bi-diagram-3 float-start"></i></span>
 							<%
 							strSelect_onChange = " onChange=""document.FrmFiltra.submit()""" 
-							SelectCategoria "CategoriaCOD", ModuloID, False  %>
+							SelectCategoria "CategoriaCOD", ModuloID, False, ""  %>
 						</div>
 					</div>
 					<div class="col">
@@ -469,7 +469,7 @@ WHILE NOT rs.EOF
 	If MenuList="" OR MenuList=0 Then MenuList = rowcount
 	
 	'*** Link elenco
-	LinkVisibilita = "/easyPages/PageVisibilita.asp?PageID=" & PageID & strLink &"&pg="& pg&"&campo="
+	LinkVisibilita = "/easyPages/PageVisibilita.asp?pageid=" & PageID & strLink &"&pg="& pg&"&campo="
 	
 	'*** AUTORIZZAZIONE ALLA MODIFICA
 	If IsNull(AutoreID) Then AutoreID=2	'corregge alcuni errori di inserimenti/importazione
@@ -720,19 +720,19 @@ WHILE NOT rs.EOF
                     <div class="badge-cont" title="Pagina contenitore (non modificabile)" data-bs-toggle="tooltip" ><i class="bi bi-pen fa-lg link-dark"></i></div>
                     <% End If 'LinkAlternativo %>
                     <% Else %>
-                    <a class="badge-cont" data-bs-toggle="tooltip"  title="<%= EtiModifica %>" href="Editor.asp?PageID=<%=PageID%><%=strLink%>"><i class="bi bi-pen fa-lg link-dark"></i></a>
+                    <a class="badge-cont" data-bs-toggle="tooltip"  title="<%= EtiModifica %>" href="Editor.asp?pageid=<%=PageID%><%=strLink%>"><i class="bi bi-pen fa-lg link-dark"></i></a>
                     <% End If 'PageTipo %>
                   <% End If 'GestoreMod %></td>
-                  <td width="50" class="text-center"><a class="badge-cont" data-bs-toggle="tooltip"  title="<%= EtiPageAttrib %>" href="/easyPages/DatiMod.asp?PageID=<%= PageID %>&amp;pg=<%= pg %><%= strLink %>"><i class="bi bi-info-circle fa-lg link-dark"></i></a></td>
+                  <td width="50" class="text-center"><a class="badge-cont" data-bs-toggle="tooltip"  title="<%= EtiPageAttrib %>" href="/easyPages/DatiMod.asp?pageid=<%= PageID %>&amp;pg=<%= pg %><%= strLink %>"><i class="bi bi-info-circle fa-lg link-dark"></i></a></td>
                   <% If PageID=pagNewsHome Then %>
                   <td width="50" class="text-center"><% If opzSliderHomeAdmin=True Then %>
-                    <a class="badge-cont" data-bs-toggle="tooltip"  title="Cover Home<br><strong>HOME PAGE</strong><br><strong><%= FotoTot %> foto</strong>" href="/easyPages/foto/CoverMod.asp?PageID=<%= PageID %><%= strLink %>"><i class="bi bi-card-image bi-lg text-danger"></i><span class="badge position-absolute top-0 start-50"><%= FotoTot %></span></a>
+                    <a class="badge-cont" data-bs-toggle="tooltip"  title="Cover Home<br><strong>HOME PAGE</strong><br><strong><%= FotoTot %> foto</strong>" href="/easyPages/foto/CoverMod.asp?pageid=<%= PageID %><%= strLink %>"><i class="bi bi-card-image bi-lg text-danger"></i><span class="badge position-absolute top-0 start-50"><%= FotoTot %></span></a>
                     <% Else %>
                     <i class="bi bi-card-image fa-lg link-dark"></i>
                     <% End If %></td>
                   <% Else 'Pagina <> Home %>
                   <td width="50" class="text-center"><% If NewsSliderGruppiMax>0 Then %>
-                    <a class="badge-cont" data-bs-toggle="tooltip"  title="<%= etiContiene %><%= FotoTot %>&nbsp; <%= etiImmagini %>" href="/easyPages/foto/FotoMod.asp?PageID=<%= PageID %><%= strLink %>">
+                    <a class="badge-cont" data-bs-toggle="tooltip"  title="<%= etiContiene %><%= FotoTot %>&nbsp; <%= etiImmagini %>" href="/easyPages/foto/FotoMod.asp?pageid=<%= PageID %><%= strLink %>">
                     <% If FotoTot=0 Then %>
                     <i class="bi bi-camera fa-lg link-dark"></i>
                     <% Else %>
@@ -741,14 +741,14 @@ WHILE NOT rs.EOF
                     </a>
                     <% End If 'NewsSliderGruppiMax %></td>
                   <% End If 'pagNewsHome %>
-                  <td width="50" class="text-center"><a class="badge-cont" data-bs-toggle="tooltip"  title="<%= etiContiene %><br><strong><%= MediaTot %>&nbsp; media</strong>" href="/easyAdmin/media/VideoMod.asp?PageID=<%= PageID %><%= strLink %>">
+                  <td width="50" class="text-center"><a class="badge-cont" data-bs-toggle="tooltip"  title="<%= etiContiene %><br><strong><%= MediaTot %>&nbsp; media</strong>" href="/easyAdmin/media/VideoMod.asp?pageid=<%= PageID %><%= strLink %>">
                     <% If MediaTot=0 Then %>
                     <i class="bi bi-camera-reels fa-lg link-dark"></i>
                     <% Else %>
                     <i class="bi bi-camera-reels fa-lg link-dark"></i><span class="badge position-absolute top-0 start-50"><%= MediaTot %></span>
                     <% End If %>
                     </a></td>
-                  <td width="50" class="text-center"><a class="badge-cont" data-bs-toggle="tooltip"  title="<%= etiContiene %><br><strong><%= AllegatiTot %>&nbsp; <%= etiAllegati %></strong>" href="/easyPages/PagesAllegati.asp?PageID=<%= PageID %><%= strLink %>">
+                  <td width="50" class="text-center"><a class="badge-cont" data-bs-toggle="tooltip"  title="<%= etiContiene %><br><strong><%= AllegatiTot %>&nbsp; <%= etiAllegati %></strong>" href="/easyPages/PagesAllegati.asp?pageid=<%= PageID %><%= strLink %>">
                     <% If AllegatiTot=0 Then %>
                     <i class="bi bi-paperclip fa-lg link-dark"></i>
                     <% Else %>

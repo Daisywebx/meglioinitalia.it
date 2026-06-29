@@ -1,7 +1,9 @@
 <!--#include virtual="/easyAdmin/ASPheader.asp"--> 
 <!--#include virtual="/easyTop/setup/cnftop.asp"-->
 <% 
-'*** REV. Silvia 2020-12-16
+
+'*** REV. Davide 2024-07-25
+
 Dim PresetID
 Dim maxLunghezza, maxStringhe, langSel
 Dim SQL, rs, SelectSQL
@@ -17,7 +19,7 @@ maxStringhe = FixNumInt(Request("qty"),3)
 presetID = FixNumInt(Request("PresetID"),1)
 langSel = FixNumInt(Request("lang"),0)
 'jsonstring = request.form
-Response.Cookies("PresetID") = presetID
+'Response.Cookies("PresetID") = presetID
 
 Set rs = Server.CreateObject("ADODB.Recordset")
 ConnectionApri()

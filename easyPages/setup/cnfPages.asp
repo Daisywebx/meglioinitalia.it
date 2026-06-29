@@ -12,7 +12,7 @@ Const opzTestoScorrevoleMultilingua = False	' ATTENZIONE: opzTestoScorrevoleTotC
 
 '*** Campi opzionali
 Dim opzPageTestoLat, opzPageBgcolor
-Dim opzNewsSottotitolo, opzNewsOcchiello, opzNewsAccordion
+Dim opzPageSottotitolo, opzPageOcchiello, opzNewsAccordion
 Dim NewsTxt(3),NewsBool(3), NewsUrl(3), NewsUrlType(3) 
 Dim NewsNum(3), NewsNumType(3)', arrNewsNum2(1,2)
 
@@ -21,15 +21,16 @@ If CDSN = "aldersoft.com" Then
 	opzPageBgcolor = True
 	opzNewsAccordion = True
 	ModSurvey = True
-	
 Else
-	opzPageTestoLat = False
+	opzPageTestoLat = True
 	opzPageBgcolor = False
 	opzNewsAccordion = False
 	ModSurvey = False
 End If
-opzNewsSottotitolo = True		
-opzNewsOcchiello = True
+opzPageSottotitolo = True		
+opzPageOcchiello = True
+opzPageSottotitolo = True		
+opzPageOcchiello = True
 
 NewsTxt(1) = "Fonte"
 'NewsTxt(2) = "Testo 2"

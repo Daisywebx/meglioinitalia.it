@@ -21,7 +21,7 @@ SUB TitoloScheda(mediaq)
 	If SchCodVedi = True AND len(SchCod)>0 AND cnfStoreTipo=1 Then
 	  Response.Write(SchCod & "&nbsp;")
 	End If 'SchCodVedi
-	Response.Write(SchNome)
+	Response.Write(SchNomePub)
 	Response.Write("</h2></div></div>")
 	
 	If MostraPrezzo = True Then
@@ -69,7 +69,7 @@ Sub CreaBgAlternato()
 End Sub
 
 Dim SchFoto, SchIco, SchedaIco
-Dim SchCod, SchNome, SchAnteprima, SchSlug
+Dim SchCod, SchNomePub, SchAnteprima, SchSlug
 Dim SchedaID, ProdottoID, FotoExtraIDsel
 Dim SchDescr, SchColore, SchNote, SchLayout
 Dim SchKeywords, SchMetaDescr
@@ -215,9 +215,9 @@ Else
 	  conta = 1
 	  SchCod = rs("SchCod")
 	  SchAnteprima = rs("SchAnteprima"& LangArea)
-	  SchNome = rs("SchNome"& LangArea)
-	  If (SchNome = "" OR IsNull(SchNome)) AND lang<>LangPred Then
-		  SchNome= rs("SchNome" & LangAreaPred)
+	  SchNomePub = rs("SchNome"& LangArea)
+	  If (SchNomePub = "" OR IsNull(SchNomePub)) AND lang<>LangPred Then
+		  SchNomePub= rs("SchNome" & LangAreaPred)
 	  End If
 	  SchSlug = rs("SchSlug"& LangArea)
 	  If (SchSlug = "" OR IsNull(SchSlug)) AND lang<>LangPred Then
@@ -474,7 +474,7 @@ Else
 	End If
 	
 	''*** Metatag pagina
-	TitoloPagina = SchNome
+	TitoloPagina = SchNomePub
 	If (TitoloPagina="" OR IsNull(TitoloPagina)) AND SchCod<>"" Then TitoloPagina = SchCod
 
 	If CategoriaSEO<>"" Then
@@ -484,7 +484,7 @@ Else
 	End If
 	defaultKeywords = defaultDescription
 	
-	PageTitolo = SchNome
+	PageTitolo = SchNomePub		'seve per CreaSnippet
 	If VarNome<>"" OR IsNull(VarNome)=False Then
 		PageTitolo = PageTitolo &  " " & VarNome
 	End If

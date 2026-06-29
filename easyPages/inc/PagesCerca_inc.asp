@@ -36,7 +36,7 @@ End If
             <% Else %>
              <label class="form-label form-label-sm"  for="CategoriaCOD"><%= etiSettori %>/<%= etiCategoria %></label>
             <% If cnfNewsCategorie = True Then %>
-            <% SelectCategoria "CategoriaCOD", ModuloID, False  %>
+            <% SelectCategoria "CategoriaCOD", ModuloID, False, ""  %>
             <% Else %>
             <strong>Pagine Redazionali </strong>
             <input name="CategoriaCOD" type="hidden" value="<%= CategoriaCODNavPred %>" />

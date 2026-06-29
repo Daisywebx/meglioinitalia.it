@@ -58,7 +58,7 @@ ConnectionChiudi()
 
 If errore=0 Then
 	If PageID>0 Then
-		Response.Redirect "/easyPages/DatiMod.asp?PageID=" & PageID
+		Response.Redirect "/easyPages/DatiMod.asp?pageid=" & PageID
 	Else
 		Response.Redirect "/easyPages/setup/GestPages.asp?upd=1#tabs-3"
 	End If

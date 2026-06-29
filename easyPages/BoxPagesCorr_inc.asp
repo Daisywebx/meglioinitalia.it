@@ -13,11 +13,6 @@ Function FncNewsCorr()
 	If ModuloID=2 Then 
 		PageID = 0
 		BoxStile = "boxcorr"
-		If lang>1 Then
-			etiBoxNewsCorr = "Additional services"
-		Else
-			etiBoxNewsCorr = "Servizi aggiuntivi"
-		End If
 	End If
 	NewsCorrelate = replace(NewsCorrelate,",","|")
 	
@@ -59,7 +54,7 @@ Function FncNewsCorr()
 	Else		'NewsCorrelate
 		
 		BoxMax = 100	'TEMP: non ricordo come fare	
-		BoxFiltra = " AND CategoriaCOD<>'" & CategoriaCODNavPred & "' AND Pages.Num1=" & RegioneID
+		BoxFiltra = " AND CategoriaCOD<>'" & CategoriaCODNavPred & "' AND Pages.Num1=" & FixNumInt(RegioneID,0)
 		BoxOrdina = "SettoreList, CatList" 
 	End If
 
@@ -70,7 +65,7 @@ Function FncNewsCorr()
 	If totBox>=0 Then
 		If RegioneID>0 Then
 			%>
-			<!--#include virtual="/cst/BoxArticolixRegione_inc.asp"-->
+			<!--#include virtual="/easyPortal/BoxArticolixRegione_inc.asp"-->
 			<%
 		Else
 			Response.Write("<section id=""newscorr-cont"" class=""col-nopadding clearfix"">")

@@ -22,7 +22,7 @@ BoxFiltra = BoxFiltra & " AND Categoria.CategoriaCOD='"& CategoriaCOD & "' AND M
 ConnectionApri()
 '************ SETTORI/CATEGORIE
 If CategoriaCOD<>CategoriaCODNavPred Then
-	TrovaNomeCategoriaFull(CategoriaCOD)
+	TrovaNomeCategoriaFull CategoriaCOD,lang
 	TitoloPagina = NomeCategoriaFull
 	If SettoreNewsVedi=True Then 
 		If len(CategoriaCOD)=3 Then TestoNews = LeggiNews(SettorePageID)
@@ -56,9 +56,9 @@ defaultDescription = Trim(replace(defaultDescription,vbcrlf," "))
 defaultKeywords = defaultDescription		'le keywords sono uguali alla description
 
 '*** PaginaCanonical
-PaginaCanonical = CreaLinkCompleto("regioni")
+PaginaCanonical = CreaLinkCompleto("/" & l(lang) & "/regioni")
 'Response.Write(PaginaCanonical)
-'Redir2PaginaCanonical()
+Redir2PaginaCanonical()
 '**** 301 redirect
 
 '**** Menu laterali
@@ -101,7 +101,7 @@ End If
       CreaBoxCategoria CategoriaCOD, 1, "min"
     End If
   End If '''TotBox
-%>
+  %>
 </div>
 <!--#include virtual="/pagine/layout/PageTplEnd1.asp"-->
 <!--#include virtual="/pagine/layout/PageTplEnd2.asp"-->

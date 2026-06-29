@@ -40,7 +40,7 @@ If ParamBack="" Then ParamBack = Request.Form("ParamBack")
 SELECT Case ModuloID
 	Case "1", 1
 	  BackPage = "PagesElenco.asp?" & ParamBack
-	  If back = "pub" AND conferma<>True Then BackPage = "/easyPages/Page.asp?PageID=" & PageID
+	  If back = "pub" AND conferma<>True Then BackPage = "/easyPages/Page.asp?pageid=" & PageID
 	Case Else
 	  If len(categoriaCOD)=3 Then
 		  Backpage = "/easyAdmin/categorie/SettoreMod.asp?ModuloID=" & ModuloID
@@ -141,7 +141,7 @@ End If
 
 If GestoreCanc=False AND errore=0 Then
 	If TipoUtente=100 Then
-		Response.Write("<div class=""alert alert-warning""><p>La pagina è protetta da cancellazione.<br />Se desideri comunque rimuoverla, modifica l'opzione ""<strong>Pagina non cancellabile</strong>"" dalla pagina <a href=""/easyPages/DatiMod.asp?PageID="& PageID &  ParamBack&""">"&EtiPageDetails&"</a></p></div>")
+		Response.Write("<div class=""alert alert-warning""><p>La pagina è protetta da cancellazione.<br />Se desideri comunque rimuoverla, modifica l'opzione ""<strong>Pagina non cancellabile</strong>"" dalla pagina <a href=""/easyPages/DatiMod.asp?pageid="& PageID &  ParamBack&""">"&EtiPageDetails&"</a></p></div>")
 	Else
 		Response.Write("<div class=""alert alert-warning""><p>La pagina è protetta da cancellazione.<br />Se desideri comunque rimuoverla, rivolgiti al Webmaster</p></div>")
 	End If
@@ -220,7 +220,7 @@ If errore = 0 Then
 			<form action="/easyPages/PageCanc.asp" method="post" name="cancella" id="cancella">
 				<p class="leading"><%= msgAvvisoCanc %><br><%= msgOperazioneIrreversibile %>
 					<blockquote>
-						<a href="/easyPages/Page.asp?PageID=<%= PageID %>" target="_blank"><strong><%= Titolo %></strong> (PageID <%= PageID %>)</a><br /><%= anteprima %><br />&nbsp; 
+						<a href="/easyPages/Page.asp?pageid=<%= PageID %>" target="_blank"><strong><%= Titolo %></strong> (PageID <%= PageID %>)</a><br /><%= anteprima %><br />&nbsp; 
 					</blockquote> 
 					<div class="text-center">
 						<input type="hidden" name="categoriaCOD" value="<%= categoriaCOD %>" />

@@ -1,5 +1,5 @@
 <?php
 return [
-'etiEvents' => 'evento',
-'etiAvviso' => 'aviso'
+"etiEvents" => "evento",
+"etiAvviso" => "aviso"
 ];

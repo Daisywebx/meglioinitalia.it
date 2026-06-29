@@ -27,9 +27,9 @@ strSelect_onChange = " onChange=""document.frmCercaAdv.submit()"""
     <div role="tabpanel" class="tab-pane" id="tab-cercaregioni">
       <form action="/easyPortal/index.asp" method="post" id="frmCercaAdv2" name="frmCercaAdv2" class="form-default">
         <%
-CreaRegioniArr()
-strSelect_onChange = " onChange=""document.frmCercaAdv2.submit()"""
-%>
+        CreaRegioniAttiveArr()
+        strSelect_onChange = " onChange=""document.frmCercaAdv2.submit()"""
+        %>
         <div class="row">
           <div class="col-md-5">
             <select name="regione"  class="form-control" <%= strSelect_onChange %>>

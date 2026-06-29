@@ -92,8 +92,8 @@ End If
   <div class="col-md-4 col-sm-6 margin-bottom-20">
     <div class="card">
       <% '/easyPortal/AccountEvidenza.asp?ID=<%= PortaleID %>
-      <div class="card-title"><a href="/easyPages/Page.asp?PageID=37">Metti in evidenza un prodotto</a> </div>
-      <a href="/easyPages/Page.asp?PageID=37">
+      <div class="card-title"><a href="/easyPages/Page.asp?pageid=37">Metti in evidenza un prodotto</a> </div>
+      <a href="/easyPages/Page.asp?pageid=37">
       <div class="card-ico"><i class="fa fa-mobile fa-3x" aria-hidden="true"></i></div>
       </a> </div>
   </div>
@@ -101,8 +101,8 @@ End If
   
   <div class="col-md-4 col-sm-6 margin-bottom-20">
     <div class="card">
-      <div class="card-title"><a href="/easyPages/Page.asp?PageID=36">Metti in evidenza il vetrina</a> </div>
-      <a href="/easyPages/Page.asp?PageID=36">
+      <div class="card-title"><a href="/easyPages/Page.asp?pageid=36">Metti in evidenza il vetrina</a> </div>
+      <a href="/easyPages/Page.asp?pageid=36">
       <div class="card-ico"><i class="fa fa-id-badge fa-3x" aria-hidden="true"></i></div>
       </a> </div>
   </div>

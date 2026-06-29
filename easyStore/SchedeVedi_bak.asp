@@ -360,7 +360,7 @@ End If
             <% End If 'bolMostraDetails=True %>
             <% If PageID<>"" AND PageID<>0 AND TitoloNews<>"" Then %>
             <div class="row"><%= FncLabelMostra(lVedi,"SchNewsID") %>
-              <div id="SchNewsID" class="campo <%= FrmColCampo %>"><a href="/easyPages/Page.asp?PageID=<%= PageID %>" target="_blank" rel="noopener"><%= TitoloNews %></a> </div>
+              <div id="SchNewsID" class="campo <%= FrmColCampo %>"><a href="/easyPages/Page.asp?pageid=<%= PageID %>" target="_blank" rel="noopener"><%= TitoloNews %></a> </div>
             </div>
             <% End If 'PageID%>
             <% If VarTesto<>"" Then 'completare con VarPageID %>
@@ -372,7 +372,7 @@ End If
           <% If SchRiservato="1" AND TipoUtente=0 Then %>
           <div class="alert alert-info">
             <h3>ATTENZIONE!</h3>
-            <p>Per visualizzare il prezzo dei prodotti devi essere un professionista registrato. <a href="/easyPages/Page.asp?PageID=<%= pagRegistrazione %>">Clicca qui per registrarti</a></p>
+            <p>Per visualizzare il prezzo dei prodotti devi essere un professionista registrato. <a href="/easyPages/Page.asp?pageid=<%= pagRegistrazione %>">Clicca qui per registrarti</a></p>
           </div>
           <% End If %>
           <!-- / SCHEDA RISERVATA -->

@@ -111,9 +111,10 @@ If Not rs.EOF Then
         Response.Write("<td><a href="""& LinkVedi &""" target=""_blank""><strong>" & PageID & "</strong></a></td>")
         Response.Write("<td class=""text-center""><a class=""btn btn-danger"" title="""& etiSEO1 &""" style=""padding:2px 4px;"" href=""" & LinkModifica & """><img src=""/easyAdmin/dashboard/images/icoSEO1.png""></a></td>")
         Response.Write("<td>"& rs("PageCod")&"</td>")
-        Response.Write("<td>" & PageTitolo)
+        Response.Write("<td><strong>" & PageTitolo&"</strong>")
         If ModURLRewrite=True Then
-            Response.Write("<br />"& etiURLRewrite &": <strong>" & PaginaURLRewrite &"</strong>")
+            'Response.Write("<br />"& etiURLRewrite &": <strong>" & PaginaURLRewrite &"</strong>")
+            Response.Write("<br /><span class=""text-primary "" title="""& etiURLRewrite &""" ><i>" & PaginaURLRewrite &"</i></span>")
         End If
         Response.Write("</td>")
 		Response.Write("<td><button type=""button"" class=""btn btn-success"" data-bs-toggle=""modal"" title=""Simulazione snippet"" data-bs-toggle=""tooltip"" data-bs-target=""#snippet"" data-snptitolo="""& SnippetTitolo &""" data-snptesto="""& SnippetTesto &""" data-snplink="""& SnippetLink &"""><i class=""fab fa-google"" aria-hidden=""true""></i></button></td>")

@@ -46,7 +46,8 @@
             <% Else %>
             <label for="categoriaCOD"> <%= EtiCategorie %></label>
             <% if err then Response.Write("35___" & err.description) %>
-            <% SelectCategoria "CategoriaCOD", ModuloID, False  %>
+            <% SelectCategoria "CategoriaCOD", ModuloID, False, ""  %>
+
             <% End If 'MostraModulo=99 %>
           </div>
 

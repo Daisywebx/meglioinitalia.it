@@ -3,16 +3,12 @@ require_once $_SERVER['DOCUMENT_ROOT'] . '/easyAdmin-php/init.php';
 require_once $pathSysfile . "dashboard/dashboard_init.php";
 require_once $pathSysfile . 'dbConn.php';
 
-use App\AutoLoader;
-
-$autoloader = new AutoLoader;
-
 $autoloader->ClassLoader("Utility", "AldClDb");
 
 $Db = new AldClDb($conn);
 
-$action = (empty($_POST['action'])) ? "0" : $_POST['action'];
-$presetID = (empty($_POST['presetID'])) ? "0" : $_POST['presetID'];
+$action = $Frm::fncVerify($_POST["action"] ?? null, "0");
+$presetID = $Frm::fncVerify($_POST["presetID"] ?? null, "0");
 
 switch ($action) {
 

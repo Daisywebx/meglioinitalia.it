@@ -13,7 +13,7 @@ Dim TitoloPred
 Dim Titolo, MetaDescr, Keywords, POSlug
 Dim SQL, rs, strSQL
 Dim conta, i
-Dim ParamBack
+Dim ParamBack, returnPage
 
 errore = 0
 strSQL = ""
@@ -41,6 +41,21 @@ If MetaDescr<>"" Then
 Else
 	MetaDescr = ""
 End If
+'**** ATTENZIONE!!! non è previsto il multilingua
+'If keywords<>"" Then keywords = replace(keywords, ",", " | ")
+'If MetaDescr<>"" Then MetaDescr = replace(MetaDescr, ",", " | ")
+If keywords<>"" Then 
+	CleanInputVuoti keywords, ","
+	keywords = replace(keywords, ",", " | ")
+End If
+If MetaDescr<>"" Then 
+	CleanInputVuoti MetaDescr, ","
+	MetaDescr = replace(MetaDescr, ",", " | ")
+End If	
+
+
+
+
 If POSlug = "" Then
 	POSlug = CreaSlug(Titolo)
 Else
@@ -48,16 +63,19 @@ Else
 End If
 		
 '*** backpage
-backpage = "/easyPortal/POSEOMod.asp"
+returnPage = "/easyPortal/POSEOMod.asp?"		'attenzione! mod=3 è ModuloID 
 If ParamBack<>"" Then
-	If Instr(ParamBack,"back=key")>0 Then
-		backpage = "/easyTop/SEORiepilogo.asp?mod=1&" & ParamBack 
-	Else
-		backpage = backpage & "?" & ParamBack
-	End If
-	backpage = backpage &"&PortaleID=" & PortaleID
+	If Instr(ParamBack,"back=key")>0 Then returnPage = "/easyTop/SEORiepilogo.asp?mod=3&"
+	If Instr(ParamBack,"back=elenco")>0 Then returnPage = "/easyPortal/ePElenco.asp?" 
+
+	ParamBack = ParamPagina(ParamBack, "back") 
+	ParamBack = ParamPagina(ParamBack, "VediAdmin") 
+	ParamBack = ParamPagina(ParamBack, "mod") 
+	ParamBack = ParamPagina(ParamBack, "save")
+
+	returnPage = returnPage & "PortaleID=" & PortaleID & ParamBack
 Else
-	backpage = backpage &"?PortaleID=" & PortaleID
+	backpage = backpage & "PortaleID=" & PortaleID
 End If
 
 TitoloPagina = EtiKeywords
@@ -105,7 +123,7 @@ ConnectionChiudi()
 
 
 If errore = 0 Then
-	Response.Redirect backpage & "&save=1"
+	Response.Redirect returnPage & "&save=1"
 End If
 %>
     <!-- #EndEditable --> </div>

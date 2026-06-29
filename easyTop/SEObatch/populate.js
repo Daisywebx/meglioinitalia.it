@@ -147,7 +147,10 @@ function buildCatList(parsedCat) {
   for (i = 0; i < parsedCat.length; i++) {
     strSelected = "";
 
+    console.log(selectedCatCOD);
+
     if (selectedCatCOD == 0) selectedCatCOD = parsedCat[i].categoriaCOD;
+    else console.log("CATCOD ESISTE");
 
     if (parsedCat[i].categoriaCOD == selectedCatCOD) {
       strSelected = " selected";
@@ -171,7 +174,7 @@ function buildCatList(parsedCat) {
 
     contentCat +=
       '<option id="' +
-      parsedCat[i].categoriaCOD +
+      categoriaCOD +
       '" onClick=selectedCat("' +
       categoriaCOD +
       '")' +
@@ -236,7 +239,7 @@ function buildCriteriList(parsedCriteri = [], status = "1") {
       icon +
       "</td>";
     contentCriteri +=
-      "<td class='row-index text-Rcenter'>" + parsedCriteri[i].ID + "</td>";
+      "<td class='row-index text-center'>" + parsedCriteri[i].ID + "</td>";
     contentCriteri +=
       "<td class='row-index '>" + parsedCriteri[i].titolo + "</td>";
     contentCriteri += "</tr>";
@@ -299,7 +302,10 @@ function buildImgList(parsedImgInfo = [], status = "1") {
     contentImgInfo +=
       "<td class='row-index text-center small'>" +
       parsedImgInfo[i].ID +
-      "</td>";
+      " (" +
+      parsedImgInfo[i].SchedaID +
+      ")";
+    ("</td>");
     contentImgInfo +=
       "<td class='row-index '>" + parsedImgInfo[i].titolo + "</td>";
     contentImgInfo += "</tr>";

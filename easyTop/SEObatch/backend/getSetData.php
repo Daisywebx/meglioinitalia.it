@@ -4,22 +4,19 @@ require_once $_SERVER['DOCUMENT_ROOT'] . '/easyAdmin-php/init.php';
 require_once $pathSysfile . "dashboard/dashboard_init.php";
 require_once $pathSysfile . 'dbConn.php';
 
-use App\AutoLoader;
-
-$autoloader = new AutoLoader;
-
 $autoloader->ClassLoader("Utility", "AldClDb");
 
 $Db = new AldClDb($conn);
 
-$action = (empty($_POST['action'])) ? "0" : $_POST['action'];
-$recursiveType = (empty($_POST["recursiveType"])) ? "0" : intval($_POST['recursiveType']);
-$pageType = (empty($_POST["pageType"])) ? "" : $_POST['pageType'];
-$presetID = (empty($_POST['presetID'])) ? "0" : $_POST['presetID'];
-$categoriaCOD = (empty($_POST['categoriaCOD'])) ? "0" : $_POST['categoriaCOD'];
-$selectedSchede = (empty($_POST["selectedSchede"])) ? [] : $_POST['selectedSchede'];
-$selectedTbl = (empty($_POST["selectedTbl"])) ? "0" : $_POST['selectedTbl'];
-$arrTitleDescr = (empty($_POST["arrTitleDescr"])) ? "0" : json_decode($_POST["arrTitleDescr"]);
+$action = $Frm::fncVerify($_POST["action"] ?? null, "0");
+$recursiveType = intval($Frm::fncVerify($_POST["recursiveType"] ?? null, ""));
+$pageType = $Frm::fncVerify($_POST["pageType"] ?? null, "");
+$presetID = $Frm::fncVerify($_POST["presetID"] ?? null, "0");
+$categoriaCOD = $Frm::fncVerify($_POST["categoriaCOD"] ?? null, "");
+$selectedSchede = $Frm::fncVerify($_POST["selectedSchede"] ?? null, []);
+$selectedTbl = $Frm::fncVerify($_POST["selectedTbl"] ?? null, "");
+$arrTitleDescr = (isset($_POST["arrTitleDescr"])) ? json_decode($_POST["arrTitleDescr"]) : [];
+
 
 switch ($action) {
 
@@ -292,9 +289,9 @@ switch ($action) {
             // Insert multiplo, meglio dell'update per tempistiche d'esecuzione: meno query da eseguire che accumulandosi aumenterebbero il ritardo
             $sql = "INSERT INTO pages (PageID, Keywords_it, MetaDescr_it) VALUES ";
 
-            foreach ($selectedSchede as $k => $pageID) {
+            foreach ($selectedSchede as $k => $pageid) {
 
-                $sql .= '(' . $pageID . ', "' . $arrTitleDescr[$k]->title . '","' . $arrTitleDescr[$k]->description . '")';
+                $sql .= '(' . $pageid . ', "' . $arrTitleDescr[$k]->title . '","' . $arrTitleDescr[$k]->description . '")';
 
                 $sql .= ($k < sizeof($arrTitleDescr) - 1) ? ", " : "";
             }
@@ -305,9 +302,9 @@ switch ($action) {
             // Insert multiplo, meglio dell'update per tempistiche d'esecuzione: meno query da eseguire che accumulandosi aumenterebbero il ritardo
             $sql = "INSERT INTO catschede (SchedaID, SchKeywords_it, SchMetaDescr_it) VALUES ";
 
-            foreach ($selectedSchede as $k => $pageID) {
+            foreach ($selectedSchede as $k => $pageid) {
 
-                $sql .= '(' . $pageID . ', "' . $arrTitleDescr[$k]->title . '","' . $arrTitleDescr[$k]->description . '")';
+                $sql .= '(' . $pageid . ', "' . $arrTitleDescr[$k]->title . '","' . $arrTitleDescr[$k]->description . '")';
 
                 $sql .= ($k < sizeof($arrTitleDescr) - 1) ? ", " : "";
             }
@@ -318,9 +315,9 @@ switch ($action) {
             // Insert multiplo, meglio dell'update per tempistiche d'esecuzione: meno query da eseguire che accumulandosi aumenterebbero il ritardo
             $sql = "INSERT INTO portale (PortaleID, Keywords_it, MetaDescr_it) VALUES ";
 
-            foreach ($selectedSchede as $k => $pageID) {
+            foreach ($selectedSchede as $k => $pageid) {
 
-                $sql .= '(' . $pageID . ', "' . $arrTitleDescr[$k]->title . '","' . $arrTitleDescr[$k]->description . '")';
+                $sql .= '(' . $pageid . ', "' . $arrTitleDescr[$k]->title . '","' . $arrTitleDescr[$k]->description . '")';
 
                 $sql .= ($k < sizeof($arrTitleDescr) - 1) ? ", " : "";
             }
@@ -330,9 +327,9 @@ switch ($action) {
 
             $sql = "INSERT INTO fotoextra (PageID, FotoSeo_it) VALUES ";
 
-            foreach ($selectedSchede as $k => $pageID) {
+            foreach ($selectedSchede as $k => $pageid) {
 
-                $sql .= '(' . $pageID . ', "' . $arrTitleDescr[$k]->title . '")';
+                $sql .= '(' . $pageid . ', "' . $arrTitleDescr[$k]->title . '")';
 
                 $sql .= ($k < sizeof($arrTitleDescr) - 1) ? ", " : "";
             }
@@ -353,9 +350,9 @@ switch ($action) {
         // Insert multiplo, meglio dell'update per tempistiche d'esecuzione: meno query da eseguire che accumulandosi aumenterebbero il ritardo
         $sql = "INSERT INTO fotoextra (FotoExtraID, FotoSEO_it) VALUES ";
 
-        foreach ($selectedSchede as $k => $pageID) {
+        foreach ($selectedSchede as $k => $pageid) {
 
-            $sql .= '(' . $pageID . ', "' . $arrTitleDescr[$k]->title . '")';
+            $sql .= '(' . $pageid . ', "' . $arrTitleDescr[$k]->title . '")';
 
             $sql .= ($k < sizeof($selectedSchede) - 1) ? ", " : "";
         }

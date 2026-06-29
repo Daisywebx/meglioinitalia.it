@@ -498,7 +498,7 @@ For i=0 TO TotFoto
             <% Else  %>
             <a title="<%= etiVisibileOFF %>" data-bs-toggle="tooltip" href="/easyPages/foto/FotoVisibilita.asp?campo=visibile&amp;valore=True&amp;PageID=<%= PageID %>&amp;FotoList=<%= FotoList %>"><i class="bi bi-eye-slash fa-lg grigio"></i></a>
             <% End If %></td>
-          <td  class="<%= bg %>"><a title="<%= etiCancella %>" data-bs-toggle="tooltip" href="/easyAdmin/media/FotoCanc.asp?PageID=<%= PageID %>&FotoID=<%= FotoID %>&ParamBack=<%= Server.urlEncode(ParamBack) %>"><i class="fas fa-trash-alt fa-lg text-danger"></i></a></td>
+          <td  class="<%= bg %>"><a title="<%= etiCancella %>" data-bs-toggle="tooltip" href="/easyAdmin/media/FotoCanc.asp?pageid=<%= PageID %>&FotoID=<%= FotoID %>&ParamBack=<%= Server.urlEncode(ParamBack) %>"><i class="fas fa-trash-alt fa-lg text-danger"></i></a></td>
         </tr>
       </form>
 <% Next %>

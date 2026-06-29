@@ -65,8 +65,14 @@ For i=1 to LangMax
 		sottotitolo(i) = Fixtesto(Request("sottotitolo"& i)) 
 		occhiello(i) = Fixtesto(Request("occhiello"& i))
 
-		If keywords(i)<>"" Then keywords(i) = replace(keywords(i), ",", " | ")
-		If MetaDescr(i)<>"" Then MetaDescr(i) = replace(MetaDescr(i), ",", " | ")
+		If keywords(i)<>"" Then 
+			CleanInputVuoti keywords(i), ","
+			keywords(i) = replace(keywords(i), ",", " | ")
+		End If
+		If MetaDescr(i)<>"" Then 
+			CleanInputVuoti MetaDescr(i), ","
+			MetaDescr(i) = replace(MetaDescr(i), ",", " | ")
+		End If	
 	End If
 Next		
 ParamBack = Request("Paramback")
@@ -83,7 +89,7 @@ If ParamBack<>"" Then
 	End If
 	backpage = backpage &"&PageID=" & PageID
 Else
-	backpage = backpage &"?PageID=" & PageID
+	backpage = backpage &"?pageid=" & PageID
 End If
 
 '**** verifica dati obbligatori

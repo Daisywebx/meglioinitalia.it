@@ -1,38 +1,11 @@
 <!--#include virtual="/easyAdmin/ASPheader.asp"-->
-<!--#include virtual="/easyAdmin/connections/ConnApri_inc.asp"-->
-<!doctype html>
-<html lang="<%= strLang %>" prefix="og: http://ogp.me/ns#"><!-- InstanceBegin template="/Templates/base.dwt.asp" codeOutsideHTMLIsLocked="false" -->
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<!-- InstanceBeginEditable name="doctitle" --> 
-<title><%= titolosito %></title>
-<!-- InstanceEndEditable -->
-<meta name="description" content="<%= defaultDescription %>">
-<meta name="keywords" content="<%= defaultKeywords %>">
-<meta name="robots" content="<%= IndicizzaMotori %>">
-<meta name="web_author" content="Aldersoft / www.aldersoft.com">
-<% If PaginaCanonical<>"" Then %>
-<link rel="canonical" href="<%= PaginaCanonical %>">
-<% End If %>
-<!--#include virtual="/pagine/stile_inc.asp"-->
-<!--#include virtual="/pagine/taghead_inc.asp" -->
-<!-- InstanceBeginEditable name="head" --><!-- InstanceEndEditable -->
-</head><!--[if lt IE 7]> <body class="no-js ie6 oldie"> <![endif]-->
-<!--[if IE 7]>    <body class="no-js ie7 oldie"> <![endif]-->
-<!--[if IE 8]>    <body class="no-js ie8 oldie"> <![endif]-->
-<!--[if gt IE 8 | !(IE)]><!-->
-<body class="<%= BodyClass %>">
-<!--#include virtual="/pagine/tagbody_inc.asp" --> 
-<!--<![endif]--> 
-<!--[if lt IE 7]><p class="browsehappy"><strong>Stai usando un browser troppo vecchio!</strong>. Per favore aggiorna il tuo browser per avere un'esperienza di navigazione migliore.</p><![endif]--> 
+<!--#include virtual="/easyAdmin/function/fncCategorie.asp"-->
+<!--#include virtual="/easyAdmin/function/fncLocalita.asp"-->
+<!--#include virtual="/easyAdmin/function/fncGallery.asp"-->
+<% 
+ModuloID = 3
 
-<!--#include virtual="/pagine/header_inc.asp" --><!-- InstanceBeginEditable name="fullwidth-top" --><!-- InstanceEndEditable -->
-<div id="pagewrap" class="flex-shrink-0">
-  <div class="<%= cnfStileGriglia %> clearfix">
-    <div class="row flex-xl-nowrap">
-      <main id="page-cont" class="<%= ContColumns %> bd-content" role="main"> 
-        <!--#include virtual="/pagine/titolo_inc.asp" --> <!-- InstanceBeginEditable name="contenuto" --><% 
+DIm PortaleID
 Dim SQL, rs
 Dim sfoglia
 Dim iniz
@@ -44,15 +17,12 @@ If iniz="" Then
 	iniz = "A"
 End If
 sfoglia = ThisPage & "?iniz=" & iniz 
-sottotitolo = "&sub1=Indice alfabetico&sub2=+" & iniz
+
+ConnectionApri()
 %>
-	  <div><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" codebase="http://download.macromedia.com/pub/shockwave/cabs/flash/swflash.cab#version=8,0,0,0" width="600" height="22">
-	<param name="movie" value="/flash/sottotitolo.swf" />
-	<param name="quality" value="high" />
-	<param name="FlashVars" value="<%= Sottotitolo %>&DimFont=22&posIn1=5&yPos=-4&vel=2&fine=ok" />
-	<embed src="/flash/sottotitolo.swf" width="600" height="22" quality="high" pluginspage="http://www.macromedia.com/go/getflashplayer" type="application/x-shockwave-flash" flashvars="<%= Sottotitolo %>&DimFont=22&posIn1=5&yPos=-4&vel=2&fine=ok"></embed> 
-  </object>
-</div>
+<!--#include virtual="/pagine/layout/PageTplStart.asp"-->
+<div class="container">
+
 	  <table width="100%" align="center" cellpadding="4" cellspacing="0" bordercolor="#FFFFFF" bgcolor="#E2E2E2" id="alfabetico">
             <tr>
               <td width="4%"><a href="<%= ThisPage() %>?iniz=A">A</a></td>
@@ -86,22 +56,18 @@ sottotitolo = "&sub1=Indice alfabetico&sub2=+" & iniz
 	  
 <%
 Set rs = Server.CreateObject("ADODB.Recordset")
-SQL = "SELECT Portale.PortaleID, Portale.AnagraficaID, Portale.POazienda, Categoria.CategoriaID, Categoria.CatNome1, Settore.Settore"
+SQL = "SELECT Portale.PortaleID, Portale.AnagraficaID, Portale.POazienda, Categoria.CategoriaID, Categoria.CatNome"& LangArea &", Settore.SettoreNome" & LangArea
 SQL = SQL & " FROM Settore RIGHT JOIN ((Portale LEFT JOIN PortalexCategoria ON Portale.PortaleID = PortalexCategoria.PortaleID) LEFT JOIN Categoria ON PortalexCategoria.CategoriaID = Categoria.CategoriaID) ON Settore.SettoreID = Categoria.SettoreID"
-SQL = SQL & " WHERE Portale.POvisibile=True"
+SQL = SQL & " WHERE Portale.POvisibile='1'"
 SQL = SQL & " AND left(POazienda, 1)='" & iniz & "'"
 SQL = SQL & " ORDER BY Portale.POAzienda"
+' Response.Write( SQL )
+' Response.End
 rs.Open SQL, Connection, adOpenKeyset, adLockOptimistic 
 If rs.EOF Then
 	Response.Write "non sono state trovati nominativi"
 Else
-	pg = TRIM( Request( "pg" ) )
-	If pg = "" THEN 
-		pg = 1
-	End If
-	rs.PageSize = 20     		' n articoli per ogni pagina
-	rs.AbsolutePage = pg        ' pagina corrente di visualizzazione
-	PgTot=rs.PageCount
+
 	 %>
 	 <!-- paginazione -->
 	  <div class="paginaz"><%= rs.recordcount %> risultati: 
@@ -123,7 +89,7 @@ Else
 	  <!-- paginazione --> <ul>
 		<%
 	 DO WHILE Not rs.EOF
-	 	Response.Write("<li><a href=""index.asp?ID="&rs("PortaleID")&""">"& rs("POAzienda") & "</a><br />" & rs("SettoreNome1") & " - " & rs("CatNome1") & "</li>")
+	 	Response.Write("<li><a href=""index.asp?ID="&rs("PortaleID")&""">"& rs("POAzienda") & "</a><br />" & rs("SettoreNome" & LangArea) & " - " & rs("CatNome" & LangArea) & "</li>")
 	
 		rs.MoveNext
 	Loop
@@ -131,28 +97,14 @@ End If
 %>
 	  </ul>
 	  <%
-rs.Close
-Set rs = Nothing
-%>
-	  <!-- InstanceEndEditable --> </main>
-      <% If MenuSxSize>0 Then %>
-      <div id="menusx" class="<%= MenuSxColumns %> bd-sidebar"> 
-        <!--#include virtual="/pagine/menusx_inc.asp" --> 
-      </div>
-      <% End If %>
-      <% If MenuDxSize>0 Then %>
-      <nav class="<%= MenuDxColumns %> bd-toc" aria-label="Secondary navigation"><!--#include virtual="/pagine/menudx_inc.asp" --></nav>
-      <% End If %>
-    </div>
-  </div>
-  <!--// rox + cnfStileGriglia --> 
-  <!-- InstanceBeginEditable name="fullwidth-bottom" --><!-- InstanceEndEditable -->
-  <div id="page-note"><!-- InstanceBeginEditable name="note" --> <!-- InstanceEndEditable --></div>
+  rs.Close
+  Set rs = Nothing
+  %>
 </div>
-<!--/ pagewrap --> 
-<!--#include virtual="/pagine/footer_inc.asp" --> 
-<!--#include virtual="/pagine/javascript_inc.asp"--> 
-<!-- InstanceBeginEditable name="scripting" --><!-- InstanceEndEditable -->
-</body>
-<!-- InstanceEnd --></html>
-<!--#include virtual="/easyAdmin/connections/ConnChiudi_inc.asp"-->
+
+<!--#include virtual="/pagine/layout/PageTplEnd1.asp"-->
+
+<!--#include virtual="/pagine/layout/PageTplEnd2.asp"-->
+<%
+ConnectionChiudi()
+%>

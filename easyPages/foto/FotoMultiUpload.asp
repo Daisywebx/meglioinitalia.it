@@ -28,7 +28,7 @@ ParamBack = ParamPagina(Request.QueryString, "PageID")
 ParamBack = ParamPagina(ParamBack, "FotoGruppoSel")
 
 If ParamBack<>"" Then ParamBack = replace(ParamBack,"?", "")
-BackPage =  "/easyPages/Foto/FotoMod.asp?PageID="& PageID & ParamBack
+BackPage =  "/easyPages/Foto/FotoMod.asp?pageid="& PageID & ParamBack
 If PageID="" OR IsNull(PageID) Then errore= errore + 1
 UploadID = PageID
 

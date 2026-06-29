@@ -1,4 +1,4 @@
 <?php
 return [
-'etiAvviso' => 'объявление'
+"etiAvviso" => "объявление"
 ];

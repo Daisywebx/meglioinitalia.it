@@ -2,6 +2,7 @@
 <!--#include virtual="/easyAdmin/function/fncCategorie.asp"-->
 <!--#include virtual="/easyAdmin/function/fncSlider.asp"-->
 <!--#include virtual="/easyUsers/setup/cnfUsers.asp"-->
+<!--#include virtual="/easyAdmin/function/fncLocalita.asp"-->
 <%
 If TipoUtente<UtenteMinNews Then	'vedi aspheader.asp
 	Response.Redirect "/easyAdmin/index.asp"
@@ -19,7 +20,7 @@ Dim AnteprimaFoto, AnteprimaIco, Foto1Crop
 Dim NewsHome, IcoAnteprimaHome
 Dim MenuPos, MenuParent, MenuParent2
 Dim CategoriaMenuPos, NomeCampoID
-Dim evid1
+Dim evid1, arrNum1
 Dim Riservato, RiservatoTipo
 Dim GestoreMod, GestoreCanc, PaginaWebmaster
 Dim FlashNome, FlashVars, FlashH, FlashW, FlashPos
@@ -33,7 +34,7 @@ Dim StileSub
 Dim BarraCondivisione, NascondiCommenti, GalleryPosiz
 Dim arrCorrelate, totCorrelate, val
 Dim SQL, rs
-Dim conta, i
+Dim conta, i, y
 Dim rowcount, restartRow
 Dim ParamBack
 Dim TabSel
@@ -44,11 +45,7 @@ TabSel = 3
 Redim Anteprima(LangMax)
 Redim NewsCorrelate(LangMax)
 
-If BaseDatiSito = "MSAccess" Then
-	NomeCampoID = "ID"
-Else
-	NomeCampoID = "CategoriaID"
-End If
+NomeCampoID = "CategoriaID"
 	
 PageID = FixNumInt(Request("PageID"),0)
 If PageID=0 Then PageID = FixNumInt(Request("ID"),0)
@@ -64,6 +61,10 @@ If ParamBack="" Then ParamBack = Request.Form("ParamBack")
 BackPage = "/easyPages/PagesElenco.asp?" & ParamBack
 
 ConnectionApri()
+
+'***Portale - Regione
+arrNum1 = CreaArrayRegione("")
+
 If Request("error") = 1 Then	'correzione dati sbagliati
 	CategoriaCOD = Request("CategoriaCOD")
 	PageCod = Request("PageCod")
@@ -836,7 +837,15 @@ function handleResponseLiv2() {
               <th class="text-right"><%rowcount = rowcount+1 %>
                 <%= rowcount %></th>
               <th class="text-left"><%= NewsNum(i) %></th>
-              <td colspan="2" ><input name="num<%= i %>" type="text" class="form-control" id="num<%= i %>" size="10" value="<%= num(i) %>" /></td>
+              <td colspan="2" ><% If i=1 Then %>
+                <select class="form-select" name="num1" aria-label="<%= etiRegione %>">
+                  <option <%= selected(0,num(1)) %>>-</option>
+                   <% For y = 0 to UBOUND(arrnum1,2) %>
+                  <option value="<%= arrnum1(0,y) %>" <%= selected(arrnum1(0,y),num(1)) %>><%= arrnum1(1,y) %></option>
+                  <% Next %>
+                </select>
+                <% Else %>
+                <input class="form-control" name="num<%= i %>" type="text" class="form-control" id="num<%= i %>" size="10" value="<%= num(i) %>" /><% End If %></td>
             </tr>
             <% End If ' NewsNum(i)<>""
 			

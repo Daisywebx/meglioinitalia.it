@@ -97,8 +97,11 @@ End If
 
 If azione = "modifica" AND CriterioIDsel>0 Then
 	If ContaDuplicati(CriterioNome,PresetID)<=1 Then	'Attenzione: è una modifica
-		SQL = "UPDATE seo_criteri SET CriterioNome='"& CriterioNome &"', PresetID="&PresetID&", CriterioPeso="& CriterioPeso&", CriterioLang="& CriterioLang&" WHERE CriterioID=" & CriterioIDsel
+		SQL = "UPDATE IGNORE seo_criteri SET CriterioNome='"& CriterioNome &"', PresetID="&PresetID&", CriterioPeso="& CriterioPeso&", CriterioLang="& CriterioLang&" WHERE CriterioID=" & CriterioIDsel
 		Connection.Execute SQL
+'SELECT @@session.warning_count;
+'SELECT @@session.error_count;
+
 		'If errore = 0 Then response.Redirect "/easyTop/CriteriElenco.asp?CriterioIDsel="& CriterioIDsel & Paramback
 		MsgCase = "PaginaSalvata"
 		Response.redirect "/easyTop/CriteriElenco.asp?PresetID=" & PresetID

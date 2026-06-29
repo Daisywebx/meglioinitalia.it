@@ -4,7 +4,7 @@
 
 <%
 If TipoUtente<UtenteMinNews Then	'vedi aspheader.asp
-	Response.Redirect "/easyAdmin/index.asp"
+	Response.Redirect "/easyAdmin/dashboard/index.asp"
 End If 
 
 ModuloID = 1
@@ -25,7 +25,7 @@ Dim conta
 Dim ParamBack
 Dim gruppo_i
 Dim SQL, rs, SelectSQL
-Dim bg
+Dim bg, RndNumber
 Dim i, y
 Dim i_gruppo, i_foto
 Dim TabSel
@@ -38,10 +38,12 @@ ReDim didascalia(LangMax)
 Redim FotoSeo(LangMax)
 ReDim FotoVisibilita(LangMax)
 ReDim CallToAction(LangMax)
-
 etiFotoTxt(1) = "Fonte"
 etiFotoTxt(2) = "URL Autore"
 etiFotoTxt(3) = ""
+
+Randomize()
+RndNumber = Cint((999 - 1 + 1)*Rnd() + 1 )
 
 PageID = FixNumInt(Request("PageID"),0)
 If PageID=0 Then PageID = FixNumInt(Request("ID"),0)
@@ -179,7 +181,7 @@ pageMetaTitle = CDSN & " "& etiPDC&": " & etiImmagini
                   <tr>
                     <td class="text-right">2</td>
                     <td ><span class="text-center"><%= etiPosizione %></span></td>
-                    <td align="left" ><select class="form-select" name="GalleryPosiz" id="GalleryPosiz">
+                    <td ><select class="form-select" name="GalleryPosiz" id="GalleryPosiz">
                         <option value="0" <%= selected(GalleryPosiz,0) %>>Pagina a Parte</option>
                         <option value="1" <%= selected(GalleryPosiz,1) %>>Sopra il testo</option>
                         <option value="2" <%= selected(GalleryPosiz,2) %>>Sotto il testo</option>
@@ -190,7 +192,7 @@ pageMetaTitle = CDSN & " "& etiPDC&": " & etiImmagini
                   <tr>
                     <td class="text-right">&nbsp;</td>
                     <td >&nbsp;</td>
-                    <td align="left" >&nbsp;
+                    <td >&nbsp;
                       <input name="PageID" type="hidden" id="PageID" value="<%= PageID %>" />
                       <input name="ParamBack" type="hidden" id="ParamBack" value="<%= ParamBack %>" />
                       &nbsp;
@@ -239,7 +241,7 @@ pageMetaTitle = CDSN & " "& etiPDC&": " & etiImmagini
                 </thead>
                 <tbody>
                   <tr>
-                    <td title="<%= BtnToggle %>" data-bs-toggle="tooltip"><button type="button" id="BtnRow_0" class="btn btn-sm btn-info text-white" data-bs-toggle="collapse" data-bs-target="#TblRow_0" data-rigaID="0"><i class="bi bi-caret-down-square"></i></button></td>
+                    <td title="<%= BtnToggle %>" data-bs-toggle="tooltip"><button type="button" id="BtnRow_0" class="btn btn-sm btn-info text-white" data-bs-toggle="collapse" data-bs-target="#TblRow_0" data-rigaID="0"><i class="bi bi-plus-square"></i></button></td>
                     <% If NewsSliderGruppiMax>1 Then %>
                     <td><select class="form-select" name="FotoGruppo" id="FotoGruppo">
                         <% For i=1 to NewsSliderGruppiMax%>
@@ -276,7 +278,7 @@ pageMetaTitle = CDSN & " "& etiPDC&": " & etiImmagini
                     <td class="text-right"><input type="hidden" name="ParamBack" value="<%= ParamBack %>" />
                       <input name="PageID" type="hidden" value="<%= PageID %>" />
                       <input name="FotoList" type="hidden" id="FotoList" value="<%= FotoList %>" />
-                      <button type="submit" class="btn btn-sm btn-primary"><i class="bi bi-caret-down-square"></i> &nbsp;<%= EtiInviaImg %></button></td>
+                      <button type="submit" class="btn btn-sm btn-primary"><i class="bi bi-plus-square"></i> &nbsp;<%= EtiInviaImg %></button></td>
                   </tr>
                   <tr class="hiddenRow collapse" id="TblRow_0">
                     <td>&nbsp;</td>
@@ -415,6 +417,11 @@ For i_foto=0 to TotFoto
     FotoTxt(1) = arrFoto(14,i_foto)
     FotoTxt(2) = arrFoto(15,i_foto)
     FotoTxt(3) = arrFoto(16,i_foto)
+
+    '*** coorezione eerori prepgessi
+    If isNumeric(FotoTxt(1)) Then FotoTxt(1) = ""
+    If isNumeric(FotoTxt(2)) Then FotoTxt(2) = ""
+
 		ContaCampi = 16
 		For i = 1 to LangMax
 			If eval("lang"& i)= True Then
@@ -437,7 +444,7 @@ For i_foto=0 to TotFoto
 	If fotom="" OR IsNull(fotom)  Then
 		fotom = NoFoto
 	Else
-		fotom = modPercFile & "min/"& fotom
+		fotom = modPercFile & "thumb/"& fotom
 	End If
 	If IsNull(FotoZoom) Then FotoZoom = 0
 	If foto<>"" AND FotoZoom>"0" Then
@@ -451,7 +458,6 @@ For i_foto=0 to TotFoto
 	Else
 		bg = ""
 	End If
-
   FotoClass1 = left(FotoClassSpecial,1)
   FotoClass2 = MID(FotoClassSpecial,2,1)
   FotoClass3 = right(FotoClassSpecial,1)
@@ -459,28 +465,42 @@ For i_foto=0 to TotFoto
   %>
                   <form action="/easyPages/foto/FotoAgg.asp" method="post" enctype="multipart/form-data" name="FrmFoto<%= i_gruppo %>_<%= FotoList %>" id="FrmFoto<%= i_gruppo %>_<%= FotoList %>">
                     <tr <%= bg %>>
-                      <td width="30" title="<%= BtnToggle %>" data-bs-toggle="tooltip"><button type="button" id="BtnRow_<%= FotoID %>" class="btn btn-sm btn-info text-white" data-bs-toggle="collapse" data-bs-target="#TblRow_<%= FotoID %>" data-rigaID="<%= FotoID %>"><i class="bi bi-caret-down-square"></i></button></td>
-                      <td width="30" class="text-right"><a name="<%= FotoID %>" id="<%= FotoID %>">&nbsp;</a><strong><%= FotoID %></strong></td>
-                      <td align="center" ><% If NewsSliderGruppiMax>1 Then %>
+                      <td width="30" title="<%= BtnToggle %>" data-bs-toggle="tooltip"><button type="button" id="BtnRow_<%= FotoID %>" class="btn btn-sm btn-info text-white" data-bs-toggle="collapse" data-bs-target="#TblRow_<%= FotoID %>" data-rigaID="<%= FotoID %>"><i class="bi bi-plus-square"></i></button></td>
+                      <td width="40" class="text-right"><a name="<%= FotoID %>" id="<%= FotoID %>">&nbsp;</a><strong><%= FotoID %></strong></td>
+                      <td width="120" class="text-center">
+                        <% If NewsSliderGruppiMax>1 Then %>
                         <select class="form-select" name="FotoGruppo" id="FotoGruppo">
                           <% For i=1 to NewsSliderGruppiMax%>
                           <option value="<%= i %>" <%= selected(FotoGruppo,i) %>><%= Eval("opzNewsSliderEti"&i) %></option>
                           <% Next %>
                         </select>
-                        <br>
-                        <br>
                         <% End If %>
-                        <input name="FotoList" type="text" id="NewList" value="<%=FotoList%>" size="2" /></td>
-                      <td class="text-center" ><a class="thumbnail" href="#" data-bs-toggle="modal" data-title="<%= etiGallery %>" data-caption="<%= arrFoto(1,i_foto) %>" data-image="<%= Foto %>" data-image-id="" data-bs-target="#image-gallery"><img src="<%= fotom %>" class="img-fluid" style="max-width:100px;" title="<%= arrFoto(1,i_foto) %>" data-bs-toggle="tooltip"></a>
-                        <div id="prev_foto<%= FotoID %>"></div></td>
-                      <td align="center" ><input name="foto" id="foto<%= FotoID %>" type="file" class="filestyle" data-input="false" data-btnClass="btn-secondary btn-sm" data-text="&nbsp;<%= BtnScegliFile %>&nbsp;" data-badge="true" data-badgeName="badge-danger"></td>
-                      <td class="text-center" ><a title="<%= etiFlipHorizontal %>" data-bs-toggle="tooltip" class="btn btn-sm btn-secondary margin-bottom-10" href="/easyAdmin/media/FotoElabora.asp?PageID=<%= PageID %>&f=<%= arrFoto(1,i_foto) %>&amp;axis=y&FotoGruppoSel=<%= FotoGruppo %><%= ParamBack %>"><i class="fas fa-arrows-alt-h"></i></a>
+                        <input class="form-control mt-1 text-right" name="FotoList" type="text" id="NewList" value="<%=FotoList%>">
+                      </td>
+                      <td width="120" class="text-center">
+                        <a class="thumbnail" href="#" data-bs-toggle="modal" data-title="<%= etiGallery %>" data-caption="<%= arrFoto(1,i_foto) %>" data-image="<%= Foto %>" data-image-id="" data-bs-target="#image-gallery">
+                          <img src="<%= fotom %>?<%= RndNumber %>"" class="img-fluid" title="<%= arrFoto(1,i_foto) %>" data-bs-toggle="tooltip">
+                        </a>
+                        <div id="prev_foto<%= FotoID %>"></div>
+                      </td>
+                      <td class="text-center">
+                        <input name="foto" id="foto<%= FotoID %>" type="file" class="filestyle" data-input="false" data-btnClass="btn-secondary btn-sm" data-text="&nbsp;<%= BtnScegliFile %>&nbsp;" data-badge="true" data-badgeName="badge-danger">
+                      </td>
+                      <td class="text-center" >
+                        <a title="<%= etiFlipHorizontal %>" data-bs-toggle="tooltip" class="btn btn-sm btn-secondary margin-bottom-10" href="/easyAdmin/media/FotoElabora.asp?PageID=<%= PageID %>&f=<%= arrFoto(1,i_foto) %>&amp;axis=y&FotoGruppoSel=<%= FotoGruppo %><%= ParamBack %>"><i class="fas fa-arrows-alt-h"></i></a>
                         <a class="btn btn-sm btn-secondary margin-bottom-10" title="<%= etiFlipVertical %>" data-bs-toggle="tooltip" href="/easyAdmin/media/FotoElabora.asp?PageID=<%= PageID %>&f=<%= arrFoto(1,i_foto) %>&amp;axis=x&FotoGruppoSel=<%= FotoGruppo %><%= ParamBack %>"><i class="fas fa-arrows-alt-v" aria-hidden="true"></i></a>
-                        <a title="<%= etiRotate %> 90" data-bs-toggle="tooltip" class="btn btn-sm btn-secondary margin-bottom-10" href="/easyAdmin/media/FotoElabora.asp?PageID=<%= PageID %>&f=<%= arrFoto(1,i_foto) %>&amp;angle=90&FotoGruppoSel=<%= FotoGruppo %><%= ParamBack %>"><i class="fas fa-retweet"></i></a></td>
-                      <td class="text-center" ><input name="FotoUpd" type="checkbox"  title="Aggiorna tutte le visualizzazioni disponibili dell'immagine" data-bs-toggle="tooltip" id="FotoUpd" value="1"></td>
-                      <td class="text-center" ><input name="FotoCrop" type="checkbox" id="FotoCrop" title="Adatta immagine alle proporzioni del contenitore" data-bs-toggle="tooltip" value="1" <%= checked(FotoCrop,1)%> />
-                        <input name="FotoCropOld" type="hidden"  value="<%= FotoCrop %>"  /></td>
-                      <td class="text-left" ><strong><%= ucase(titolo(LangPred)) %></strong>
+                        <a title="<%= etiRotate %> 90" data-bs-toggle="tooltip" class="btn btn-sm btn-secondary margin-bottom-10" href="/easyAdmin/media/FotoElabora.asp?PageID=<%= PageID %>&f=<%= arrFoto(1,i_foto) %>&amp;angle=90&FotoGruppoSel=<%= FotoGruppo %><%= ParamBack %>"><i class="fas fa-retweet"></i>
+                        </a>
+                      </td>
+                      <td class="text-center" >
+                        <input name="FotoUpd" type="checkbox"  title="Aggiorna tutte le visualizzazioni disponibili dell'immagine" data-bs-toggle="tooltip" id="FotoUpd" value="1">
+                      </td>
+                      <td class="text-center" >
+                        <input name="FotoCrop" type="checkbox" id="FotoCrop" title="Adatta immagine alle proporzioni del contenitore" data-bs-toggle="tooltip" value="1" <%= checked(FotoCrop,1)%> />
+                        <input name="FotoCropOld" type="hidden"  value="<%= FotoCrop %>"  />
+                      </td>
+                      <td><!-- RIEPILOGO TESTI-->
+                      <%= titolo(LangPred) %>
                       <% If FotoSubT(LangPred)<>"" Then %>
                       <strong><%= FotoSubT(LangPred) %></strong><br>
                       <% End If %>
@@ -503,7 +523,7 @@ For i_foto=0 to TotFoto
                         </div>
                         <% End If %>
                         <div class="info"><%= Foto %><br>
-                          <a class="linkfoto" style="margin-bottom: 0px;" href="#" data-bs-toggle="modal" data-title="<%= etiGallery %>" data-bs-caption="<%= arrFoto(1,i_foto) %>" data-bs-image="<%= Foto %>" data-bs-image-id="" data-bs-target="#image-gallery"><%= FotoW %>x<%= FotoH %>px</a>
+                          <a class="linkfoto" style="margin-bottom: 0px;" href="#" data-bs-toggle="modal" data-title="<%= etiGallery %>" data-caption="<%= arrFoto(1,i_foto) %>" data-image="<%= Foto %>" data-image-id="<%= FotoID %>" data-bs-target="#image-gallery"><%= FotoW %>x<%= FotoH %>px</a>
                           <% If FotoZoom>"0" Then %>
                           <br />
                           <a href="<%= FotoZoomSrc %>" title="Immagine visibile come zoom" data-bs-toggle="tooltip" data-lightbox="zoom" target="_blank"><%= FotoZoomW %>x<%= FotoZoomH %>px</a>
@@ -511,14 +531,14 @@ For i_foto=0 to TotFoto
                         </div></td>
                       <td class="text-center" ><% If ModMultiLingua=True Then %>
                         <% 
-                        For i = 1 to LangMax
-                          If eval("lang"& i)= True Then %>
+				For i = 1 to LangMax
+				  If eval("lang"& i)= True Then %>
                         <img src="/easyAdmin/common/lang/flag_<%= l(i) %>.png" class="form-flag" width="20" title="<%= ltxt(i) %>" >&nbsp;
                         <input name="FotoVisibile<%= suffix(i) %>" type="checkbox" value="1" <%= checked(1, FotoVisibilita(i)) %> />
-                        &nbsp;&nbsp;&nbsp;&nbsp;
+                        &nbsp;&nbsp;
                         <% 
-                        End If
-                      Next %>
+				  End If
+				  Next %>
                         <br>
                         <% End If %></td>
                       <td width="30" ><input type="hidden" name="CategoriaID" value="<%= CategoriaID %>" />
@@ -537,7 +557,8 @@ For i_foto=0 to TotFoto
                     </tr>
                     <tr class="hiddenRow collapse" id="TblRow_<%= FotoID %>">
                       <td colspan="2">&nbsp;</td>
-                      <td colspan="12" align="center"><table cellpadding="2" cellspacing="1" class="table table-sm table-bordered">
+                      <td colspan="12">
+                      <table class="table table-sm table-bordered">
                           <% 
 		  	For i = 1 to LangMax
 				If eval("lang"& i)= True Then 
@@ -547,15 +568,17 @@ For i_foto=0 to TotFoto
               <% If CnfFotoExtraT=True Then  %>
               <div class="col-sm-4">
                 <label><img src="/easyAdmin/common/lang/flag_<%= l(i) %>.gif"  alt="<%= ltxt(i) %>"> <%= etiTitolo %></label>
-                <input name="titolo<%= i %>" id="frm<%= FotoID %>titolo<%= i %>" type="text" class="form-control multilang" value="<%= titolo(i) %>">
-                &nbsp;
-                <% CheckLunghezzaTesto "frm" & FotoID & "titolo"& i , 100 %>
+                <div class="input-group mb-1">
+                  <input name="titolo<%= i %>" id="frm<%= FotoID %>titolo<%= i %>" type="text" class="form-control multilang" value="<%= titolo(i) %>">
+                  <% CheckLunghezzaTesto "frm" & FotoID & "titolo"& i , 100 %>
+                </div>
                 
-                  <label><img src="/easyAdmin/common/lang/flag_<%= l(i) %>.gif"  alt="<%= ltxt(i) %>"> <%= etiSottoTitolo %></label>
-                <input name="FotoSubT<%= i %>" id="frm<%= FotoID %>FotoSubT<%= i %>" type="text" class="form-control multilang" value="<%= FotoSubT(i) %>">
-                &nbsp;
-                <% CheckLunghezzaTesto "frm" & FotoID & "FotoSubT"& i , 100 %>
                 
+                <label><img src="/easyAdmin/common/lang/flag_<%= l(i) %>.gif"  alt="<%= ltxt(i) %>"> <%= etiSottoTitolo %></label>
+                <div class="input-group mb-1">
+                  <input name="FotoSubT<%= i %>" id="frm<%= FotoID %>FotoSubT<%= i %>" type="text" class="form-control multilang" value="<%= FotoSubT(i) %>">
+                  <% CheckLunghezzaTesto "frm" & FotoID & "FotoSubT"& i , 100 %>
+               </div> 
                 
               </div>
               <!--//col-->
@@ -563,17 +586,19 @@ For i_foto=0 to TotFoto
               <% If CnfFotoExtraD = True Then %>
               <div class="col-sm-4">
                 <label><img src="/easyAdmin/common/lang/flag_<%= l(i) %>.gif"  alt="<%= ltxt(i) %>"> <%= EtiDescrizione %></label>
-                <textarea class="form-control multilang" name="Didascalia<%= i %>" cols="43" rows="2" id="frm<%= FotoID %>Didascalia<%= i %>"><%= Didascalia(i) %></textarea>
-                <% CheckLunghezzaTesto "frm"& FotoID & "Didascalia" & i, 300 %>
-                <div id="chars"></div>
+                <div class="input-group mb-1">
+                  <textarea class="form-control" name="Didascalia<%= i %>" cols="43" rows="2" id="frm<%= FotoID %>Didascalia<%= i %>"><%= Didascalia(i) %></textarea>
+                  <% CheckLunghezzaTesto "frm"& FotoID & "Didascalia" & i, 300 %>
+                </div>
               </div>
               <!--//col-->
               <% End If 'CnfFotoExtraD %>
               <div class="col-sm-4">
-                <label ><img src="/easyAdmin/common/lang/flag_<%= l(i) %>.gif"  alt="<%= ltxt(i) %>"> <%= EtiKeywords %></label>
-                <textarea class="form-control multilang" name="FotoSeo<%= i %>" cols="43" rows="2" id="frm<%= FotoID %>FotoSeo<%= i %>"><%= FotoSeo(i) %></textarea>
-                <% CheckLunghezzaTesto "frm"& FotoID & "FotoSeo" & i, 100 %>
-                <div id="chars"></div>
+                <label><img src="/easyAdmin/common/lang/flag_<%= l(i) %>.gif"  alt="<%= ltxt(i) %>"> <%= EtiKeywords %></label>
+                <div class="input-group mb-1">
+                  <textarea class="form-control" name="FotoSeo<%= i %>" cols="43" rows="2" id="frm<%= FotoID %>FotoSeo<%= i %>"><%= FotoSeo(i) %></textarea>
+                  <% CheckLunghezzaTesto "frm"& FotoID & "FotoSeo" & i, 100 %>
+                </div>
               </div>
               <!--//col--></div>
             
@@ -588,16 +613,17 @@ For i_foto=0 to TotFoto
             <label>Call to Action</label>
             <% 
 		  	For y = 1 to LangMax
-				If eval("lang"& y)= True Then 
-					%>
-            <br>
-            <% If ModMultiLingua = True Then 'CnfFotoBannerMultilingua%>
-            <div class="float-start"><img src="/easyAdmin/common/lang/flag_<%= l(y) %>.gif"  alt="<%= ltxt(y) %>" align="left" />&nbsp; </div>
-            <% End If %>
-            <input name="CalltoAction<%= y %>" type="text" class="form-control multilang" value="<%= CalltoAction(y) %>" placeholder="<%= etiCliccaQui %>">
-            <br>
-            <% End If %>
-            <% Next %>
+          If eval("lang"& y)= True Then 
+            %>
+            <div class="input-group mb-1">
+              <% If ModMultiLingua = True Then 'CnfFotoBannerMultilingua%>
+              <span class="input-group-text"><img src="/easyAdmin/common/lang/flag_<%= l(y) %>.gif"  alt="<%= ltxt(y) %>"></span>
+              <% End If %>
+              <input name="CalltoAction<%= y %>" type="text" class="form-control" value="<%= CalltoAction(y) %>" placeholder="<%= etiCliccaQui %>">
+            </div>
+            <% 
+          End If 
+        Next %>
           </div>
           <div class="col-sm-5">
             <label><%= EtiUrl %></label>
@@ -619,28 +645,36 @@ For i_foto=0 to TotFoto
     <tr>
         <td>Layout slide
             <div class="row">
-            <div class="col-sm-4"><label>Tema</label> <select class="form-select" name="FotoClassSpecial">
-            <option <%= selected(FotoClass1,1) %> value="1"><%= eBSlideStile1 %></option>
-            <option <%= selected(FotoClass1,2) %> value="2"><%= eBSlideStile2 %></option>
-            <option <%= selected(FotoClass1,3) %> value="3"><%= eBSlideStile3 %></option>
-            </select></div>
-            <div class="col-sm-4">
-            <label>Orizzontale </label><select class="form-select" name="FotoClassSpecial" >
-            <option <%= selected(FotoClass2,0) %> value="0">Pieno schermo</option>
-            <option <%= selected(FotoClass2,1) %> value="1">Metà sinistra</option>
-            <option <%= selected(FotoClass2,2) %> value="2">Metà destra</option>
-            </select></div>
-            <div class="col-sm-4"><label>Verticale</label> <select  class="form-select" name="FotoClassSpecial">
-            <option <%= selected(FotoClass3,1) %> value="1">Alto</option>
-            <option <%= selected(FotoClass3,0) %> value="0">Centrato</option>
-            <option <%= selected(FotoClass3,2) %> value="2">Basso</option>
-            </select></div>
+              <div class="col-sm-4">
+                <label>Tema</label> 
+                <select class="select-control" name="FotoClassSpecial">
+                <option <%= selected(FotoClass1,1) %> value="1"><%= eBSlideStile1 %></option>
+                <option <%= selected(FotoClass1,2) %> value="2"><%= eBSlideStile2 %></option>
+                <option <%= selected(FotoClass1,3) %> value="3"><%= eBSlideStile3 %></option>
+                </select>
+              </div>
+              <div class="col-sm-4">
+                <label>Orizzontale </label>
+                <select  class="select-control" name="FotoClassSpecial" >
+                <option <%= selected(FotoClass2,0) %> value="0">Pieno schermo</option>
+                <option <%= selected(FotoClass2,1) %> value="1">Metà sinistra</option>
+                <option <%= selected(FotoClass2,2) %> value="2">Metà destra</option>
+                </select>
+              </div>
+              <div class="col-sm-4">
+                <label>Verticale</label> 
+                <select name="FotoClassSpecial">
+                <option <%= selected(FotoClass3,1) %> value="1">Alto</option>
+                <option <%= selected(FotoClass3,0) %> value="0">Centrato</option>
+                <option <%= selected(FotoClass3,2) %> value="2">Basso</option>
+                </select>
+              </div>
             </div><!--//row-->
 
         </td>
     </tr>
 <% End If %>
-  <tr>
+<tr>
   <td>
     <div class="row">
     <% If etiFotoTxt(1)<>"" Then %>
@@ -664,6 +698,7 @@ For i_foto=0 to TotFoto
     </div>
   </td>
   </tr>
+
   <tr>
     <td><% If AdvUploadFoto = True AND TipoUtente=100 Then %>
       <label>Origine File (solo aldersoft)</label>
@@ -671,7 +706,7 @@ For i_foto=0 to TotFoto
         <tr>
           <td><span class="piccolo">Su questo sito (specificare la cartella)</span></td>
           <td><input name="FotoNome" type="text" id="FotoNome" size="40" />
-            <font color="FFFF99"> .jpg</font></td>
+            <span class="text-danger"> .jpg</span></td>
         </tr>
         <tr>
           <td><span class="piccolo">Sito esterno(URL completa) </span></td>
@@ -699,7 +734,7 @@ For i_foto=0 to TotFoto
           </div>
           <!-- tabs --> 
           
-          <!--Finestra modale gallery-->
+          <!--Finestra modal gallery-->
           <div class="modal fade" id="image-gallery" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
             <div class="modal-dialog">
               <div class="modal-content">
@@ -713,9 +748,9 @@ For i_foto=0 to TotFoto
                 </div>
                 <div class="modal-footer">
                   <div class="text-center">
-                    <button type="button" class="btn btn-sm btn-secondary" id="show-previous-image"><i class="fas fa-chevron-left"></i> </button>
+                    <button type="button" class="btn btn-sm btn-secondary" id="show-previous-image"><i class="bi bi-chevron-left"></i></button>
 
-                    <button type="button" id="show-next-image" class="btn btn-sm btn-secondary"><i class="fas fa-chevron-right"></i> </button>
+                    <button type="button" id="show-next-image" class="btn btn-sm btn-secondary"><i class="bi bi-chevron-right"></i></button>
                   </div>
                 </div>
               </div>
@@ -747,15 +782,15 @@ For i_foto=0 to TotFoto
 	// ICONA APERTA / CHIUSA PER COLLAPSE RIGA
 	$('[data-bs-toggle="collapse"]').on('click',function(){
 	  var objectID = $(this).attr("data-bs-target");
-	  var rigaID = $(this).attr("data-rigaID");	
-	  var btnClassOpen = "#BtnRow_" + rigaID + " .fa.fa-minus";
-	  var btnClassClose = "#BtnRow_" + rigaID + " .fa.fa-plus";				//$("#my_id .my_class")
+	  var rigaID = $(this).attr("data-bs-rigaID");	
+	  var btnClassOpen = "#BtnRow_" + rigaID + " .bi.bi-alt";
+	  var btnClassClose = "#BtnRow_" + rigaID + " .bi.bi-plus-lg";				//$("#my_id .my_class")
 	  
 	  $(objectID).on('shown.bs.collapse', function () {
-		 $(btnClassClose).removeClass("fa-plus").addClass("fa-minus");
+		 $(btnClassClose).removeClass("bi-plus-lg").addClass("bi-alt");
 	  });
 	  $(objectID).on('hidden.bs.collapse', function () {
-		 $(btnClassOpen).removeClass("fa-minus").addClass("fa-plus");
+		 $(btnClassOpen).removeClass("bi-alt").addClass("bi-plus-lg");
 	  });
 	
 	}); 

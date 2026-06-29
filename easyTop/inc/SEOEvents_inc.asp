@@ -100,7 +100,7 @@ If Not rs.EOF Then
 			CategoriaSEO = rs("CatSEO" & LangArea)
 			If CategoriaSEO="" Or IsNull(CategoriaSEO) Then CategoriaSEO = rs("SettoreSEO" & LangArea)
 			CategoriaCOD = rs("CategoriaCOD")
-			TrovaNomeCategoriaFull CategoriaCOD
+			TrovaNomeCategoriaFull CategoriaCOD,lang
 			Response.Write("<tr class=""bg3"">"& vbcrlf)
 			Response.Write("<td >&nbsp;</td><td align=""center""><a class=""btn btn-warning"" href=""/easyAdmin/categorie/CategorieKeywords.asp?COD=" & CategoriaBmk & """ alt="""& etiModifica &""" title="""& etiModifica &""" style=""padding:2px 4px;""><img src=""/easyAdmin/dashboard/images/icoSEO2.png""></a></td><td >&nbsp;</td><td><strong>"& ucase(CategoriaNome) & "</strong></td><td><span style=""color: #FF0000"">"&CategoriaSEO&"</span></td>")
 			Response.Write("</tr>" & vbcrlf)

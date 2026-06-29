@@ -14,7 +14,7 @@ CookieConsentPolicyLink = "/easyUsers/CookiesPolicy.asp"
 'Function CreaLinkPrivacy(0)
 '	Dim urlPrivacy
 '	If pagPrivacy>0 Then
-'	  urlPrivacy = "/easyPages/Page.asp?PageID="& pagPrivacy
+'	  urlPrivacy = "/easyPages/Page.asp?pageid="& pagPrivacy
 '	Else
 '	  urlPrivacy = "/easyUsers/PrivacyPolicy.asp" 
 '	End If

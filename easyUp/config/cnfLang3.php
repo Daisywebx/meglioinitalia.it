@@ -1,6 +1,6 @@
 <?php
 return [
-'etiFiltri' => 'filtres',
-'etiAvviso' => 'avis ',
-'test' => 'test'
+"etiFiltri" => "filtres",
+"etiAvviso" => "avis ",
+"test" => "test"
 ];

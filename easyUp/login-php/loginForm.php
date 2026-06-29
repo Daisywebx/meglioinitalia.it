@@ -45,7 +45,7 @@ $linkLogo = $protocol . $domain . '/Pagine/Sfondi/' . $logo;
 <body style="background: #0e5c77">
 
   <?php
-  $error = $_GET['error'];
+  $error = intval($Frm::fncVerify($_GET["error"] ?? null, ""));
   ?>
   <!--[if lt IE 7]>
       <p class="browsehappy">

@@ -32,7 +32,7 @@ Paramback = ParamPagina(Paramback,"VediAdmin")
 
 ConnectionApri()
 NewsInfo(PageID) '''*** Informazioni generali pagina
-backpage = ThisPage() & "?PageID=" & PageID
+backpage = ThisPage() & "?pageid=" & PageID
 
 TitoloPagina = "<em>"& TitoloPagina &"</em>: " & NewsTitolo
 pageMetaTitle = CDSN & " "& etiPDC&": " & bcLiv2

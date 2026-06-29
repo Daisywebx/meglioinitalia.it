@@ -1,14 +1,10 @@
 <!--#include virtual="/easyAdmin/ASPheader.asp"-->
 <!--#include virtual="/easyAdmin/function/fncSEO.asp"-->
-<!--
-
-Modifiche:
-
-Ultima modifica: 25/01/2024
-Effettuata da: Davide
-
--->
+<!--#include virtual="/easyAdmin/function/fncAdmin.asp"-->
 <%
+
+'*** REV. Davide 2024-07-25
+
 If TipoUtente<UtenteMinNews Then	'vedi aspheader.asp
 	Response.Redirect "/entra"
 End If 
@@ -19,7 +15,7 @@ bcLiv2 = etiGestione & " " & lPagina
 Dim AnagraficaID, TipoAnagrafica
 Dim MenuTit, Titolo, Anteprima, MetaDescr, Keywords, UrlRewrite
 Dim sottotitolo, occhiello
-Dim PageSEO, PageMetaDescr,  LinkVedi
+Dim PageSEO, PageMetaDescr, strPaginaCanonical, LinkVedi
 Dim PresetID
 Dim SQL, rs
 Dim ParamBack
@@ -185,7 +181,7 @@ pageMetaTitle = CDSN & " "& etiPDC&": " & TitoloPagina
       <div class="tab-content">
         <% 'CreaAvviso MsgTipo, MsgTesto  %>
         <%  If errore=0 Then %>
-          <form action="/easyPages/PageSEOAgg.asp" method="post" name="FrmModificaDati" id="FrmModificaDati">
+          <form action="/easyPages/PageSEOAgg.asp" method="post" name="FrmModificaDati" id="FrmModificaDati" novalidate>
           <% If ModMultiLingua=True Then %>
             <ul class="nav nav-tabs" id="myTab" role="tablist">
               <%
@@ -215,64 +211,91 @@ pageMetaTitle = CDSN & " "& etiPDC&": " & TitoloPagina
                   <!--#include virtual="/easyTop/ModuloSEO.asp" -->
 
                   <tr>
-                    <th class="hidden-xs"> <% rowcount = rowcount+1 %>
-                      <%= rowcount %>
-                    <% If ModLingue>1 Then Response.Write("." & i) %></th>
+                    <th class="hidden-xs"><% RowCounter rowcount, i %></th>
                     <th > <%= EtiFullTitle %> <%= FncIconRequired%></th>
-                    <td colspan="2" ><input class="snippet-titolo" name="titolo<%= i %>" type="text" id="titolo<%= i %>" value="<%= Titolo(i) %>" size="50"  />
-                    <% CheckLunghezzaTesto "titolo"& i, 100 %></td>
-                    <!--<td width="300" class="hidden-xs"><p>Scrivi un titolo che illustri in sintesi il contenuto della pagina.</p>
-                      <p>&nbsp;</p></td>-->
+                    <td colspan="2" >
+                    <div class="input-group">
+                      <input name="titolo<%= i %>" class="form-control snippet-titolo" type="text" id="titolo<%= i %>" value="<%= Titolo(i) %>" required>
+                      <div class="invalid-feedback"><%= Requiredmsg %></div>
+                      <% CheckLunghezzaTesto "titolo"& i, 100 %>
+                    </div>
+                    </td>
+                    
                   </tr>
                   <tr>
-                    <th class="hidden-xs" > <%rowcount = rowcount+1 %>
-                      <%= rowcount %>
-                    <% If ModLingue>1 Then Response.Write("." & i) %></th>
+                    <th class="hidden-xs" ><% RowCounter rowcount, i %></th>
                     <th ><%= etiShortTitle %> <%= FncIconRequired%></th>
-                    <td colspan="2" ><input name="MenuTit<%= i %>" type="text" id="MenuTit<%= i %>" value="<%= MenuTit(i) %>" size="50" />
-                      <% CheckLunghezzaTesto "MenuTit"& i, 50 %></td>
-                    <!--<td class="hidden-xs" width="300"><p>Scrivi una versione abbreviata del<strong> Titolo completo</strong>.</p>
-                      <p>&nbsp;</p></td>
+                    <td colspan="2" >
+                      <div class="input-group">
+                        <input name="MenuTit<%= i %>"  class="form-control mb-1 " type="text" id="MenuTit<%= i %>" value="<%= MenuTit(i) %>" >
+                        <% CheckLunghezzaTesto "MenuTit"& i, 50 %>
+                        <div class="invalid-feedback"><%= Requiredmsg %></div>
+                      </div>
+                    </td>
+                   
                   </tr>
-                  <% If ModURLRewrite = True Then %>
+                  
+                  <% If opzPageOcchiello = True Then %>
                   <tr>
-                    <th class="hidden-xs"><%rowcount = rowcount+1 %>
-                      <%= rowcount %>
-                      <% If ModLingue>1 Then Response.Write("." & i) %>
+                    <th nowrap="nowrap" class="hidden-xs"><% RowCounter rowcount, i %></th>
+                    <th nowrap="nowrap"><%= EtiOcchiello %></th>
+                    <td colspan="2">
+                      <div class="input-group">
+                        <textarea  class="form-control" name="occhiello<%= i %>" cols="75" rows="2" id="occhiello<%= i %>"><%= occhiello(i) %></textarea>
+                        <% CheckLunghezzaTesto "occhiello"& i, 100 %>
+                      </div>
+                    </td>
+                   
+                  </tr>
+                  <% End If %>
+                  <% If opzPageSottotitolo = True  Then %>
+                  <tr>
+                    <th nowrap="nowrap" class="hidden-xs"><% RowCounter rowcount, i %></th>
+                    <th nowrap="nowrap"><%= EtiSottoTitolo %> </th>
+                    <td colspan="2">
+                     <div class="input-group">
+                        <textarea  class="form-control" name="sottotitolo<%= i %>" cols="75" rows="2" id="sottotitolo<%= i %>"><%= sottotitolo(i) %></textarea>
+                        <% CheckLunghezzaTesto "sottotitolo"& i, 300 %>
+                      </div>
+                    </td>
+                    
+                  </tr>
+                  <% End If %>
+                  <% 
+                  strPaginaCanonical = URLRewrite(i)
+                  If URLRewrite(i)="" Then strPaginaCanonical = Titolo(i)
+                  If ModURLRewrite = True Then %>
+                  <tr>
+                    <th class="hidden-xs"><% RowCounter rowcount, i %>
                     </th>
                     <th ><%= EtiURLRewrite %></th>
-                    <td colspan="2" ><input name="URLRewrite<%= i %>" type="text" id="URLRewrite<%= i %>" value="<%= URLRewrite(i) %>" size="50" />
-                      <% CheckLunghezzaTesto "URLRewrite"& i,50 %>
-                      <% 
-                      PaginaCanonical = URLRewrite(i)
-                      If URLRewrite(i)="" Then PaginaCanonical = Titolo(i)
-                      %>
-                      <p>URL attuale: <em><%= CreaLinkNews(PaginaCanonical, PageID,i) %></em></p></td>
-                    <!--<td width="300"  class="hidden-xs">Scrivi una frase significativa<br>
-                      <strong>contenente criteri SEO</strong><br>
-                      usando non più di 5/6 parole</td>-->
+                    <td colspan="2" >
+                      <div class="input-group">
+                        <input name="URLRewrite<%= i %>"  class="form-control" type="text" id="URLRewrite<%= i %>" value="<%= URLRewrite(i) %>" >
+                        <% CheckLunghezzaTesto "URLRewrite"& i,50 %>
+                      </div>
+                      <p>URL attuale: <em><%= CreaLinkNews(strPaginaCanonical, PageID,i) %></em></p></td>
+                    
                   </tr>
                   <% End If 'ModURLRewrite%>
-                  <% If opzNewsOcchiello = True Then %>
+                  <!-- QR CODE -->  
                   <tr>
-                    <th nowrap="nowrap" class="hidden-xs"><% rowcount = rowcount+1 %>
-                      <%= rowcount %></th>
-                    <th nowrap="nowrap"><%= EtiOcchiello %></th>
-                    <td colspan="2"><textarea name="occhiello<%= i %>" cols="75" rows="2" id="occhiello<%= i %>"><%= occhiello(i) %></textarea>
-                    <% CheckLunghezzaTesto "occhiello"& i, 100 %></td>
-                    <!--<td class="hidden-xs">&nbsp;</td>-->
+                    <th class="hidden-xs"><% RowCounter rowcount, i %></th>
+                    <th >QR Code </th>
+                    <td colspan="2" >
+                    <%
+                    '//*** QR CODE
+                    If PageID = pagNewsHome Then
+                      strPaginaCanonical = CreaLinkHome(i)
+                    Else
+                      strPaginaCanonical = CreaLinkNews(Titolo(i), PageID, i)
+                    End If
+                    MostraQRCode strPaginaCanonical, 150 
+                    %>
+                    </td>
                   </tr>
-                  <% End If %>
-                  <% If opzNewsSottotitolo = True  Then %>
-                  <tr>
-                    <th nowrap="nowrap" class="hidden-xs"><% rowcount = rowcount+1 %>
-                      <%= rowcount %></th>
-                    <th nowrap="nowrap"><%= EtiSottoTitolo %> </th>
-                    <td colspan="2"><textarea name="sottotitolo<%= i %>" cols="75" rows="2" id="sottotitolo<%= i %>"><%= sottotitolo(i) %></textarea>
-                    <% 'CheckLunghezzaTesto "sottotitolo"& i, 300 %></td>
-                    <!--<td class="hidden-xs">&nbsp;</td>-->
-                  </tr>
-                  <% End If %>
+
+
                 </table>
               </div>
             </div>
@@ -333,7 +356,6 @@ pageMetaTitle = CDSN & " "& etiPDC&": " & TitoloPagina
 <script src="/easyTop/assets/gestioneSEO.js"></script>
 
 <script type='text/javascript'>
-
 var linguaAttiva = "<%= ActiveLang %>";
 var langmax = "<%= LangMax %>";
 
@@ -343,22 +365,40 @@ var langmax = "<%= LangMax %>";
   var title = "<%= Keywords(i) %>";
   var descr ="<%= MetaDescr(i) %>";
 
-  if (title != "" && descr != ""){
-    $('#SEOpreset_<%= i %>').val(0);
+  var titleDefault ="<%= defaultTitle %>";
+  var descrDefault ="<%= defaultDescription %>";
 
-    getValues(title, "<%= etiSEO1 %>", <%= i %>, "Keywords");
-    getValues(descr, "<%= etiSEO2 %>", <%= i %>, "MetaDescr");     
+  if (title != "" || descr != ""){
+    if (title != ""){
+      getValues(title, "<%= etiSEO1 %>", <%= i %>, "Keywords");
+    }
+
+    if (descr != ""){
+      getValues(descr, "<%= etiSEO2 %>", <%= i %>, "MetaDescr");     
+    }
   }
 
-  $('#SEOpreset_' + <%= i %>).on('change', function (e) {
-    createSwapList(<%= i %>);
-  });
+  if (getCookie("presetID_" + <%= i %>)){
+      initSearchList('cerca_<%= i %>', <%= i %>, getCookie("presetID_" + <%= i %>));
+      createSwapList(<%= i %>, getCookie("presetID_" + <%= i %>));  
+  } 
+  
+  if (!getCookie("presetID_" + <%= i %>)){
+      initSearchList('cerca_<%= i %>', <%= i %>);
+  }
 
-  createSwapList(<%= i %>);
+  let titolo =  $("#titolo" + <%= i %>).val();
+  if($("#Keywords1_" + <%= i %>).val() == ""){
+    $("#Keywords1_" + <%= i %>).val(titolo)
+    buildSnippet(<%= i %>)
+  }
+  
+  initSortable(<%= i %>); // Inizializzo le liste riordinabili per ogni tab quindi a seconda della lingua
 <%
   End If
 Next
 %>
+
 
 </script>
 

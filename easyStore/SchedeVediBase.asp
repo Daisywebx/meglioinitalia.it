@@ -272,7 +272,7 @@ End If 'Cdsn="aldersoft.com" %>
 			  CreaBgAlternato()
 			  %>
           <div class="row fullrow <%= bg %>"><%= FncLabelMostra(etiMappa,"puntomappa") %>
-            <div id="puntomappa" class="campo <%= FrmColCampo %>"><a href="/easyPages/Page.asp?PageID=<%= pagMappa %>&amp;CategoriaCOD=<%= CategoriaCOD %>&amp;SchedaID=<%= SchedaID %>&amp;MappaID=<%= MappaID %>" title="<%= lVedi %> <%= etiPuntoMappa %>" data-bs-toggle="tooltip"><i class="fas fa-2x fa-map-marker" aria-hidden="true"></i></a></div>
+            <div id="puntomappa" class="campo <%= FrmColCampo %>"><a href="/easyPages/Page.asp?pageid=<%= pagMappa %>&amp;CategoriaCOD=<%= CategoriaCOD %>&amp;SchedaID=<%= SchedaID %>&amp;MappaID=<%= MappaID %>" title="<%= lVedi %> <%= etiPuntoMappa %>" data-bs-toggle="tooltip"><i class="fas fa-2x fa-map-marker" aria-hidden="true"></i></a></div>
           </div>
           <% End If %>
           <%
@@ -365,7 +365,7 @@ End If 'Cdsn="aldersoft.com" %>
 				CreaBgAlternato()
 				%>
         <div class="row fullrow <%= bg %>"><%= FncLabelMostra(lVedi,"SchNewsID") %>
-          <div id="SchNewsID" class="campo <%= FrmColCampo %>"><a href="/easyPages/Page.asp?PageID=<%= PageID %>" target="_blank"><%= TitoloNews %></a> </div>
+          <div id="SchNewsID" class="campo <%= FrmColCampo %>"><a href="/easyPages/Page.asp?pageid=<%= PageID %>" target="_blank"><%= TitoloNews %></a> </div>
         </div>
         <% End If 'PageID%>
         
@@ -380,7 +380,7 @@ End If 'Cdsn="aldersoft.com" %>
       <% If SchRiservato="1" AND TipoUtente=0 Then %>
       <div class="alert alert-info">
         <h3>ATTENZIONE!</h3>
-        <p>Per visualizzare il prezzo dei prodotti devi essere un professionista registrato. <a href="/easyPages/Page.asp?PageID=<%= pagRegistrazione %>">Clicca qui per registrarti</a></p>
+        <p>Per visualizzare il prezzo dei prodotti devi essere un professionista registrato. <a href="/easyPages/Page.asp?pageid=<%= pagRegistrazione %>">Clicca qui per registrarti</a></p>
       </div>
       <% End If %>
       <!-- / SCHEDA RISERVATA -->

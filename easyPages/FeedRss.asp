@@ -94,7 +94,7 @@ If conta >0 then
 		FileParam Server.MapPath(FotoUrl), 0
 		FotoURL = "https://www."& CDSN & FotoURL
 	End If
-	LinkNews = "/easyPages/Page.asp?PageID=" & PageID
+	LinkNews = "/easyPages/Page.asp?pageid=" & PageID
     xml = xml & "<item>"
 	xml = xml & "<id>tag:"&CDSN&",easyPages/"& PageID &"</id>"
     xml = xml & "<title><![CDATA[" & rs("Titolo"& LangArea) & "]]></title>"

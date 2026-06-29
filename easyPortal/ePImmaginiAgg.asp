@@ -404,17 +404,15 @@ If errore=0 Then
 			NomeFileIco = ""
 		Else
 			NomeFileIco = rs("POFoto1")
-			If NomeFileIco<>"" OR IsNull(NomeFileIco)=False Then NomeFileIco = replace(NomeFileIco,".","_m.")
+			If (NomeFileIco<>"" OR IsNull(NomeFileIco)=False) AND INSTR(NomeFileIco, "_m.")=0 Then NomeFileIco = replace(NomeFileIco,".","_m.")
 		End If
 		rs.close
-		'ricreo l'icona della pagina se manca
+
+		'*** ricreo l'icona della pagina se manca
 		If NomeFileIco = "" OR IsNull(NomeFileIco) OR bolEsisteImg(modPercFile & "min/" & NomeFileIco)=False Then 
-			'IcoCrea NomeFile, modPercFile & "min/", BoxIcoW, BoxIcoH, CropIco
-			'NomeFile = modPercFile & NomeFile
-			'Response.Write(NomeFile)
-'			Set objFS = Server.CreateObject("Scripting.FileSystemObject")
-'			MultiIcoCrea NomeFile, CropIco
-'			Set objFS = Nothing
+			Set objFS = Server.CreateObject("Scripting.FileSystemObject")
+			MultiIcoCrea NomeFile, CropIco
+			Set objFS = Nothing
 			SQL = "UPDATE Portale SET POFoto1='"& NomeFile &"' WHERE PortaleID=" & UploadID
 			'Response.Write(SQL)
 			Connection.Execute SQL

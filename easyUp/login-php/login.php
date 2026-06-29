@@ -1,9 +1,6 @@
 <?php
 require_once $_SERVER['DOCUMENT_ROOT'] . '\easyUp\config\init.php';
 
-use App\AutoLoader;
-
-$autoloader = new AutoLoader;
 $autoloader->ClassLoader("Utility", "AldClDb");
 $autoloader->ClassLoader("Utility", "AldClCookie");
 
@@ -53,7 +50,5 @@ if (isset($data)) {
 } else {
     header($from . '?error=nouser');
 }
-
-$Db->php_Alder_closeConnection();
 
 exit();

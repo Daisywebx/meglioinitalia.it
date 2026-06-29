@@ -103,7 +103,7 @@ End If
 <%
 Response.Write(Request.form)
 If titolo = "" AND testo="" Then		'form vuoto
-	backpage = "/easyPages/UserEditor.asp?PageID=" & PageID
+	backpage = "/easyPages/UserEditor.asp?pageid=" & PageID
 	If newlang<>"" Then backpage = backpage & "&ActiveLang=" & newlang 
 	Response.Redirect backpage
 Else

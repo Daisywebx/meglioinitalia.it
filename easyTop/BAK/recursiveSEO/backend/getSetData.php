@@ -4,10 +4,6 @@ require_once $_SERVER['DOCUMENT_ROOT'] . '/easyAdmin-php/init.php';
 require_once $pathSysfile . "dashboard/dashboard_init.php";
 require_once $pathSysfile . 'dbConn.php';
 
-use App\AutoLoader;
-
-$autoloader = new AutoLoader;
-
 $autoloader->ClassLoader("Utility", "AldClDb");
 
 $Db = new AldClDb($conn);
@@ -114,9 +110,9 @@ switch ($action) {
         // Insert multiplo, meglio dell'update per tempistiche d'esecuzione: meno query da eseguire che accumulandosi aumenterebbero il ritardo
         $sql = "INSERT INTO pages (PageID, Keywords_it, MetaDescr_it) VALUES ";
 
-        foreach ($selectedPages as $k => $pageID) {
+        foreach ($selectedPages as $k => $pageid) {
 
-            $sql .= '(' . $pageID . ', "' . $arrTitleDescr[$k]->title . '","' . $arrTitleDescr[$k]->description . '")';
+            $sql .= '(' . $pageid . ', "' . $arrTitleDescr[$k]->title . '","' . $arrTitleDescr[$k]->description . '")';
 
             $sql .= ($k < sizeof($arrTitleDescr) - 1) ? ", " : "";
         }

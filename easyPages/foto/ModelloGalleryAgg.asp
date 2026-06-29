@@ -22,7 +22,7 @@ PageGallery = FixNumInt(Request("PageGallery"),PageGalleryPred)
 GalleryPosiz = FixNumInt(Request("GalleryPosiz"),1) 
 ParamBack = Request("ParamBack")
 
-backpage = "/easyPages/Foto/FotoMod.asp?PageID=" & PageID &  ParamBack
+backpage = "/easyPages/Foto/FotoMod.asp?pageid=" & PageID &  ParamBack
 %>
 <!doctype html>
 <html lang="<%= strLang %>"><!-- #BeginTemplate "/Templates/gestione.dwt.asp" --><!-- DW6 -->

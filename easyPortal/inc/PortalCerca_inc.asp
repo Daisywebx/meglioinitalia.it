@@ -1,5 +1,6 @@
 <!--#include virtual="/easyAdmin/function/fncCategorie.asp"--> 
-<!--#include virtual="/easyAdmin/function/FncMappe.asp"-->
+<!--#include virtual="/easyAdmin/function/fncLocalita.asp"--> 
+<!--include virtual="/easyAdmin/function/FncMappe.asp"-->
 <%
 Dim bolExpand
 If bolCerca = "1" OR RilevaMobile()=False Then
@@ -7,6 +8,8 @@ If bolCerca = "1" OR RilevaMobile()=False Then
 Else
   bolExpand = "false"
 End If
+
+arrRegioni = CreaArrayRegione("")
 %>
 <div id="TblCerca" class="card mb-3">
 <div class="card-header bg-success bg-gradient ">
@@ -35,8 +38,15 @@ End If
 
         <div class="col-auto p-1 mb-1">
           <label><%= EtiSettori %>/<%= etiCategorie %></label>
-          <% SelectCategoria "CategoriaCOD", ModuloID, False  %>
-        </div><% If TipoUtente=999 Then %>
+          <% SelectCategoria "CategoriaCOD", ModuloID, False, ""  %>
+        </div>
+
+         <div class="col-auto p-1 mb-1">
+          <label>Regioni</label>
+          <% creaSelectArr "RegioneID", arrRegioni, "form-select-sm", RegioneID  %>
+        </div>
+        
+        <% If TipoUtente=999 Then %>
        <div class="col-auto p-1 mb-1">
           <label><%= etiZone %></label>
           <select name="MappaCoordID" class="form-select form-select-sm" <%= strSelect_onChange %> >
@@ -47,7 +57,8 @@ End If
             <option value="<%= arrPortaleZone(0,i) %>" <%= selected(MappaCoordID, arrPortaleZone(0,i)) %>><%= arrPortaleZone(4,i) %> - <%= arrPortaleZone(3,i) %></option>
             <% Next %>
           </select>
-        </div><% End If %>
+        </div>
+        <% End If %>
         <div class="col-auto p-1 mb-1">
           <label>Dominio</label>
           <input class="form-control form-control-sm" name="POUrl" id="POUrl" type="text" value="<%= POUrl %>">

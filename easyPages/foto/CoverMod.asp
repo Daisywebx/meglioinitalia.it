@@ -442,7 +442,7 @@ TitoloPagina = TitoloPagina & ":  "  & BannerNome
 
 
                   <button class="btn  btn-warning" type="submit" title="<%= etiAggiornaRiga %>" data-bs-toggle="tooltip"><i class="bi bi-arrow-clockwise"></i></button></td>
-                <td width="30" align="center"><button type="button" class="btn btn-info text-white " title="<%= EtiCropImage %>" data-bs-toggle="tooltip" onClick="window.location.href='/easyPages/Foto/FotoCrop.asp?PageID=<%= PageID %>&BannerID=<%= BannerID %>&FotoID=<%= FotoID %>&CropSize=<%= CropSize %>&ModuloID=<%= ModuloID %><%= Paramback %>'"><i class="bi bi-crop"></i></button></td>
+                <td width="30" align="center"><button type="button" class="btn btn-info text-white " title="<%= EtiCropImage %>" data-bs-toggle="tooltip" onClick="window.location.href='/easyPages/Foto/FotoCrop.asp?pageid=<%= PageID %>&BannerID=<%= BannerID %>&FotoID=<%= FotoID %>&CropSize=<%= CropSize %>&ModuloID=<%= ModuloID %><%= Paramback %>'"><i class="bi bi-crop"></i></button></td>
                 <td width="30" align="center"><% If FotoVisibile=True OR FotoVisibile="1" Then %>
                   <a class="btn  btn-sm btn-light" href="/easyPages/foto/FotoVisibilita.asp?campo=visibile&amp;valore=False&amp;BannerID=<%= BannerID %>&amp;FotoID=<%= FotoID %>&amp;<%= Paramback %>"> <i class="bi bi-eye fa-lg link-dark"></i></a>
                   <% Else  %>

@@ -1,5 +1,5 @@
 <%
-CreaRegioniArr()
+CreaRegioniAttiveArr()
 strSelect_onChange = " onChange=""document.frmCercaAdv.submit()"""
 %>
 

@@ -1,29 +1,95 @@
-# ignore all files in any directory with the given name
-_notes/
+# ==========================================
+# FILE DI SISTEMA E IDE
+# ==========================================
+.DS_Store
+Thumbs.db
 .vscode/
-appMeglioinitalia/
-CKEditor/
-comingsoon/
-Contatti/
-CostruzioneMenu/
-cst/
-easyAdmin/
-easyCommerce/
-easyCRM/
-easyMap/
-easyUsers/
-Entra/
-errore/
-pagine/
-templates/
+.vs/
+.claude/
+.unotes
+.sass-cache/
 
-favicon.ico
-index.asp
-index.html
-login.html
-meglioinitalia.it.ste
-robots.txt
-SiteMap.asp
-web.config
+# ==========================================
+# FILE DI CONFIGURAZIONE E DATI SENSIBILI
+# ==========================================
+.env
+config.php
+/easyCommerce/PayPal/setup/
+/easyCommerce/XPAY/setup/
+/easyCommerce/axerve/config.php
 
+# ==========================================
+# DIPENDENZE E AMBIENTI DI SVILUPPO
+# ==========================================
+# PHP
+/vendor/
+/assets/vendor/
+
+# JavaScript / Node
+/node_modules/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# ==========================================
+# CARTELLE DI PROGETTO / APPLICAZIONE
+# ==========================================
+/_notes/
+/appMeglioinitalia/
+/CKEditor/
+/ckeditor5/
+/comingsoon/
+/Contatti/
+/CostruzioneMenu/
+/cst/
+/easyAdmin/
+/easyAdmin-php-test/
+/easyCommerce/
+/easyCRM/
+/easyForms/
+/easyImport/
+/easyInventory/
+/easyMap/
+/easyPortal/
+/easyUp/
+/easyUsers/
+/Entra/
+/errore/
+/pagine/
+/templates/
+/silvia/
+/js/
+
+# ==========================================
+# FILE DI PRODUZIONE / ROOT DA NON SOVRASCRIVERE
+# ==========================================
+/favicon.ico
+/index.asp
+/index.html
+/login.html
+/meglioinitalia.it.ste
+/robots.txt
+/SiteMap.asp
+/web.config
+
+# ==========================================
+# FILE TEMPORANEI, LOG E BACKUP
+# ==========================================
+*.log
+logs/
 *.zip
+*.json
+*.csv
+old/
+/old/
+bak/
+/bak/
+*_bak.*
+*_old.*
+test/
+/test/
+test_*.*
+zzz_*.*
+/000_test/

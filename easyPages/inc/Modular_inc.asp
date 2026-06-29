@@ -70,7 +70,7 @@ If PageFrame=4 Then
 <section class="mb-4 <%= StileSez %> clearfix"><div id="<%= FixFile(sezTitolo) %>" class="anchor"></div>
   <% If tipoutente>=Redazione Then %>
   <div class="segnapagine">
-    <div class="label label-danger"><a href="/easyPages/Editor.asp?PageID=<%= sezID %>" target="_blank">Page <%= sezID %></a></div>
+    <div class="label label-danger"><a href="/easyPages/Editor.asp?pageid=<%= sezID %>" target="_blank" class="link-dark">Page <%= sezID %></a></div>
   </div>
   <% End If %>
   <% 

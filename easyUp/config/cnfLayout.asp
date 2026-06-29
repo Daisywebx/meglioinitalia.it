@@ -185,7 +185,7 @@ Const eBImgPerc = "/easyUp/eBanner/"
 Const eBOriginalPerc = "/easyUp/eBanner/orig/"
 Dim CnfBannerLink
 Dim eBSlideClass1, eBSlideClass2, eBSlideClass3
-Dim eBSlideStile1, eBSlideStile2, eBSlideStile3
+Dim eBSlideStile1, eBSlideStile2, eBSlideStile3, eBSlideStile4, eBSlideStile5
 CnfBannerLink = True
 eBSlideClass1 = "ms-stile1"
 eBSlideClass2 = "ms-stile2"

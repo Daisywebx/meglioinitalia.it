@@ -1,0 +1,11 @@
+Dato che il tuo sito è in PHP, ecco come potresti evolvere ulteriormente queste funzioni:
+
+    Invio Email Professionale: Invece del mailto, potresti fare una fetch a un file send-itinerary.php. Questo file riceve il JSON e l'email dell'utente, formattando una bellissima newsletter HTML con le foto dei luoghi (prese sempre tramite le API di Google Places).
+
+    Account Utente: Se hai un'area riservata, il tasto "Salva" potrebbe inviare i dati al database SQL, permettendo agli utenti di creare una propria bacheca di viaggi personalizzati.
+
+    Export PDF: Esistono librerie (come fpdf o dompdf per PHP) che permettono di trasformare quel JSON in un documento PDF pronto da stampare e portare in viaggio.
+
+    limitare token
+
+    controllo abusi

@@ -66,7 +66,7 @@ If PageID>0 Then
 %>
 <!--#include virtual="/easyPages/inc/PageDati_inc.asp"-->
 <%
-	If CategoriaCOD = CategoriaCODNavPred Then PageAltLink = "/easyPages/Page.asp?PageID=" & PageID
+	If CategoriaCOD = CategoriaCODNavPred Then PageAltLink = "/easyPages/Page.asp?pageid=" & PageID
 	'*** reindirizzamento al link alternativo
 	If PageAltLink<>"" Then 
 		Response.Redirect PageAltLink

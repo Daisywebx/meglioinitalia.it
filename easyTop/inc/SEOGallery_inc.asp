@@ -123,7 +123,7 @@ If conta>0 Then
 		  End If
 		  ''********* Costruisco Parole chiave indispensabili 
 		  GalleryID = rs("GalleryID")
-		  TrovaNomeCategoriaFull(CategoriaCOD)
+		  TrovaNomeCategoriaFull CategoriaCOD,lang
 		  PageSEO = rs("eGkeywords" & LangArea)
 		  PageMetaDescr = CategoriaSEO
 		  PageTitolo = rs("eGTitolo" & LangArea)

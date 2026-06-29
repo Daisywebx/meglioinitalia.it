@@ -249,7 +249,7 @@ rs.close
             <table class="table">
               <tr>
                 <td><div class="piccolo"><%= EtiCategorie %></div>
-                  <% SelectCategoria "CategoriaCOD", ModuloID, False  %>
+                  <% SelectCategoria "CategoriaCOD", ModuloID, False, ""  %>
                  </td>
                 <% If opzVarianti=True Then %>
                 <td><div class="piccolo"><%= EtiVariante %></div>

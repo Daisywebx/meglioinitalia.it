@@ -5,12 +5,12 @@ If TipoUtente<Redazione Then
 	Response.Redirect "/entra"
 End If  
 
-ModuloID = FixNumInt(ModuloID,1) 
+ModuloID = FixNumInt(request("ModuloID"),1) 
 bcLiv2  = "Operazioni Batch"
 
 TitoloPagina = "Ritaglia/ridimensiona immagini"
 
-Dim NewsIDSel, FotoGruppo
+Dim RifID, FotoGruppo
 Dim NomeFile, NomeFileZoom
 Dim NomeFileFull, NomeIcoFull
 Dim SliderSize, SliderW, SliderH
@@ -27,19 +27,21 @@ Dim i
 Dim TabSel
 Dim Paramback
 Dim valCrop, valEnlarge
+Dim percImg, campoID
 
 Tabsel = 4
-'On Error Resume Next
 
 CategoriaCOD = FixNumInt(Request("CategoriaCOD"),0)
-NewsIDSel = FixNumInt(Request("PageID"),0)
+RifID = FixNumInt(Request("ID"),0)
+If RifID = 0 AND ModuloID = 1 Then RifID = FixNumInt(Request("PageID"),0)
 FotoGruppo = FixNumInt(Request("FotoGruppoSel"),1)
 bolConfirm = FixBoolean(request("confirm"))
 SceltaCrop = FixNumInt(Request("SceltaCrop"),CropImmagine)
 bolEnlarge = FixNumInt(Request("enlarge"),0)
-ParamBack = ParamPagina(Request.QueryString, "PageID")
+ParamBack = ParamPagina(Request.QueryString, "ID")
 ParamBack = ParamPagina(ParamBack, "FotoID")
 ParamBack = ParamPagina(ParamBack, "FotoGruppoSel")
+ParamBack = ParamPagina(ParamBack, "ModuloID")
 If PageModel=11 Then
 	bolAggiungiCarta = 0
 Else
@@ -53,35 +55,58 @@ SliderH = eval("Slider"& SliderSize & "H")
 'Response.Write(SliderW & " SliderW<br>")
 'Response.Write(SliderH & " SliderH<br>")
 
-'***backpage
-If CategoriaCOD>0 AND NewsIDSel=0 Then
-	backpage = "/easyPages/setup/GestPages.asp?ico=ok&CategoriaCOD=" & CategoriaCOD
-ElseIf NewsIDSel>0 Then 
-	backpage = "/easyPages/Foto/FotoMod.asp?PageID=" & NewsIDSel & "&FotoGruppoSel=" & FotoGruppo & paramback
-Else
-	backpage = "/easyPages/setup/GestPages.asp"
-End If
+SELECT CASE ModuloID
+	CASE 2
+	percImg = eSImgPerc
+	campoID = "SchedaID"
+
+	CASE 3
+	percImg = ePperc
+	campoID = "PortaleID"
+	backpage = "/easyPortal/ePImmaginiMod.asp?PortaleID="
+
+	CASE 6
+	percImg = eEvImgPerc
+	campoID = "EventiID"
+
+	CASE Else	'Pages
+	percImg = eNImgPerc
+	campoID = "PageID"
+	'***backpage
+	If CategoriaCOD>0 AND RifID=0 Then
+		backpage = "/easyPages/setup/GestPages.asp?ico=ok&CategoriaCOD=" & CategoriaCOD
+	ElseIf RifID>0 Then 
+		backpage = "/easyPages/Foto/FotoMod.asp?"& CampoID &"="  
+	Else
+		backpage = "/easyPages/setup/GestPages.asp"
+	End If
+END SELECT
+backpage = backpage & RifID & "&FotoGruppoSel=" & FotoGruppo & paramback
 
 
 '*** Filtro
 selectSQL = " WHERE FotoGruppo=" & FotoGruppo 
 cong = " AND "
-If CategoriaCOD>0 AND NewsIDSel=0 Then
+If CategoriaCOD<>"0" AND RifID=0 Then
 	selectSQL = selectSQL & Cong &" Categoria.CategoriaCOD='"& CategoriaCOD &"'"
 	Cong = " AND "
 End If
-If NewsIDSel>0 Then 
-	selectSQL = selectSQL & Cong & "FotoExtra.PageID=" & NewsIDSel
+If RifID>0 Then 
+	selectSQL = selectSQL & cong & "FotoExtra."& CampoID &"=" & RifID
 	Cong = " AND "
 End If
-JoinSQL = " FROM (FotoExtra Left JOIN Pages ON FotoExtra.PageID=Pages.PageID) LEFT JOIN Categoria ON Pages.CategoriaID=Categoria.CategoriaID"
+If CategoriaCOD<>"0" Then 
+	JoinSQL = " FROM (FotoExtra Left JOIN Pages ON FotoExtra.PageID=Pages.PageID) LEFT JOIN Categoria ON Pages.CategoriaID=Categoria.CategoriaID"
+Else
+	JoinSQL = " FROM FotoExtra"
+End If
 
 ConnectionApri()
 Set rs = Server.CreateObject("ADODB.Recordset")
 SQL = "SELECT COUNT(FotoExtraID) AS conta "
 SQL = SQL & JoinSQL & selectSQL
-'Response.Write(SQL & " 80<br>")
-'Response.End
+' Response.Write(SQL & " 106<br>")
+' Response.End
 rs.Open SQL, Connection, adOpenKeyset, adLockOptimistic
 conta = cdbl(rs("conta"))
 rs.close
@@ -89,7 +114,7 @@ If conta=0 Then errore = errore + 1
 
 If errore=0 AND bolConfirm = True Then
 	'**** seleziono foto
-	SQL = "SELECT FotoExtraID, Foto, FotoCrop, FotoList, NascondiMenuSx, NascondiMenuDx"
+	SQL = "SELECT FotoExtraID, Foto, FotoCrop, FotoList"
 	SQL = SQL & JoinSQL & selectSQL
 	'Response.Write(SQL & " 11<br>")
 	'Response.End
@@ -98,15 +123,6 @@ If errore=0 AND bolConfirm = True Then
 	Set objFs = Server.CreateObject("Scripting.FileSystemObject")
 	Do While Not rs.EOF
 	  If rs("Foto")<>"" Then
-  '		NascondiMenuSxPag = rs("NascondiMenuSx")
-  '		NascondiMenuDxPag = rs("NascondiMenuDx")
-  ''		If NascondiMenuSxPag = bolTrue OR NascondiMenuDxPag = bolTrue Then 
-  '			SliderW = SliderSbPageW	
-  '			SliderH = SliderSbPageH	
-  ''		Else
-  ''			SliderW = SliderBoxedW	
-  ''			SliderH = SliderBoxedH
-  ''		End If
 		  bolFotoCrop = rs("FotoCrop")
 		  If SceltaCrop = 2 Then		'mantieni impostazioni DB
 		  	valCrop = bolFotoCrop
@@ -127,44 +143,38 @@ If errore=0 AND bolConfirm = True Then
 		  NomeFile = rs("Foto")
 		  If NomeFile<>"" Then
 			  '''*** Ricreo / Ridimensiono Foto Extra Da zoom 
-			  NomeFileZoom = Server.MapPath(eNImgPerc & "zoom/"& replace(NomeFile,".","_z."))
-			  NomeFileFull = Server.MapPath(eNImgPerc & NomeFile)
+			  NomeFileZoom = Server.MapPath(percImg & "zoom/"& replace(NomeFile,".","_z."))
+			  NomeFileFull = Server.MapPath(percImg & NomeFile)
 			  If objFs.FileExists(NomeFileZoom) Then 
 				If objFs.FileExists(NomeFileFull) Then 
 					objFs.DeleteFile NomeFileFull
 				End If
 				objFs.CopyFile NomeFileZoom, NomeFileFull
 				FileRedim NomeFileFull, SliderW, SliderH, valCrop, valEnlarge
-				
-				'Response.End
-				
-				
-				
 				FileParam NomeFileFull, 0
 				Response.Write("Creato: " & NomeFileFull & "  FotoW: " & FotoW & " FotoH: " & FotoH & "<br />")
 				SQL = "UPDATE FotoExtra SET FotoW="& FotoW &", FotoH="& FotoH &" WHERE FotoExtraID=" & rs("FotoExtraID")
 				'Response.Write(SQL & "<br>")
 				  Connection.Execute SQL
 			  Else
-				  Response.Write("<br />File Zoom di: <strong>" & NomeFile & "</strong> non esiste<br />" )
+				  'Response.Write("<br />File Zoom di: <strong>" & NomeFile & "</strong> non esiste<br />" )
 				  'Verifico se la foto "standard" è da ridimensionare
 				  FileParam NomeFileFull, 0
 				  If FotoW>SliderW OR FotoH>SliderW Then	
-					  Response.Write("<br />Creo file zoom <br><br>" )
+					 ' Response.Write("<br />Creo file zoom <br><br>" )
 					  FotoZoomW = FotoW
 					  FotoZoomH = FotoH
 					  objFs.CopyFile NomeFileFull, NomeFileZoom
 					  FileRedim NomeFileFull, SliderW, SliderH, 0, 0
 					  FileParam NomeFileFull, 0
-					 
+
 					  SQL = "UPDATE FotoExtra SET FotoW="& FotoW &", FotoH="& FotoH &", FotoZoom=1, FotoZoomW="& FotoZoomW &", FotoZoomH="& FotoZoomH &" WHERE FotoExtraID=" & rs("FotoExtraID")
-					  Response.Write(SQL & "<br>")
+					  'Response.Write(SQL & "<br>")
 					  Connection.Execute SQL
 				  Else		'Aggiorno Info DB
 					  FileParam NomeFileFull, 0
-					  
 					  SQL = "UPDATE FotoExtra SET FotoW="& FotoW &", FotoH="& FotoH &" WHERE FotoExtraID=" & rs("FotoExtraID")
-					  Response.Write(SQL & "<br>")
+					  'Response.Write(SQL & "<br>")
 					  Connection.Execute SQL
 				  End If
 				  
@@ -235,10 +245,12 @@ Scegliere questa opzione per NASTRO FOTO, MOSAICO, ELENCO VERTICALE</label>
               </div>
             
               <div class="clear"></div>
-              <div align="center"><br>
+              <div class="text-center"><br>
                 <input name="PageID" type="hidden" value="<%= PageID %>" />
+				<input name="ID" type="hidden" value="<%= RifID %>" />
                 <input name="FotoGruppoSel" type="hidden" value="<%= FotoGruppo %>" />
                 <input name="confirm" type="hidden" value="True" />
+				<input type="hidden" name="ModuloID" value="<%= ModuloID %>" />
                 <input type="hidden" name="ParamBack" value="<%= ParamBack %>" />
                 <button type="button" class="btn btn-secondary" onClick="goToURL('parent','<%= backpage %>');return false"><%= btnBack %></button>
                 <button class="btn btn-warning" type="submit"><%= EtiRicrea %></button>

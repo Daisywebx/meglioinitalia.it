@@ -2,9 +2,6 @@
 
 require_once $_SERVER['DOCUMENT_ROOT'] . '\easyUp\config\init.php';
 
-use App\AutoLoader;
-
-$autoloader = new AutoLoader;
 $autoloader->ClassLoader("Utility", "AldClDb");
 
 $Db = new AldClDb($conn);
@@ -30,7 +27,5 @@ if (isset($data)) {
 } else {
     header($from . '?error=nouser');
 }
-
-$Db->php_Alder_closeConnection();
 
 exit();

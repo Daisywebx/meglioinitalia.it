@@ -30,7 +30,7 @@
             
             <% End If 'CategoriaCOD %>
             <label class="form-label form-label-sm" for="CategoriaCOD"><i class="bi bi-diagram-3"></i> <%= EtiCategorie %> </label><a class="text-dinfonger ms-1" href="<%= strLinkVedi %>" target="_blank" title="Vedi al pubblico" data-bs-toggle="tooltip"><i class="bi bi-arrow-up-right-square-fill"></i></a>
-            <% SelectCategoria "CategoriaCOD", ModuloID, False  %>
+            <% SelectCategoria "CategoriaCOD", ModuloID, False, ""  %>
             <% If TipoUtente=100 Then %>
             <div id="searchHelp" class="form-text">Configurazione: <strong><%= strConfCategorieStore %></strong></div>
             <% End If %>

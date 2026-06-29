@@ -65,19 +65,21 @@ require_once $pathTemplate . '/inc/AdmTplStart.php';
 
       <div class="col-sm-8">
         <div class="row">
-          <div class="col-sm-4 g-0">
-            <table class="table" id="tabellaTermini">
+          <div class="col-sm-4">
+            <table class="table table-bordered justify-content-center" id="tabellaTermini">
               <thead>
                 <tr>
                   <th class="bg-danger text-white">
                     Rimuovere
+                  </th>
+                  <th class="bg-danger text-white">
                     <span class="float-end" id="btnAddRowTermine">
                       <i class="bi bi-plus-lg" onclick="addRowTermine()"></i>
                     </span>
                   </th>
                 </tr>
               </thead>
-              <tbody id="tbodyTermini" style="display: block"></tbody>
+              <tbody id="tbodyTermini"></tbody>
             </table>
           </div>
           <div class="col-sm-8" style="height: 550px;">
@@ -98,7 +100,7 @@ require_once $pathTemplate . '/inc/AdmTplStart.php';
                   </th>
                 </tr>
               </thead>
-              <tbody id="tbodyEccezioni" style="display: block"></tbody>
+              <tbody id="tbodyEccezioni"></tbody>
             </table>
           </div>
         </div>
@@ -147,10 +149,14 @@ require_once $pathTemplate . '/inc/AdmTplStart.php';
         <button type="button" class="btn btn-info" onclick="duplicatePreset()">
           <i class="bi bi-files"></i> Duplica <?= $cnfLang["etiSEOArchivio"] ?>
         </button>
-
-        <button type="button" class="btn btn-danger" onclick="deletePreset()">
-          <i class="bi bi-trash"></i> Elimina <?= $cnfLang["etiSEOArchivio"] ?>
-        </button>
+        <? if ($cookieUtenteTipo == 100) {
+        ?>
+          <button type="button" class="btn btn-danger" onclick="deletePreset()">
+            <i class="bi bi-trash"></i> Elimina <?= $cnfLang["etiSEOArchivio"] ?>
+          </button>
+        <?
+        }
+        ?>
         <div class="dropdown" style="margin-top: 5px">
           <button class="btn btn-dark dropdown-toggle mb-2" type="button" id="dropdownDownload" data-bs-toggle="dropdown" aria-expanded="false">
             <i class="bi bi-cloud-download"></i> Download

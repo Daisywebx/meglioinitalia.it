@@ -274,9 +274,9 @@ Else
 			VarLogo = "<img src="""& VarLogo &""" alt=""" & VarNome &""" title="""& VarNome &""" border=""0"" />"
 		End If''VarLogo
 		If VarPageID>0 Then 
-			VarStringa = "<a href=""/easyPages/Page.asp?PageID=" & VarPageID & " target=""_blank"" "">" & VarNome & "</a>"
+			VarStringa = "<a href=""/easyPages/Page.asp?pageid=" & VarPageID & " target=""_blank"" "">" & VarNome & "</a>"
 			If VarLogo<>"" Then
-				VarLogo = "<a href=""/easyPages/Page.asp?PageID=" & VarPageID & " target=""_blank"" "">" & VarLogo & "</a>"
+				VarLogo = "<a href=""/easyPages/Page.asp?pageid=" & VarPageID & " target=""_blank"" "">" & VarLogo & "</a>"
 			End If	'VarLogo
 		End If		'VarPageID
 	End If		'VarNome

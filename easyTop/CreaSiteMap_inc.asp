@@ -152,6 +152,85 @@ If ModStore = True  Then
 	rs.Close
 End If
 
+''Portale
+If ModPortale = True  Then
+	strLink = CreaLinkCompleto(CreaLinkPortalIndex(SitemapLangNum))
+	TestoUrl = TestoUrl & vbcrlf &  "<url><loc>" & lcase(strLink) & "</loc>"
+	TestoUrl = TestoUrl & vbcrlf & "</url>"
+	ContaLink = ContaLink + 1
+	
+	SQL = "SELECT DISTINCT(Categoria.CategoriaCOD), Categoria.CatNome" & SitemapLang  &", SettoreNome"& SitemapLang
+	If SitemapLang<>LangAreaPred Then
+		SQL = SQL & ", Categoria.CatNome" & LangAreaPred & ", SettoreNome"& LangAreaPred
+	End If
+	SQL = SQL & " FROM (Portale LEFT JOIN Categoria ON Portale.CategoriaID = Categoria.CategoriaID)"
+	SQL = SQL & " LEFT JOIN Settore ON Categoria.SettoreID = Settore.SettoreID"
+	SQL = SQL & " Where SettoreVisibilita=1 AND CatVisibilita=1"
+	SQL = SQL  & " AND Portale.POVisibile='1'" 
+	SQL = SQL & " GROUP BY Categoria.CategoriaCOD, Categoria.CatNome" & SitemapLang &", SettoreNome"& SitemapLang
+	If SitemapLang<>LangAreaPred Then
+		SQL = SQL & " , Categoria.CatNome" & LangAreaPred & ", SettoreNome"& LangAreaPred
+	End If
+	rs.Open SQL, Connection, adOpenForwardOnly, adLockReadOnly 
+	
+	Do While Not rs.EOF
+		SettoreNome = xmlTextEncode(rs("SettoreNome"& SitemapLang))
+		CategoriaNome = xmlTextEncode(rs("CatNome" & SitemapLang))
+		If SitemapLang<>LangAreaPred Then
+			If SettoreNome="" OR IsNull(SettoreNome) Then SettoreNome = xmlTextEncode(rs("SettoreNome"& SitemapLang))
+			If CategoriaNome="" OR IsNull(CategoriaNome) Then CategoriaNome = xmlTextEncode(rs("CatNome" & SitemapLang))
+		End If
+		NomeCategoriaFull = SettoreNome
+		If SettoreNome<>CategoriaNome Then NomeCategoriaFull = NomeCategoriaFull & "-" & CategoriaNome
+		
+		'Response.Write(SitemapLang)
+		'Response.End
+		strlink = CreaLinkCategoria(3,SettoreNome, CategoriaNome, "",  rs("CategoriaCOD"), SitemapLangNum, 1)
+		strLink = lcase(strLink)
+		TestoUrl = TestoUrl & vbcrlf & "<url><loc>" & CreaLinkCompleto(strLink) & "</loc>"
+		TestoUrl = TestoUrl & vbcrlf & "</url>"
+
+		ContaLink = ContaLink + 1
+		rs.MoveNext
+	Loop
+	rs.Close
+	
+	SQL = "SELECT Portale.PortaleID, Categoria.CategoriaCOD, Categoria.CatNome" & SitemapLang & ", Portale.POAzienda, Portale.POSlug, SettoreNome"& SitemapLang
+	If SitemapLang<>LangAreaPred Then
+		SQL = SQL & ", Categoria.CatNome" & LangAreaPred & ", Portale.SchNome" & LangAreaPred& ", SettoreNome"& LangAreaPred
+	End If
+	SQL = SQL & " FROM (Portale LEFT JOIN Categoria ON Portale.CategoriaID = Categoria.CategoriaID)"
+	SQL = SQL & " LEFT JOIN Settore ON Categoria.SettoreID = Settore.SettoreID"
+	SQL = SQL & " WHERE POVisibile='1'"
+	SQL = SQL & " AND SettoreVisibilita=1 AND CatVisibilita=1"
+	'SQL = SQL & " AND (SubCatVisibilita=1 OR IsNull(SubCatVisibilita))"
+	SQL = SQL & " GROUP BY Portale.PortaleID"
+
+	rs.Open SQL, Connection, adOpenForwardOnly, adLockReadOnly 
+	Do While Not rs.EOF
+	  SettoreNome = rs("SettoreNome"& SitemapLang)
+	  CategoriaNome = rs("CatNome" & SitemapLang)
+	  SchedaNome = rs("POSlug")
+	  If SchedaNome="" Then SchedaNome = rs("POAzienda")
+	  If SitemapLang<>LangAreaPred Then
+		  If SettoreNome="" OR IsNull(SettoreNome) Then SettoreNome = rs("SettoreNome"& LangAreaPred)
+		  If CategoriaNome="" OR IsNull(CategoriaNome) Then CategoriaNome = rs("CatNome" & LangAreaPred)
+		  If SchedaNome="" OR IsNull(SchedaNome) Then SchedaNome = rs("SchNome" & LangAreaPred)
+	  End If
+	  NomeCategoriaFull = SettoreNome 
+	  If SettoreNome<>CategoriaNome Then NomeCategoriaFull = NomeCategoriaFull & "/" & CategoriaNome
+	  strLink = CreaLinkPortal(SchedaNome, rs("PortaleID"), ActiveLang)	
+	  strLink = lcase(strLink)
+'	  Response.Write(strLink)
+'	  Response.End
+	  TestoUrl = TestoUrl & vbcrlf & "<url><loc>" & CreaLinkCompleto(xmlTextEncode(strLink)) & "</loc>"
+	  TestoUrl = TestoUrl & vbcrlf & "</url>"
+	  ContaLink = ContaLink + 1
+	  rs.MoveNext
+	Loop
+	rs.Close
+End If
+
 '*** Gallery
 If ModGallery = True Then
 	strLink = CreaLinkCompleto(CreaLinkGalleryIndex(SitemapLangNum))

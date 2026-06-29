@@ -1,0 +1,405 @@
+/* =========================================
+   1. BASE
+   ========================================= */
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: #f6f8fb;
+}
+
+.region-page {
+  background: #f6f8fb;
+}
+
+.page-shell {
+  min-height: 100vh;
+}
+
+.map-block {
+  width: 100%;
+}
+
+.small-note {
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+
+/* =========================================
+   2. MAPPA E LAYOUT DESKTOP
+   ========================================= */
+
+html,
+body {
+  overflow: hidden;
+}
+
+#map {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.overlay-ui {
+  position: relative;
+  z-index: 10;
+  width: 96vw;
+  height: calc(100vh - 70px);
+  margin-left: 0;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.overlay-ui > * {
+  pointer-events: auto;
+}
+
+#itinerary-panel {
+  position: absolute;
+  top: 100px;
+  right: 20px;
+  max-width: 350px;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+
+/* =========================================
+   3. CARD / COMPONENTI
+   ========================================= */
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+}
+
+.search-widget {
+  max-width: 420px;
+}
+
+.main-search-card {
+  height: 100%;
+}
+
+.ai-badge {
+  background: linear-gradient(45deg, #4285f4, #9b51e0);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.suggestions-row {
+  display: flex;
+  gap: 15px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  scrollbar-width: none;
+}
+
+.suggestion-chip {
+  min-width: 260px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.suggestion-chip:hover {
+  transform: translateY(-5px);
+  background: #fff;
+}
+
+.chips-section h3,
+#itinerary-panel h3 {
+  letter-spacing: 0;
+}
+
+
+/* =========================================
+   4. ICONE / BADGE
+   ========================================= */
+
+.material-symbols-outlined {
+  font-variation-settings:
+    "FILL" 0,
+    "wght" 400,
+    "GRAD" 0,
+    "opsz" 24;
+  font-size: 20px;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+.preview-icon-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: #f8f9fa;
+  border: 1px solid #dee2e6;
+  font-size: 0.78rem;
+}
+
+
+/* =========================================
+   5. TOPBAR / HEADER
+   ========================================= */
+
+.portal-topbar {
+  position: relative;
+  z-index: 20;
+  margin: 10px 10px 0 10px;
+  padding: 12px 16px;
+}
+
+.portal-logo-link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.portal-logo {
+  display: block;
+}
+
+.portal-title-wrap {
+  line-height: 1.15;
+}
+
+.region-switcher-wrap {
+  min-width: 220px;
+}
+
+.region-header-mobile {
+  margin: 10px 10px 0 10px;
+  padding: 12px 14px;
+}
+
+.region-logo-mobile {
+  display: block;
+  width: auto;
+  height: 28px;
+}
+
+
+/* =========================================
+   6. RESPONSIVE TABLET / MOBILE
+   ========================================= */
+
+@media (max-width: 991.98px) {
+  html,
+  body {
+    height: auto;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  #map {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: 36vh;
+    min-height: 260px;
+    max-height: 420px;
+  }
+
+  .overlay-ui {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    height: auto;
+    min-height: auto;
+    margin: 0;
+    padding: 12px;
+    display: block;
+    pointer-events: auto;
+  }
+
+  .overlay-ui > * {
+    pointer-events: auto;
+  }
+
+  .overlay-ui .row {
+    margin-bottom: 12px;
+  }
+
+  .overlay-ui .row.flex-grow-1,
+  .content-main-row {
+    display: block;
+  }
+
+  .overlay-ui .col-md-5,
+  .overlay-ui .col-lg-4,
+  .overlay-ui .col-12,
+  .chips-section,
+  #itinerary-panel,
+  .main-search-card {
+    width: 100%;
+  }
+
+  .glass-card {
+    border-radius: 14px;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+  }
+
+  .search-widget {
+    width: 100%;
+    max-width: none;
+  }
+
+  #itinerary-panel {
+    position: relative;
+    top: auto;
+    right: auto;
+    max-width: none;
+    max-height: none;
+    margin-top: 12px;
+    overflow: visible;
+  }
+
+  .chips-section,
+  #itinerary-panel {
+    margin-top: 0;
+  }
+
+  .suggestions-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    overflow: visible;
+    padding-bottom: 0;
+  }
+
+  .suggestion-chip {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .suggestion-chip:hover {
+    transform: none;
+  }
+
+  .portal-topbar {
+    margin: 8px 8px 0 8px;
+    padding: 10px 12px;
+  }
+
+  .portal-logo {
+    height: 30px;
+  }
+
+  .region-switcher-wrap {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .region-switcher-wrap .form-select {
+    width: 100%;
+  }
+
+  .region-header-mobile {
+    margin-top: 10px;
+  }
+
+  h2.h4 {
+    font-size: 1.1rem;
+    line-height: 1.25;
+  }
+
+  .ai-badge {
+    font-size: 0.66rem;
+    padding: 4px 8px;
+  }
+
+  #ai-input {
+    font-size: 16px;
+  }
+
+  #btn-ai-search,
+  #btn-email-trip,
+  #btn-save-trip {
+    min-height: 46px;
+  }
+
+  #itinerary-list .list-group-item {
+    padding-bottom: 6px;
+  }
+}
+
+
+/* =========================================
+   7. SMALL MOBILE
+   ========================================= */
+
+@media (max-width: 575.98px) {
+  #map {
+    height: 32vh;
+    min-height: 220px;
+  }
+
+  .overlay-ui {
+    padding: 10px;
+  }
+
+  .glass-card,
+  .chips-section,
+  #itinerary-panel,
+  .main-search-card,
+  .portal-topbar {
+    border-radius: 12px;
+  }
+
+  .portal-logo {
+    height: 26px;
+  }
+
+  .region-header-mobile {
+    margin: 8px 8px 0 8px;
+    padding: 10px 12px;
+  }
+
+  .region-logo-mobile {
+    height: 24px;
+  }
+
+  .search-widget {
+    padding: 16px !important;
+  }
+
+  #itinerary-panel {
+    padding: 16px !important;
+  }
+
+  .suggestion-chip {
+    padding: 12px !important;
+  }
+
+  .suggestion-chip .fw-semibold,
+  .suggestion-chip .fw-bold {
+    font-size: 0.95rem;
+  }
+
+  .suggestion-chip p,
+  .chips-section .small.text-muted {
+    font-size: 0.84rem;
+  }
+
+  .material-symbols-outlined {
+    font-size: 18px;
+  }
+}

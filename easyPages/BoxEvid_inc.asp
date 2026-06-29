@@ -34,7 +34,14 @@ SELECT CASE lcase(BoxMostra)
 	 	 BoxFiltra = " AND Categoria.CategoriaCOD='"& CategoriaCOD & "' AND MenuLiv=1"
 	  End If
 	  If CnfMostraDataPub=True Then BoxOrdina = "News.DataPubblicazione DESC"
-	
+
+	case "regione"
+		BoxMax = 4
+		RegioneNome = etiArrayMulti(arrRegioni,FixNumInt(RegioneID,0)) 
+		BoxFiltra = " AND CategoriaCOD<>'" & CategoriaCODNavPred & "' AND MenuLiv=1 AND Pages.num1=" & FixNumInt(RegioneID,0)
+		BoxOrdina = " RAND()"
+		BoxSezione = " Tour in <span>" & RegioneNome & "</span>"
+
 	case "new"
 	  BoxFiltra = " AND Categoria.CategoriaCOD='"& CategoriaCOD & "' AND MenuLiv=1"
 	  BoxOrdina = "Pages.PageID DESC"
@@ -50,13 +57,13 @@ SELECT CASE lcase(BoxMostra)
 	  BoxMax = 3
 END SELECT
 
+
 If BoxMax>0 Then 
 	'''*** indice dei box da mostrare; se Random è disattivato saranno numeri consecutivi
 	Redim arrIndiceRnd(BoxMax)		'array per randomizzazione
 	BoxNewsCreaSQL BoxFiltra, BoxOrdina, PageID, 1
+	'If tipoutente=100 Then Response.Write(SQLBox)
 	
-	
-	'Response.Write(SQLBox)
 	CreaLayoutBox()
 	If totBox>=0 Then
 	  If BoxMostra = "categoria" Then
@@ -64,8 +71,8 @@ If BoxMax>0 Then
 		BoxNewsLeggiDati()
 		BoxSezione = BoxCategoria
 	  End If
-	  Response.Write("<section id=""boxcont-"& BoxMostra &""" class="""& BoxContStile &""">")
-	  If BoxSezione="" Then 
+	  Response.Write("<section id=""boxcont-"& BoxMostra &""" class="""& BoxContStile &" mb-5"">")
+	  If BoxSezione = "" Then 
 		  Response.Write("<div class=""heading hidden"">")
 	  Else
 		  Response.Write("<div class=""heading brd-std"">")

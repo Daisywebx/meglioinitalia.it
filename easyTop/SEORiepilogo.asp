@@ -1,4 +1,5 @@
 ﻿<!--#include virtual="/easyAdmin/ASPheader.asp"-->
+<!--#include virtual="/easyAdmin/function/fncSEO.asp"-->
 <!--#include virtual="/easyAdmin/function/fncCategorie.asp"-->
 <%
 If TipoUtente<Redazione Then 
@@ -72,7 +73,7 @@ If MostraModulo=999 Then
 	  MostraModulo = 1
   End If
 End If
-
+If MostraModulo = 3 Then  MostraModuloEti ="Portale" 
 '**Lingua attiva sulla pagina
 If ActiveLang<>"" Then
 	LangArea = suffix(ActiveLang)
@@ -111,17 +112,22 @@ If len(strCerca)>1 Then
 	MaxCerca = y
 	TitoloPagina = LCerca & ": " & strCerca
 End If
-
+'Response.Write MostraModulo 
 '*** intestazioni comuni
 IntestazTbl = "<table class=""table table-sm"" width=""100%"">"& vbcrlf
 IntestazColonna = IntestazColonna & "<tr>"& vbcrlf
 IntestazColonna = IntestazColonna & "<th width=""60"" class=""text-right"" nowrap=""nowrap"">"&FncIcoOrdina("ID", "ID",  "n") &"</th>"
 IntestazColonna = IntestazColonna & "<th width=""60"" class=""text-center"">&nbsp;</th>"
+
 If MostraModulo=1 OR MostraModulo=3 Then
-	IntestazColonna = IntestazColonna & "<th width=""5%"">" &FncIcoOrdina("PageCod", "Menu",  "t") & "</th>"
+	If MostraModulo=3 Then
+    IntestazColonna = IntestazColonna & "<th width=""8%"">" &FncIcoOrdina("categoria", "Categoria",  "t") & "</th>"
+  Else
+    IntestazColonna = IntestazColonna & "<th width=""5%"">" &FncIcoOrdina("PageCod", "Menu",  "t") & "</th>"
+  ENd If
 	IntestazColonna = IntestazColonna & "<th width=""25%"">"&FncIcoOrdina("Titolo","Titolo",  "t") & "</th>"
-	IntestazColonna = IntestazColonna & "<th>&nbsp;</th><th width=""35%""><span class=""btn btn-danger"" title="""& etiSEO1 &""" style=""padding:4px 6px;""><img src=""/easyAdmin/dashboard/images/icoSEO1.png""></span> "& etiSEO1 &"</th>"
-	IntestazColonna = IntestazColonna & "<th width=""35%""><span class=""btn btn-warning"" title="""& etiSEO2 &""" style=""padding:4px 6px;""><img src=""/easyAdmin/dashboard/images/icoSEO2.png""></span> "& etiSEO2 &" </th>"
+	IntestazColonna = IntestazColonna & "<th>&nbsp;</th><th width=""20%""><span class=""btn btn-danger"" title="""& etiSEO1 &""" style=""padding:4px 6px;""><img src=""/easyAdmin/dashboard/images/icoSEO1.png""></span> "& etiSEO1 &"</th>"
+	IntestazColonna = IntestazColonna & "<th width=""40%""><span class=""btn btn-warning"" title="""& etiSEO2 &""" style=""padding:4px 6px;""><img src=""/easyAdmin/dashboard/images/icoSEO2.png""></span> "& etiSEO2 &" </th>"
 ElseIf MostraModulo=2 Then
 	IntestazColonna = IntestazColonna & "<th width=""5%"">" &FncIcoOrdina("SchCod", "Cod",  "t") & "</th>"
 	IntestazColonna = IntestazColonna & "<th width=""20%"">"&FncIcoOrdina("SchNome"&LAngArea,"Nome Scheda",  "t") & "</th><th  width=""8%"">"& etiVariante &"</th>"
@@ -131,6 +137,7 @@ Else
 	IntestazColonna = IntestazColonna & "<th>&nbsp;</th><th width=""30%"">"& strTitolo &"</th>"
 	IntestazColonna = IntestazColonna & "<th width=""60%"">"& etiSEO1 &" </th>"
 End If
+
 IntestazColonna = IntestazColonna & "</tr>" & vbcrlf
 
 TitoloPagina =  EtiKeywords	& " " & MostraModuloEti
@@ -186,7 +193,7 @@ End If
 '*** Portale
 If MostraModulo=3 Then 
 %>
-<!--#include virtual="/easyTop/inc/SEOPortal.asp"-->
+<!--#include virtual="/easyTop/inc/SEOPortal_inc.asp"-->
 <%
 End If
 

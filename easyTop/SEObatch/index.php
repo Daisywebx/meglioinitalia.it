@@ -5,9 +5,10 @@ require_once $pathSysfile . "dashboard/dashboard_init.php";
 require_once $pathSysfile . 'dbConn.php';
 
 //$recursiveType = $_GET["recursiveType"];
-$recursiveType = (!isset($_GET["recursiveType"]) || $_GET["recursiveType"] == "undefined") ? 1 : $_GET["recursiveType"];
-$pageType = (!isset($_GET["pageType"]) || $_GET["pageType"] == "undefined") ? "" : $_GET["pageType"];
-$categoriaCOD = (!isset($_GET["categoriaCOD"]) || $_GET["categoriaCOD"] == "undefined") ? 0 : $_GET["categoriaCOD"];
+
+$recursiveType = intval($Frm::fncVerify($_GET["recursiveType"] ?? null, 1));
+$pageType = $Frm::fncVerify($_GET["pageType"] ?? null, "");
+$categoriaCOD = $Frm::fncVerify($_GET["categoriaCOD"] ?? null, 0);
 
 
 if ($recursiveType == 1) $nomeModulo = "easyPAGES";
@@ -85,9 +86,40 @@ require_once $pathTemplate . '/inc/AdmTplStart.php';
       <!--  <div class="col-auto"><a href="/easyTop/SEObatch/index.php?recursiveType=1&pageType=img" class="btn btn-warning text-dark">immagini - easyPAGES</a></div>
       <div class="col-auto"><a href="/easyTop/SEObatch/index.php?recursiveType=2&pageType=img" class="btn btn-warning text-dark">immagini - easySTORE</a></div>
       <div class="col-auto"><a href="/easyTop/SEObatch/index.php?recursiveType=3&pageType=img" class="btn btn-warning text-dark">immagini - easyPORTAL</a></div> -->
-
     </div>
+  </div>
+  <div class="row">
+    <div class="col text-end">
 
+      <?
+      if ($cnfSito['cnfMostraCambioLingue'] == 'True') {
+
+        $rigaLink = "/easyAdmin-php/config/cnflang/changelang.php";
+
+      ?>
+        <div class="dropdown">
+          <button class="btn btn-light dropdown-toggle" type="button" id="headerLangChange" data-bs-toggle="dropdown" aria-expanded="false">
+            <?= $activeLangLabel ?>&nbsp;<img src=<?= "/easyAdmin/common/lang/flag$langArea.png" ?> width="20" alt=<?= $activeLangLabel ?>>
+          </button>
+          <ul class="dropdown-menu" aria-labelledby="headerLangChange">
+            <?php
+            foreach ($availableLangs as $key => $lang) {
+              $active = "";
+              if ($key == $cookieActiveLang)
+                $active = "active";
+            ?>
+              <li>
+                <a class="dropdown-item" href=<?= "$rigaLink?lang=$key&bp=" . rawurlencode($backPage) ?>><?= $lang ?></a>
+              </li>
+            <?php
+            }
+            ?>
+          </ul>
+        </div>
+      <?php
+      }
+      ?>
+    </div>
   </div>
   <div class="row mb-4">
     <div class="col-sm-5" style="padding-top: 24px">
@@ -213,7 +245,7 @@ require_once $pathTemplate . '/inc/AdmTplStart.php';
       </div>
     </ul>
   </div>
-  <div class="row" style="margin-top: 50px">
+  <!--   <div class="row" style="margin-top: 50px">
     <div class="col-sm-4 g-0">
       <table class="table" id="tabellaTermini">
         <thead>
@@ -233,7 +265,7 @@ require_once $pathTemplate . '/inc/AdmTplStart.php';
     </div>
     <div class="col-sm-8" style="height: 550px;">
 
-      <!-- <label value="iniziale">Tabella eccezioni parole: </label> -->
+      <label value="iniziale">Tabella eccezioni parole: </label>
       <table class="table table-bordered" id="tabellaEccezioni">
         <thead>
           <tr>
@@ -253,7 +285,7 @@ require_once $pathTemplate . '/inc/AdmTplStart.php';
         <tbody id="tbodyEccezioni" style="display: block"></tbody>
       </table>
     </div>
-  </div>
+  </div> -->
 </div>
 
 <!--[if lt IE 7]>

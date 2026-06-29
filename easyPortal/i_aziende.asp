@@ -36,7 +36,7 @@ Do while not rs.EOF AND rcount < rs.PageSize
 	rcount = rcount + 1
  %>
 <tr>
-<td><a href="/easyPages/Page.asp?PageID=<%= rs("PageID") %>"><%= rs("azienda") %></a><br /><%= rs("txt01") %></td>
+<td><a href="/easyPages/Page.asp?pageid=<%= rs("PageID") %>"><%= rs("azienda") %></a><br /><%= rs("txt01") %></td>
 </tr>
  <% 
 	rs.MoveNext

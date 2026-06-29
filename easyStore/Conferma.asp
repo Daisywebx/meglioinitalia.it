@@ -81,7 +81,7 @@ toBcc = ""	'sviluppo@aldersoft.com
 If messaggio="" OR IsNull(messaggio) OR email="" OR IsNull(email) Then response.redirect "/errore/error403.asp"
 ConnectionApri()
 If CategoriaCOD<>"" Then
-	TrovaNomeCategoriaFull(CategoriaCOD)
+	TrovaNomeCategoriaFull CategoriaCOD,lang
 	LinkScheda = CreaLinkStore( NomeCategoriaFull, CategoriaCOD, 1, SchedaTitolo, SchedaID, lang ) 
 Else
 	LinkScheda = "/easyStore/SchedeVedi.asp?SchedaID=" & SchedaID

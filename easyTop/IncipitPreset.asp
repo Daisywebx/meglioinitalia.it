@@ -8,7 +8,7 @@ End If
 
 ModuloID = 100
 bcLiv2 = etiKeywords
-TitoloPagina = "Gestione Description"
+TitoloPagina = "Gestione INCIPIT"
 
 Dim PresetID, CriterioID
 Dim PresetIDsel, PresetNome, PresetLang
@@ -105,7 +105,7 @@ pageMetaTitle = CDSN & " "& etiPDC&": " & TitoloPagina
     <!-- Main Content -->
     <div id="contenuto" class="<%= cnfAdminStileGriglia %>"> <!-- InstanceBeginEditable name="contenuto" -->
       <div class="tab-content">
-      N.B. per creare una nuova serie di DESCRIPTION devi dapprima creare un <a href="/easyTop/PresetElenco.asp">NUOVO ARCHIVIO SEO</a><br><br><br>
+      N.B. per creare una nuova serie di INCIPIT devi dapprima creare un <a href="/easyTop/PresetElenco.asp">NUOVO ARCHIVIO SEO</a><br><br><br>
         <%   
 	If conta = 0 Then 
         Response.Write("<p><i class=""bi bi-search"" aria-hidden=""true""></i></span>&nbsp;&nbsp;" & MsgNoRecords& "</p>")
@@ -118,7 +118,7 @@ pageMetaTitle = CDSN & " "& etiPDC&": " & TitoloPagina
 '        End If
         %>
         <div class="table-responsive">
-          <div class="h_title3"><%= etiElenco %> DESCRIPTION </div>
+          <div class="h_title3"><%= etiElenco %> INCIPIT </div>
           <table class="table table-striped">
             <tr>
               <th width="30">ID</th>
@@ -126,7 +126,7 @@ pageMetaTitle = CDSN & " "& etiPDC&": " & TitoloPagina
               <% If cnfSEOPresetLang=True AND ModMultiLingua=True Then %>
               <th><%= etiLang %></th>
               <% End If %>
-              <th class="text-right" width="100" nowrap="nowrap"> Description</th>
+              <th class="text-right" width="100" nowrap="nowrap"> Incipit</th>
               <th colspan="3" class="text-center"><%= etiAzioni %></th>
             </tr>
             <tr <%= bg %>>
@@ -136,8 +136,8 @@ pageMetaTitle = CDSN & " "& etiPDC&": " & TitoloPagina
               <td>&nbsp;</td>
               <% End If %>
               <td class="text-right"><%= TotIncipitDefault %></td>
-              <td width="30" class="text-center"><a title="<%= lVedi %>&nbsp;Description" data-bs-toggle="tooltip" class="btn btn-primary" href="/easyTop/IncipitElenco.asp?PresetID=0"><i class="bi bi-card-list" aria-hidden="true"></i></a></td>
-              <td width="30" class="text-center"><a class="btn btn-success" title="<%= etiDuplicato %>&nbsp;<%= PresetNome %>" data-bs-toggle="tooltip" href="/easyTop/IncipitDuplica.asp?PresetID=0"><i class="fas fa-clone" aria-hidden="true"></i></a></td>
+              <td width="30" class="text-center"><a title="<%= lVedi %>&nbsp;Incipit" data-bs-toggle="tooltip" class="btn btn-primary" href="/easyTop/IncipitElenco.asp?PresetID=0"><i class="bi bi-card-list" aria-hidden="true"></i></a></td>
+              <td width="30" class="text-center"><a class="btn btn-success" title="<%= etiDuplica %>&nbsp;<%= PresetNome %>" data-bs-toggle="tooltip" href="/easyTop/IncipitDuplica.asp?PresetID=0"><i class="fas fa-clone" aria-hidden="true"></i></a></td>
               <td><a class="btn btn-secondary" title="Cancellazione disabilitata" data-bs-toggle="tooltip" href="#"><i class="bi bi-trash"></i></a></td>
             </tr>
             <% 
@@ -167,9 +167,9 @@ SQL = SQL & OrdinaSQL
               <td class="text-right"><%= TotIncipit %></td>
               <!--<td width="30" class="text-center"><input type="hidden" name="PresetID" value="<%= PresetID%>" />
                   <button class="btn btn-warning" type="submit" title="<%= EtiAggiornaRiga %>&nbsp;<%= PresetNome %>" data-bs-toggle="tooltip"><i class="bi bi-arrow-clockwise"></i></button></td>-->
-              <td width="30" class="text-center"><a title="<%= lVedi %>&nbsp;Description" data-bs-toggle="tooltip" class="btn btn-primary" href="/easyTop/IncipitElenco.asp?PresetID=<%= PresetID %>"><i class="bi bi-card-list" aria-hidden="true"></i></a></td>
-              <td width="30" class="text-center"><a class="btn btn-success" title="<%= etiDuplicato %>&nbsp;<%= PresetNome %>" data-bs-toggle="tooltip" href="/easyTop/IncipitDuplica.asp?PresetID=<%= PresetID %>"><i class="fas fa-clone" aria-hidden="true"></i></a></td>
-              <td><a class="btn btn-danger" title="<%= etiCancella %> tutte le Description" data-bs-toggle="tooltip" href="/easyTop/IncipitCanc.asp?PresetID=<%= PresetID %>&canc=1"><i class="fas fa-trash-alt bianco"></i></a></td>
+              <td width="30" class="text-center"><a title="<%= lVedi %>&nbsp;INCIPIT" data-bs-toggle="tooltip" class="btn btn-primary" href="/easyTop/IncipitElenco.asp?PresetID=<%= PresetID %>"><i class="bi bi-card-list" aria-hidden="true"></i></a></td>
+              <td width="30" class="text-center"><a class="btn btn-success" title="<%= etiDuplica %>&nbsp;<%= PresetNome %>" data-bs-toggle="tooltip" href="/easyTop/IncipitDuplica.asp?PresetID=<%= PresetID %>"><i class="fas fa-clone" aria-hidden="true"></i></a></td>
+              <td><a class="btn btn-danger" title="<%= etiCancella %> tutti gli INCIPIT" data-bs-toggle="tooltip" href="/easyTop/IncipitCanc.asp?PresetID=<%= PresetID %>&canc=1"><i class="fas fa-trash-alt bianco"></i></a></td>
 
 
             </tr>

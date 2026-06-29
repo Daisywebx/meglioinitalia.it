@@ -1,17 +1,12 @@
 <!--#include virtual="/easyAdmin/ASPheader.asp"-->
+<!--#include virtual="/easyAdmin/function/fncAdmin.asp"-->
 <!--#include virtual="/easyAdmin/function/fncSEO.asp"-->
 <!--#include virtual="/easyStore/setup/cnfstore.asp"-->
 
-<!--
-
-Modifiche:
-
-Ultima modifica: 25/01/2024
-Effettuate da: Davide
-
--->
-
 <% 
+
+'*** REV. Davide 2024-07-25
+
 If TipoUtente<Redazione Then 
 	Response.Redirect "/entra"
 End If
@@ -66,6 +61,15 @@ For i=1 to LangMax
 	Else
 		SchSlug(i) = CreaSlug(VarNome(LangPred)  & " " & SchNome(i))
 	End If
+
+  If keywords(i)<>"" Then 
+			CleanInputVuoti keywords(i), ","
+			keywords(i) = replace(keywords(i), ",", " | ")
+		End If
+		If MetaDescr(i)<>"" Then 
+			CleanInputVuoti MetaDescr(i), ","
+			MetaDescr(i) = replace(MetaDescr(i), ",", " | ")
+		End If	
   End If
 Next
 
@@ -224,37 +228,34 @@ pageMetaTitle = CDSN & " "& etiPDC&": " & bcLiv2
           
     <div class="row">
     <div class="col-sm-10">
-      <form action="<%= ThisPage() %>" method="post" name="FrmSchedaSEO" id="FrmSchedaSEO">
+      <form action="<%= ThisPage() %>" method="post" name="FrmSchedaSEO" id="FrmSchedaSEO" novalidate>
       <div class="tab-content" id="tabs">
-      <%  
-		 '***Inizio loop lingue
-      For i = 1 to LangMax
-        If eval("lang"& i)= True Then   
-          rowcount = 1
-          SchNomePub = Trim(VarNome(LangPred) & " "& SchNome(i))
-          NomeCategoriaFull = SettoreNome(i)
-          If CatNome(i)<>SettoreNome(i) Then 	NomeCategoriaFull = NomeCategoriaFull &"-"&CatNome(i)  
-          If SubCatNome(i)<>"" Then NomeCategoriaFull = NomeCategoriaFull &"-"&CatNome(i)&"-"& SubcatNome(i) 
+    <%  
+		'***Inizio loop lingue
+    rowcount = 0
+    For i = 1 to LangMax
+      If eval("lang"& i)= True Then   
+        SchNomePub = Trim(VarNome(LangPred) & " "& SchNome(i))
+        NomeCategoriaFull = SettoreNome(i)
+        If CatNome(i)<>SettoreNome(i) Then 	NomeCategoriaFull = NomeCategoriaFull &"-"&CatNome(i)  
+        If SubCatNome(i)<>"" Then NomeCategoriaFull = NomeCategoriaFull &"-"&CatNome(i)&"-"& SubcatNome(i) 
           %>
         <div class="tab-pane fade <%= FncMenuActive( i, ActiveLang) %> clearfix" id="tabs-<%= i %>" role="tabpanel" aria-labelledby="tabs-<%= i %>" tabindex="0">
-          <p><%= etiLinguaAttiva %>: <img src="/easyAdmin/common/lang/flag_<%= l(i) %>.png" class="form-flag" width="20" height="20" alt="<%= ltxt(i) %>" title="<%= ltxt(i) %>"  /> <strong><%= FixUppercase(UCASE(ltxt(i))) %></strong></p>
+          <p><%= etiLinguaAttiva %>: <img src="/easyAdmin/common/lang/flag_<%= l(i) %>.png" class="form-flag" width="20" height="20" alt="<%= ltxt(i) %>" title="<%= ltxt(i) %>"  /> <strong></p>
           <div class="no-table-mobile">
           <table cellpadding="2" cellspacing="1" class="table table-bordered">
           
               <!--#include virtual="/easyTop/ModuloSEO.asp" -->
-
               <tr>
-              <th width="50" nowrap="nowrap" class="hidden-xs text-right"><%=rowcount%><% If ModLingue>1 Then %>.<%= i %><% End If %>
-              <% rowcount=rowcount+1%></th>
+              <th width="50" nowrap="nowrap" class="hidden-xs text-right"><% RowCounter rowcount, i %></th>
               <th ><%= lTitolo %> / <%= EtiScheda %></th>
-              <td><input name="SchNome<%= i %>" id="titolo<%= i %>" class="form-control" type="text" value="<%= SchNome(i) %>" size="30"> <% If opzVarianti = True Then %> <span class="form-control-static"><span class="hidden-xs">&nbsp;&nbsp; </span><%= VarNome(LangPred) %></span><% End If %><br>
+              <td><input name="SchNome<%= i %>" id="titolo<%= i %>" class="form-control" type="text" value="<%= SchNome(i) %>" size="30"> <% If opzVarianti = True Then %> <span class="form-control-static"><%= etiVariante %>: <span class="hidden-xs">&nbsp;&nbsp; </span><%= VarNome(LangPred) %></span><% End If %><br>
               </td>
               <td><span class="form-control-static"><%= NomeCategoriaFull %></span>&nbsp;</td>
           </tr>
 
           <tr>
-              <th width="50" nowrap="nowrap" class="hidden-xs text-right"><%=rowcount%><% If ModLingue>1 Then %>.<%= i %><% End If %>
-              <%rowcount=rowcount+1%></th>
+              <th width="50" nowrap="nowrap" class="hidden-xs text-right"><% RowCounter rowcount, i %></th>
               <th ><%= etiURLRewrite %></th>
               <td><input name="SchSlug<%= i %>" type="text" class="form-control" value="<%= SchSlug(i) %>" size="30"></td>
               <td><em><%= CreaLinkStore(NomeCategoriaFull, CategoriaCOD, 1, SchSlug(i), SchedaID, i) %></em></td>
@@ -309,23 +310,39 @@ var langmax = "<%= LangMax %>";
   var title = "<%= Keywords(i) %>";
   var descr ="<%= MetaDescr(i) %>";
 
-  if (title != "" && descr != ""){
-    $('#SEOpreset_<%= i %>').val(0);
+  var titleDefault ="<%= defaultTitle %>";
+  var descrDefault ="<%= defaultDescription %>";
 
-    getValues(title, "<%= etiSEO1 %>", <%= i %>, "Keywords");
-    getValues(descr, "<%= etiSEO2 %>", <%= i %>, "MetaDescr");     
+  if (title != "" || descr != ""){
+    if (title != ""){
+      getValues(title, "<%= etiSEO1 %>", <%= i %>, "Keywords");
+    }
+
+    if (descr != ""){
+      getValues(descr, "<%= etiSEO2 %>", <%= i %>, "MetaDescr");     
+    }
   }
 
-  $('#SEOpreset_' + <%= i %>).on('change', function (e) {
-    createSwapList(<%= i %>);
-  });
+  if (getCookie("presetID_" + <%= i %>)){
+      initSearchList('cerca_<%= i %>', <%= i %>, getCookie("presetID_" + <%= i %>));
+      createSwapList(<%= i %>, getCookie("presetID_" + <%= i %>));  
+  } 
+  
+  if (!getCookie("presetID_" + <%= i %>)){
+      initSearchList('cerca_<%= i %>', <%= i %>);
+  }
 
-  createSwapList(<%= i %>);
+  let titolo =  $("#titolo" + <%= i %>).val();
+  if($("#Keywords1_" + <%= i %>).val() == ""){
+    $("#Keywords1_" + <%= i %>).val(titolo)
+    buildSnippet(<%= i %>)
+  }
+  
+  initSortable(<%= i %>); // Inizializzo le liste riordinabili per ogni tab quindi a seconda della lingua
 <%
   End If
 Next
 %>
-
 </script>
 <!-- #EndEditable -->
 </body>

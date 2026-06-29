@@ -123,7 +123,7 @@ Else
 		  For i=1 to 3
 		  	If CampoUrl(i)<>"" AND NewsUrl(i)<>"" Then 
 			  %>
-  <!-- <div class="btn btn-danger"><a class="fancybox-media" rel="media-gallery" title="<%= NewsUrl(i) %>" target="_blank" href="/easyAdmin/media/VideoPop.asp?PageID=<%= PageID %>&Url=<%= i %>"><i class="bi bi-camera-reels"></i> <%= NewsUrl(i) %></a> </div>-->
+  <!-- <div class="btn btn-danger"><a class="fancybox-media" rel="media-gallery" title="<%= NewsUrl(i) %>" target="_blank" href="/easyAdmin/media/VideoPop.asp?pageid=<%= PageID %>&Url=<%= i %>"><i class="bi bi-camera-reels"></i> <%= NewsUrl(i) %></a> </div>-->
   <div class="embed-responsive embed-responsive-16by9 mb-3">
     <iframe class="embed-responsive-item" src="<%= PageVideo(i) %>" frameborder="0" allowfullscreen></iframe>
   </div>

@@ -3,7 +3,7 @@
 <%
 '*** REV SILVIA 2019-02-11
 If TipoUtente<UtenteMinNews Then	'vedi aspheader.asp
-	Response.Redirect "/easyAdmin/index.asp"
+	Response.Redirect "/easyAdmin/dashboard/index.asp"
 End If 
 
 ModuloID = FixNumInt(Request("ModuloID"),1)
@@ -32,7 +32,7 @@ Dim ProgressiveJpeg', FileSize
 Dim FotoDestW, FotoDestH, RapportoFotoDest
 Dim FotoActualW, FotoActualH
 Dim FotoOrig, FotoOrigW, FotoOrigH
-Dim PercImg, PercImgDest, PercImgOrig, NomeImgTmp
+Dim PercImgDest, PercImgOrig, NomeImgTmp
 Dim FotoNome, FotoDest
 Dim FotoOrigFull, FotoDestFull
 Dim SliderSize, SliderW, SliderH
@@ -62,8 +62,8 @@ If Request("bolCrop")="1" Then
 	Session.LCID = 1040		'ATTENZIONE: altre codifiche  interferiscono con la formaz. dei numeri
 	Paramback = request("Paramback")
 	PercImgDest = request("PercImgDest")
-  PercImgOrig = request("PercImgOrig")
-  FotoOrig = request("FotoOrig")
+    PercImgOrig = request("PercImgOrig")
+    FotoOrig = request("FotoOrig")
 	CropW = FormatNumber(replace(Request("w"),".",","),0)	
 	CropH = FormatNumber(replace(Request("h"),".",","),0)
 	CropX = FormatNumber(replace(Request("x"),".",","),0)
@@ -81,14 +81,6 @@ Else
 	ParamBack = ParamPagina(ParamBack, "t")
 End If
 
-SELECT CASE ModuloID
-  case 102  'banner
-  PercImg = "/easyUp/eBanner/"
-  case 5    'users
-  PercImg = "/easyUp/users/"
-  case Else
-  PercImg = eNImgPerc
-END Select
 
 ConnectionApri()
 Set rs = Server.CreateObject("ADODB.Recordset")
@@ -202,31 +194,35 @@ ConnectionChiudi()
 'Response.Write(FotoOrig & " FotoOrig<br>")
 'Response.End
 If FotoOrig<>"" AND NOt IsNull(FotoOrig) Then
-  PercImgOrig = PercImg & "orig/"
-  PercImgDest = PercImg
-
+  If ModuloID = 102 OR BannerID > 0 Then
+  	PercImgOrig = "/easyUp/eBanner/orig/"
+	  PercImgDest = "/easyUp/eBanner/"
+  Else
+  	PercImgOrig = eNImgPerc & "orig/"
+	  PercImgDest = eNImgPerc
+  End If
 
   NomeImgTmp = FotoOrig     'replace(FotoOrig,"_m.",".")
   If ModuloID<>102 AND BannerID = 0 AND bolEsisteImg(PercImgOrig & NomeImgTmp) = False Then
-    NomeImgTmp = replace(NomeImgTmp,".","_z.")
-    PercImgOrig = eNImgPerc & "zoom/"
-    PercImgDest = eNImgPerc
+  	NomeImgTmp = replace(NomeImgTmp,".","_z.")
+	PercImgOrig = eNImgPerc & "zoom/"
+	PercImgDest = eNImgPerc
   End If
 
   If bolEsisteImg(PercImgOrig & NomeImgTmp)=True Then	'verifico se posso partire dallo zoom
 	FotoOrig = NomeImgTmp
   Else		'provo immagine intermedia
-    If ModuloID = 102 OR BannerID>0 Then
-      PercImgOrig = PercImg & "/eBanner/"
-    Else
-      PercImgOrig = PercImg 
-    End If
-    NomeImgTmp = replace(FotoOrig,"_m.",".")
-    If bolEsisteImg(PercImgOrig & NomeImgTmp)=True Then	'immagine intermedia
-      FotoOrig = NomeImgTmp
-    Else
-      bolNotFound = True
-    End If
+	If ModuloID = 102 OR BannerID>0 Then
+	  	PercImgOrig = "/easyUp/eBanner/"
+	Else
+		PercImgOrig = eNImgPerc 
+	End If
+	NomeImgTmp = replace(FotoOrig,"_m.",".")
+	If bolEsisteImg(PercImgOrig & NomeImgTmp)=True Then	'immagine intermedia
+		FotoOrig = NomeImgTmp
+	Else
+		bolNotFound = True
+	End If
   End If		'immagine intermedia
   '*** Dimensioni file originale
   'Response.Write(PercImgOrig & FotoOrig & "**229*")
@@ -266,7 +262,7 @@ SELECT CASE CropSize
   FotoDestW = BoxIcoThumbW
   FotoDestH = BoxIcoThumbH
   
-  CASE 5	'icona verticale	- da finire
+  CASE 5	'icona verticale	
   PercImgDest = PercImgDest & "vert/"
   FotoDestW = BoxIcoH
   FotoDestH = BoxIcoW
@@ -274,6 +270,11 @@ SELECT CASE CropSize
   CASE 10		'Photo Gallery
   FotoDestW = SliderW  
   FotoDestH = SliderH
+
+  Case 15   'Mezza pagina
+  PercImgDest = PercImgDest & "big/"
+  FotoDestW = SliderSbPageW  
+  FotoDestH = SliderSbPageH
   
   Case 30, 35, 99		'slider/animazione top - Boxed, Full, custom
   If ModuloID = 102 OR BannerID>0 Then	PercImgDest = "/easyUp/eBanner/"
@@ -300,14 +301,13 @@ END SELECT
 '*** TEST !!!!!!!!!!!!
 'FotoOrig = "/test01/jcrop/demos/demo_files/flowers.jpg"
 ''***Proprieta Immagine
-' Response.Write( PercImgOrig  & " PercImgOrig*************")
-' Response.Write(FotoOrig   & " FotoOrig*************")
-' response.end
-If bolNotFound=True Then FileParam Server.MapPath(PercImgOrig & FotoOrig),0
-FileParam Server.MapPath(PercImgDest & FotoDest), 0 	
-FotoActualW = FotoW
-FotoActualH = FotoH
-
+If bolNotFound = False Then FileParam Server.MapPath(PercImgOrig & FotoOrig),0
+If bolEsisteImg(PercImgDest & FotoDest)=True Then 
+  FileParam Server.MapPath(PercImgDest & FotoDest), 0 	
+  FotoActualW = FotoW
+  FotoActualH = FotoH
+End If
+If bolNotFound = True Then errore = errore + 1
 pageMetaTitle = CDSN & " "& etiPDC&": " & bcLiv2
 %>
 <!doctype html>
@@ -334,162 +334,172 @@ pageMetaTitle = CDSN & " "& etiPDC&": " & bcLiv2
       <div class="tab-content">
         <div class="text-right mb-3"><a href="<%= backpage %>" class="btn btn-info"><i class="fas fa-arrow-left" aria-hidden="true"></i> &nbsp; <%= btnBack %></a></div>
  <%
-If Request("bolCrop")="1" Then 
-	FotoDestFull = PercImgDest & FotoDest
-	FotoOrigFull = PercImgOrig & FotoOrig
-	
-	'*** verifica esistenza cartella di destinazione
-	SelectImgPerc(ModuloID)
-	If Request.Cookies("CheckImgPercNews")<>"1" Then
-		Set objFS = Server.CreateObject("Scripting.FileSystemObject")
-		CheckImgPerc()
-		
-		Response.Cookies("CheckImgPercNews") = "1"
-	End If
+If errore>0 Then
+    Response.Write( "<div class=""jumbotron text-center"">" )
+    Response.Write(  "Siamo spiacenti, si è verificato un errore o l'immagine <strong>"& PercImgOrig & FotoOrig &"</strong> non è disponibile" )
+    Response.Write( "</div>" )
+Else  'errore = 0
+  If Request("bolCrop")="1" Then 
+    FotoDestFull = PercImgDest & FotoDest
+    FotoOrigFull = PercImgOrig & FotoOrig
+    
+    '*** verifica esistenza cartella di destinazione
+    SelectImgPerc(ModuloID)
+    If Request.Cookies("CheckImgPercNews")<>"1" Then
+      Set objFS = Server.CreateObject("Scripting.FileSystemObject")
+      CheckImgPerc()
+      
+      Response.Cookies("CheckImgPercNews") = "1"
+    End If
 
-	'***Ritaglia immagine 
-	FileRedimXY FotoOrigFull, FotoDestFull, CropW, CropH, CropX, CropY
-	If CropSize = 2 Then 'immagine quadrata ---> thumb
-	  FotoOrigFull = Server.MapPath(FotoDestFull)
-	  FotoDestFull = Server.MapPath(replace(FotoDestFull,"/square/", "/thumb/"))
+    '***Ritaglia immagine 
+    FileRedimXY FotoOrigFull, FotoDestFull, CropW, CropH, CropX, CropY
+    If CropSize = 2 Then 'immagine quadrata ---> thumb
+      FotoOrigFull = Server.MapPath(FotoDestFull)
+      FotoDestFull = Server.MapPath(replace(FotoDestFull,"/square/", "/thumb/"))
 
-	  Set objFS = Server.CreateObject("Scripting.FileSystemObject")
-	  If bolesisteImg(FotoDestFull) AND bolesisteImg(FotoOrigFull) Then objFs.DeleteFile FotoDestFull
-	  objFs.CopyFile FotoOrigFull, FotoDestFull
-	  FileRedim  FotoDestFull, BoxIcoThumbW, BoxIcoThumbH, 0, 0  
-	  Set objFS = Nothing
-	End If
-	'***Aggiorna database
-	ConnectionApri()
-	If FotoID=0 Then
-		SQL = "UPDATE Pages SET Foto1='" & FotoNome & "', Foto1Crop=0 WHERE PageID="& PageID
-		Connection.Execute SQL 
-	Else	'ATTENZIONE!! vale solo per foto intermedia. Manca procedura per lo zoom
-	  If CropSize>=10 Then
-		SQL = "UPDATE FotoExtra SET FotoW=" & FotoDestW & ", FotoH=" & FotoDestH  & " WHERE FotoExtraID="& FotoID
-		Connection.Execute SQL   
-	  End If
-	End If	'CropSize<10
-	ConnectionChiudi()
-	
-	'Response.Write(ReturnPage)
-	
-	If err=0 Then Response.Redirect ReturnPage
-	'Response.Write(SQL & "<br>")  
-'  	Response.Write(FotoOrigFull& "***********FotoOrig<br>")
-'  	Response.Write(FotoDestFull& "***********FotoDest<br>")
-'  	Response.Write(Cropsize& "***********Cropsize<br>")
-'  	Response.Write(CropW& "//" & CropH & "***********FotoDestW<br>")
-'  	Response.Write(CropX& "//" & CropY & "***********FotoDestH<br>")
-%>
-        
-        <!--<img src="<%= FotoOrigFull %>" />--> <!--<img src="<%= FotoDestFull %>" />-->
-        <% Else 'BolCrop %>
-        <% If bolNotFound = True Then %>
-        <div class="alert alert-danger"><%= FotoOrig %>
-          <p>Si è verificato un errore: nessuna immagine trovata</p>
-        </div>
-        <% Else %>
-        <div class="panel panel-default mb-3">
-
-          <div class="panel-body">
-            <div class="row">
-              <div class="col-sm-6 text-center"><h4>Ritaglio attuale</h4> <a href="<%= PercImgDest %><%= FotoDest %>" target="_blank"><img src="<%= PercImgDest %><%= FotoDest %>" class="img-fluid img-thumbnail" style="margin:0 auto; max-height:200px;"></a>
-                <p class="info">N.B. questa immagine rispetta le proporzioni reali ma è mostrata in dimensioni ridotte per adattarsi all'area di lavoro</p>
-              </div>
-              <div class="col-sm-6">
-                <h4>Informazioni immagine </h4>
-                <p>Ogni immagine del sito dispone  della possibilità di essere visualizzata con ritagli diversi a seconda della posizione in cui è richiamata: puoi modificare i ritagli effettuati automaticamente per adattarli alle tue preferenze. </p>
-                <ul>
-                  <li>file salvato sul server:&nbsp;&nbsp;<a href="<%= PercImgOrig & FotoOrig %>" target="_blank"><strong><%= FotoOrig %></strong>&nbsp;&nbsp;&nbsp;(<strong>&nbsp;<%= FotoOrigW %>&nbsp;&nbsp;</strong>x&nbsp;<strong><%= FotoOrigH %></strong> px&nbsp;)</a></li>
-                  <li>ritaglio attuale:&nbsp;<a href="<%= PercImgDest & FotoDest %>" target="_blank"><strong><%= FotoDest %></strong>&nbsp;(&nbsp;<strong><%= FotoActualW %></strong>&nbsp;x&nbsp;<strong><%= FotoActualH %></strong>&nbsp;px&nbsp;)</a></li>
-                </ul>
-                <% If (FotoActualW>= FotoDestW AND FotoActualH>= FotoDestH ) Then %>
-                <div class="confirm">
-                  <p>
-                  <div class="float-start"><i class="bi bi-hand-thumbs-up-fill bi-lg text-success"></i></div>
-                  &nbsp;dimensioni previste dal layout: <strong>&nbsp;<%= FotoDestW %>&nbsp;x&nbsp;<%= FotoDestH %></strong> px:<strong> il ritaglio attuale ha dimensioni sufficienti
-</p>
-                </strong></div>
-                <% Else %>
-                <div class="alert alert-danger">
-                  <p>
-                  <div class="float-start"><i class="bi bi-hand-thumbs-down-fill bi-lg text-danger"></i></div>
-                  &nbsp;dimensioni previste dal layout: <strong>&nbsp;<%= FotoDestW %>&nbsp;x&nbsp;<%= FotoDestH %></strong> px: 
-                  <strong>il ritaglio attuale non ha dimensioni sufficienti oppure non ricopre completamente l'area di destinatione
-</p>
-                </strong></div>
-                <% End If %>
-              </div>
-            </div>
-            <!--row--> </div>
-          <!--panel-body--> 
+      Set objFS = Server.CreateObject("Scripting.FileSystemObject")
+      If bolesisteImg(FotoDestFull) AND bolesisteImg(FotoOrigFull) Then objFs.DeleteFile FotoDestFull
+      objFs.CopyFile FotoOrigFull, FotoDestFull
+      FileRedim  FotoDestFull, BoxIcoThumbW, BoxIcoThumbH, 0, 0  
+      Set objFS = Nothing
+    End If
+    '***Aggiorna database
+    ConnectionApri()
+    If FotoID=0 Then
+      SQL = "UPDATE Pages SET Foto1='" & FotoNome & "', Foto1Crop=0 WHERE PageID="& PageID
+      Connection.Execute SQL 
+    Else	'ATTENZIONE!! vale solo per foto intermedia. Manca procedura per lo zoom
+      If CropSize>=10 Then
+      SQL = "UPDATE FotoExtra SET FotoW=" & FotoDestW & ", FotoH=" & FotoDestH  & " WHERE FotoExtraID="& FotoID
+      Connection.Execute SQL   
+      End If
+    End If	'CropSize<10
+    ConnectionChiudi()
+    
+    'Response.Write(ReturnPage)
+    
+    If err=0 Then Response.Redirect ReturnPage
+    'Response.Write(SQL & "<br>")  
+  '  	Response.Write(FotoOrigFull& "***********FotoOrig<br>")
+  '  	Response.Write(FotoDestFull& "***********FotoDest<br>")
+  '  	Response.Write(Cropsize& "***********Cropsize<br>")
+  '  	Response.Write(CropW& "//" & CropH & "***********FotoDestW<br>")
+  '  	Response.Write(CropX& "//" & CropY & "***********FotoDestH<br>")
+  %>
           
-        </div>
-        <!--panel-->
-        <div class="text-center mb-3">
-          <% If ModuloID = 102 OR BannerID>0 Then %>
-          <% If bolCropCustom = True Then 'Custom %>
-          <button type="button" class="<%= FncButtonClass(CropSize,99) %>" onClick="window.location.href='<%= ThisPage %>?<%= strLink %>99<%= paramback %>'" >Custom - <%= SliderW %> x <%= SliderH %></button>
-          &nbsp;&nbsp;&nbsp;&nbsp;
-          <% End If 'CropSize=Custom %>
-          <button type="button" class="<%= FncButtonClass(CropSize,35) %>" onClick="window.location.href='<%= ThisPage %>?<%= strLink %>35<%= paramback %>'" >Header Full Width</button>
-          &nbsp;&nbsp;&nbsp;&nbsp;
-          <button type="button" class="<%= FncButtonClass(CropSize,30) %>" onClick="window.location.href='<%= ThisPage %>?<%= strLink %>30<%= paramback %>'" >Header Boxed</button>
-          &nbsp;&nbsp;&nbsp;&nbsp;
-          <% Else 'Ritaglio Slider (Pagina o scheda) %>
-          <button type="button" class="<%= FncButtonClass(CropSize,10) %>" onClick="window.location.href='<%= ThisPage %>?<%= strLink %>10&FotoGruppoSel=<%= FotoGruppoSel %><%= paramback %>'" ><%= etiImmagine %>&nbsp;<%= NomeFotoGruppo %></button>
-          &nbsp;&nbsp;&nbsp;&nbsp;
-          <% End If %>
-          <button type="button" class="<%= FncButtonClass(CropSize,1) %>" onClick="window.location.href='<%= ThisPage %>?<%= strLink %>1&FotoGruppoSel=<%= FotoGruppoSel %><%= paramback %>'"> <%= etiIcoBase %> </button>
-          &nbsp;&nbsp;&nbsp;&nbsp;
-          <button type="button" class="<%= FncButtonClass(CropSize,2) %>" onClick="window.location.href='<%= ThisPage %>?<%= strLink %>2&FotoGruppoSel=<%= FotoGruppoSel %><%= paramback %>'"><%= etiIcoSquare %> </button>
-          &nbsp;&nbsp;&nbsp;&nbsp;
-          <button type="button" class="<%= FncButtonClass(CropSize,3) %>" onClick="window.location.href='<%= ThisPage %>?<%= strLink %>3&FotoGruppoSel=<%= FotoGruppoSel %><%= paramback %>'"> <%= etiIcoRect %> </button>
-        <!--  &nbsp;&nbsp;&nbsp;&nbsp;
-          <button type="button" class="<%= FncButtonClass(CropSize,4) %>" onClick="window.location.href='<%= ThisPage %>?<%= strLink %>4&FotoGruppoSel=<%= FotoGruppoSel %><%= paramback %>'"> <%= etiIcoThumb %> </button>-->
-          <% 'If TipoUtente=999 Then 'in preparazione%>
-          &nbsp;&nbsp;&nbsp;&nbsp;
-          <button type="button" class="<%= FncButtonClass(CropSize,5) %>" onClick="window.location.href='<%= ThisPage %>?<%= strLink %>5&FotoGruppoSel=<%= FotoGruppoSel %><%= paramback %>'"> <%= etiIcoVert %> </button>
-          <%' End If %>
-        </div>
-        <!--panel-->
-        
-        <div id="wrap-pane" class="clearfix">
-          <div id="orig-pane"><img src="<%= PercImgOrig %><%= FotoOrig %>" id="target" alt="immagine originale" title="immagine originale" /></div>
-          <div id="preview-pane">
-            <div class="preview-container"><img src="<%= PercImgOrig %><%= FotoOrig %>?t" class="jcrop-preview" alt="<%= etiAnteprima %>" title="<%= etiAnteprima %>" /></div>
+          <!--<img src="<%= FotoOrigFull %>" />--> <!--<img src="<%= FotoDestFull %>" />-->
+          <% Else 'BolCrop %>
+          <% If bolNotFound = True Then %>
+          <div class="alert alert-danger text-center"><%=  %>
+            <p>Si è verificato un errore: nessuna immagine trovata</p>
           </div>
+          <% Else %>
+          <div class="panel panel-default mb-3">
+
+            <div class="panel-body">
+              <div class="row">
+                <div class="col-sm-6 text-center"><h4>Ritaglio attuale</h4> <a href="<%= PercImgDest %><%= FotoDest %>" target="_blank"><img src="<%= PercImgDest %><%= FotoDest %>" class="img-fluid img-thumbnail" style="margin:0 auto; max-height:200px;"></a>
+                  <p class="info">N.B. questa immagine rispetta le proporzioni reali ma è mostrata in dimensioni ridotte per adattarsi all'area di lavoro</p>
+                </div>
+                <div class="col-sm-6">
+                  <h4>Informazioni immagine </h4>
+                  <p>Ogni immagine del sito dispone  della possibilità di essere visualizzata con ritagli diversi a seconda della posizione in cui è richiamata: puoi modificare i ritagli effettuati automaticamente per adattarli alle tue preferenze. </p>
+                  <ul>
+                    <li>file salvato sul server:&nbsp;&nbsp;<a href="<%= PercImgOrig & FotoOrig %>" target="_blank"><strong><%= FotoOrig %></strong>&nbsp;&nbsp;&nbsp;(<strong>&nbsp;<%= FotoOrigW %>&nbsp;&nbsp;</strong>x&nbsp;<strong><%= FotoOrigH %></strong> px&nbsp;)</a></li>
+                    <li>ritaglio attuale:&nbsp;<a href="<%= PercImgDest & FotoDest %>" target="_blank"><strong><%= FotoDest %></strong>&nbsp;(&nbsp;<strong><%= FotoActualW %></strong>&nbsp;x&nbsp;<strong><%= FotoActualH %></strong>&nbsp;px&nbsp;)</a></li>
+                  </ul>
+                  <% If (FotoActualW>= FotoDestW AND FotoActualH>= FotoDestH ) Then %>
+                  <div class="confirm">
+                    <p>
+                    <div class="float-start"><i class="bi bi-hand-thumbs-up-fill bi-lg text-success"></i></div>
+                    &nbsp;dimensioni previste dal layout: <strong>&nbsp;<%= FotoDestW %>&nbsp;x&nbsp;<%= FotoDestH %></strong> px:<strong> il ritaglio attuale ha dimensioni sufficienti
+  </p>
+                  </strong></div>
+                  <% Else %>
+                  <div class="alert alert-danger">
+                    <p>
+                    <div class="float-start"><i class="bi bi-hand-thumbs-down-fill bi-lg text-danger"></i></div>
+                    &nbsp;dimensioni previste dal layout: <strong>&nbsp;<%= FotoDestW %>&nbsp;x&nbsp;<%= FotoDestH %></strong> px: 
+                    <strong>il ritaglio attuale non ha dimensioni sufficienti oppure non ricopre completamente l'area di destinatione
+  </p>
+                  </strong></div>
+                  <% End If %>
+                </div>
+              </div>
+              <!--row--> </div>
+            <!--panel-body--> 
+            
+          </div>
+          <!--panel-->
+          <div class="text-center mb-3">
+            <% If ModuloID = 102 OR BannerID>0 Then %>
+            <% If bolCropCustom = True Then 'Custom %>
+            <button type="button" class="<%= FncButtonClass(CropSize,99) %>" onClick="window.location.href='<%= ThisPage %>?<%= strLink %>99<%= paramback %>'" >Custom - <%= SliderW %> x <%= SliderH %></button>
+            &nbsp;&nbsp;&nbsp;&nbsp;
+            <% End If 'CropSize=Custom %>
+            <button type="button" class="<%= FncButtonClass(CropSize,35) %>" onClick="window.location.href='<%= ThisPage %>?<%= strLink %>35<%= paramback %>'" >Header Full Width</button>
+            &nbsp;&nbsp;&nbsp;&nbsp;
+            <button type="button" class="<%= FncButtonClass(CropSize,30) %>" onClick="window.location.href='<%= ThisPage %>?<%= strLink %>30<%= paramback %>'" >Header Boxed</button>
+            &nbsp;&nbsp;&nbsp;&nbsp;
+            <% Else 'Ritaglio Slider (Pagina o scheda) %>
+            <button type="button" class="<%= FncButtonClass(CropSize,10) %>" onClick="window.location.href='<%= ThisPage %>?<%= strLink %>10&FotoGruppoSel=<%= FotoGruppoSel %><%= paramback %>'" ><%= etiImmagine %>&nbsp;<%= NomeFotoGruppo %></button>
+            &nbsp;&nbsp;&nbsp;&nbsp;
+            <% End If %>
+            <button type="button" class="<%= FncButtonClass(CropSize,15) %>" onClick="window.location.href='<%= ThisPage %>?<%= strLink %>15&FotoGruppoSel=<%= FotoGruppoSel %><%= paramback %>'" ><%= etiImgBig %></button>
+            &nbsp;&nbsp;&nbsp;&nbsp;
+            <button type="button" class="<%= FncButtonClass(CropSize,1) %>" onClick="window.location.href='<%= ThisPage %>?<%= strLink %>1&FotoGruppoSel=<%= FotoGruppoSel %><%= paramback %>'"> <%= etiIcoBase %> </button>
+            &nbsp;&nbsp;&nbsp;&nbsp;
+            <button type="button" class="<%= FncButtonClass(CropSize,2) %>" onClick="window.location.href='<%= ThisPage %>?<%= strLink %>2&FotoGruppoSel=<%= FotoGruppoSel %><%= paramback %>'"><%= etiIcoSquare %> </button>
+            &nbsp;&nbsp;&nbsp;&nbsp;
+            <button type="button" class="<%= FncButtonClass(CropSize,3) %>" onClick="window.location.href='<%= ThisPage %>?<%= strLink %>3&FotoGruppoSel=<%= FotoGruppoSel %><%= paramback %>'"> <%= etiIcoRect %> </button>
+          <!--  &nbsp;&nbsp;&nbsp;&nbsp;
+            <button type="button" class="<%= FncButtonClass(CropSize,4) %>" onClick="window.location.href='<%= ThisPage %>?<%= strLink %>4&FotoGruppoSel=<%= FotoGruppoSel %><%= paramback %>'"> <%= etiIcoThumb %> </button>-->
+            <% 'If TipoUtente=999 Then 'in preparazione%>
+            &nbsp;&nbsp;&nbsp;&nbsp;
+            <button type="button" class="<%= FncButtonClass(CropSize,5) %>" onClick="window.location.href='<%= ThisPage %>?<%= strLink %>5&FotoGruppoSel=<%= FotoGruppoSel %><%= paramback %>'"> <%= etiIcoVert %> </button>
+            <%' End If %>
+          </div>
+          <!--panel-->
+          
+          <div id="wrap-pane" class="clearfix">
+            <div id="orig-pane"><img src="<%= PercImgOrig %><%= FotoOrig %>" id="target" alt="immagine originale" title="immagine originale" /></div>
+            <div id="preview-pane">
+              <div class="preview-container"><img src="<%= PercImgOrig %><%= FotoOrig %>?t" class="jcrop-preview" alt="<%= etiAnteprima %>" title="<%= etiAnteprima %>" /></div>
+            </div>
+          </div>
+          <!--wrap-pane-->
+          <div class="alert alert-warning">
+            <p>N.B. l'immagine originale è salvata sul server del sito e non verrà modificata: tutte le operazioni di ritaglio e aumento carta avvengono su copie dell'originale. </p>
+          </div>
+          <div class="text-center">
+            <form action="<%= ThisPage() %>" method="post" onSubmit="return checkCoords();">
+              <input type="hidden" name="PageID" id="PageID" value="<%= PageID %>" />
+              <input type="hidden" name="BannerID" id="BannerID" value="<%= BannerID %>" />
+              <input type="hidden" name="ModuloID" id="ModuloID" value="<%= ModuloID %>" />
+              <input type="hidden" name="FotoID" id="FotoID" value="<%= FotoID %>" />
+              <input type="hidden" name="FotoGruppoSel" value="<%= FotoGruppoSel %>">
+              <input type="hidden" name="PercImgDest" id="PercImgDest" value="<%= PercImgDest %>" />
+              <input type="hidden" name="PercImgOrig" id="PercImgOrig" value="<%= PercImgOrig %>" />
+              <input type="hidden" name="FotoOrig" id="FotoOrig" value="<%= FotoOrig %>" />
+              <input type="hidden" name="Paramback" id="Paramback" value="<%= Paramback %>" />
+              <input type="hidden" name="bolCrop" id="bolCrop" value="1" />
+              <input type="hidden" name="CropSize" id="CropSize" value="<%= CropSize %>" />
+              <input type="hidden" id="x" name="x" />
+              <input type="hidden" id="y" name="y" />
+              <input type="hidden" id="w" name="w" />
+              <input type="hidden" id="h" name="h" />
+              <br>
+              <button type="button" onclick="goToURL('parent','/easyAdmin/media/FotoAggiungiCarta.asp?ModuloID=<%= ModuloID %>&PageID=<%= PageID %>&FotoID=<%= FotoID %>&CropSize=<%= CropSize %><%''= paramback %>');return false;" class=" btn btn-secondary"><%= etiResizeCanvas %></button>
+              &nbsp;&nbsp;&nbsp;&nbsp;<button type="submit" class=" btn btn-primary"><%= etiCropImage %></button>
+            </form>
+          </div>
+          <% End If 'bolNotFound = True %>
+          <% End If 'Request("bolCrop") %>
         </div>
-        <!--wrap-pane-->
-        <div class="alert alert-warning">
-          <p>N.B. l'immagine originale è salvata sul server del sito e non verrà modificata: tutte le operazioni di ritaglio e aumento carta avvengono su copie dell'originale. </p>
-        </div>
-        <div class="text-center">
-          <form action="<%= ThisPage() %>" method="post" onSubmit="return checkCoords();">
-            <input type="hidden" name="PageID" id="PageID" value="<%= PageID %>" />
-            <input type="hidden" name="BannerID" id="BannerID" value="<%= BannerID %>" />
-            <input type="hidden" name="ModuloID" id="ModuloID" value="<%= ModuloID %>" />
-            <input type="hidden" name="FotoID" id="FotoID" value="<%= FotoID %>" />
-            <input type="hidden" name="FotoGruppoSel" value="<%= FotoGruppoSel %>">
-            <input type="hidden" name="PercImgDest" id="PercImgDest" value="<%= PercImgDest %>" />
-            <input type="hidden" name="PercImgOrig" id="PercImgOrig" value="<%= PercImgOrig %>" />
-            <input type="hidden" name="FotoOrig" id="FotoOrig" value="<%= FotoOrig %>" />
-            <input type="hidden" name="Paramback" id="Paramback" value="<%= Paramback %>" />
-            <input type="hidden" name="bolCrop" id="bolCrop" value="1" />
-            <input type="hidden" name="CropSize" id="CropSize" value="<%= CropSize %>" />
-            <input type="hidden" id="x" name="x" />
-            <input type="hidden" id="y" name="y" />
-            <input type="hidden" id="w" name="w" />
-            <input type="hidden" id="h" name="h" />
-            <br>
-            <button type="button" onclick="goToURL('parent','/easyAdmin/media/FotoAggiungiCarta.asp?ModuloID=<%= ModuloID %>&PageID=<%= PageID %>&FotoID=<%= FotoID %>&CropSize=<%= CropSize %><%''= paramback %>');return false;" class=" btn btn-secondary"><%= etiResizeCanvas %></button>
-            &nbsp;&nbsp;&nbsp;&nbsp;<button type="submit" class=" btn btn-primary"><%= etiCropImage %></button>
-          </form>
-        </div>
-        <% End If 'bolNotFound = True %>
-        <% End If 'Request("bolCrop") %>
-      </div>
+      <%
+      End If    'errore = 0
+      %>
       <!-- content --> 
       <!-- InstanceEndEditable --> </div>
     <!-- //contenuto -->

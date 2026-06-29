@@ -58,15 +58,15 @@ function buildTableTermini(parsedTermini) {
   // Costruzione tabella termini
   for (i = 0; i < parsedTermini.length; i++) {
     contentTermini +=
-      "<tr style='display: block;' id='termine_" +
+      "<tr id='termine_" +
       parsedTermini[i].id_termine +
-      "'><td style='display: flex;'><div style='width: 100%; display: flex;'><input class='form-control form-control-sm' type='text' value='" +
+      "'><td><input class='form-control form-control-sm' type='text' value='" +
       parsedTermini[i].termine +
-      "'readonly /></div><div class='p-1' id=btnDelTerm_" +
+      "'readonly /></div><td><button type='button' class='btn p-1' id=btnDelTerm_" +
       parsedTermini[i].id_termine +
       "><i class='bi bi-trash text-danger' onClick=deleteItem('termine'," +
       parsedTermini[i].id_termine +
-      ")></i></div></td></tr>";
+      ")></i></button></td></td></tr>";
   }
 
   $("#tbodyTermini").prepend(contentTermini);
@@ -91,11 +91,11 @@ function buildTableEccezioni(parsedEccezioni) {
     contentEccezioni +=
       "<td><input class='form-control form-control-sm eccezioneRes' type='text' value='" +
       parsedEccezioni[i].res_eccezione +
-      "' readonly/></td><td><div id=btnDelEcc_" +
+      "' readonly/></td><td><button type='button' class='btn p-1' id=btnDelEcc_" +
       parsedEccezioni[i].id_eccezione +
       "><i class='bi bi-trash text-danger' onClick=deleteItem('eccezione'," +
       parsedEccezioni[i].id_eccezione +
-      ")></i></td></tr>";
+      ")></i></button></td></tr>";
   }
 
   $("#tbodyEccezioni").prepend(contentEccezioni);
@@ -322,7 +322,12 @@ function addTerminiEccezioni() {
         }
       });
 
-      if (arrayTermini.length == 0 && arrayEccezioni.length == 0 && arrDelTermini.length == 0 && arrDelEccezioni.length == 0) {
+      if (
+        arrayTermini.length == 0 &&
+        arrayEccezioni.length == 0 &&
+        arrDelTermini.length == 0 &&
+        arrDelEccezioni.length == 0
+      ) {
         $("#loaderIconTermEcc").hide();
         alert("Aggiungere un nuovo termine o una nuova eccezione");
       } else {
@@ -400,13 +405,13 @@ function addRowTermine() {
   var contentTermini = "";
 
   contentTermini =
-    "<tr style='display: block;' id='newTermine_" +
+    "<tr id='newTermine_" +
     newTermineId +
-    "'><td style='display: flex;'><div style='width: 100%; display: flex;'><input class='termine' type='text' value=''/></div><div type='button' id=btnDelTerm_" +
+    "'><td><input class='termine form-control form-control-sm me-1' type='text' value=''></td><td><button type='button' id='btnDelTerm_" +
     newTermineId +
-    "><i class='bi bi-trash text-danger' onClick=deleteItem('newTermine'," +
+    "' class='btn p-1'><i class='bi bi-trash text-danger' onClick=deleteItem('newTermine'," +
     newTermineId +
-    ")></i></div></td></tr>";
+    ")></i></button></td></tr>";
 
   $("#tbodyTermini").prepend(contentTermini);
   newTermineId++;
@@ -417,14 +422,14 @@ function addRowEccezione() {
   var contentEccezioni = "";
 
   contentEccezioni +=
-    "<tr style='display: block;' id='newEccezione_" +
+    "<tr id='newEccezione_" +
     newEccezioneId +
-    "' ><td style='display: flex;'><div style='width: 50%; display: flex;'><input class='eccezione' type='text' value=''/></div>";
+    "' ><td><input class='form-control form-control-sm eccezione me-1' type='text' value=''/></td>";
 
   contentEccezioni +=
-    "<div style='width: 50%; display: flex;'><input class='eccezioneRes' id='' type='text' value=''/></div> <button type='button' id=btnDelEcc_" +
+    "<td><input class='form-control form-control-sm eccezioneRes me-1' id='' type='text' value=''/></td> <td><button type='button' id='btnDelEcc_" +
     newEccezioneId +
-    " class='btn btnDel'><i class='bi bi-trash text-danger' onClick=deleteItem('newEccezione'," +
+    "' class='btn p-1'><i class='bi bi-trash text-danger' onClick=deleteItem('newEccezione'," +
     newEccezioneId +
     ")></i></button></td></tr>";
 

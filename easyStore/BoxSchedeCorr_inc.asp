@@ -2,7 +2,7 @@
 'If Trim(SchCorrelate)<>"" AND opzSchedeCorrelate=true Then
 Dim stringa
 If opzSchedeCorrelate=true Then
-	BoxStile = ""
+	BoxStile = "boxsquare"
 	'BoxOffset = 12\(opzStoreAttivaCarouselMin)
 	BoxOffset = 4
 	BoxMax = BoxOffset * 2

@@ -65,7 +65,7 @@ TabSel = 4		'Proprietà avanzate
                 <td  ><input name="Evid<%= i %>_list" type="text" id="Evid<%= i %>_list" value="<%= rs("Evid"&i&"_list") %>" size="2" /></td>
                 <td  align="left"><input name="escludi" type="checkbox" id="escludi" title="escludi dalla selezione" value="1" data-bs-toggle="tooltip"></td>
                 <td  align="left"><strong><%= rs("PageID") %>&nbsp;</strong></td>
-                <td  ><a href="/easyPages/Page.asp?PageID=<%= rs("PageID") %>" target="_blank"><%= rs("MenuTit"& LangAreaPred) %></a></td>
+                <td  ><a href="/easyPages/Page.asp?pageid=<%= rs("PageID") %>" target="_blank"><%= rs("MenuTit"& LangAreaPred) %></a></td>
                 <td align="center" ><input name="PageID" type="hidden" value="<%= rs("PageID") %>" />
                   <input name="campo" type="hidden" value="<%= "Evid" & i %>" />
                   <button class="btn btn-sm btn-primary" type="submit">ok</button></td>
@@ -107,7 +107,7 @@ TabSel = 4		'Proprietà avanzate
                 <td  ><input name="Evid<%= i %>_list" type="text" id="Evid<%= i %>_list" value="<%= rs("Evid"&i&"_list") %>" size="2" /></td>
                 <td  align="left"><input name="escludi" type="checkbox" id="escludi" title="escludi dalla selezione" value="1" data-bs-toggle="tooltip"></td>
                 <td  align="left"><strong><%= rs("PageID") %>&nbsp;</strong></td>
-                <td  ><a href="/easyPages/Page.asp?PageID=<%= rs("PageID") %>" target="_blank"><%= rs("MenuTit"& LangAreaPred) %></a></td>
+                <td  ><a href="/easyPages/Page.asp?pageid=<%= rs("PageID") %>" target="_blank"><%= rs("MenuTit"& LangAreaPred) %></a></td>
                 <td align="center" ><input name="PageID" type="hidden" value="<%= rs("PageID") %>" />
                   <input name="campo" type="hidden" value="<%= "Evid" & i %>" />
                   <button class="btn btn-sm btn-primary" type="submit">ok</button></td>

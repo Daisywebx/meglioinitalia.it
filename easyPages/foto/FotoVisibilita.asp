@@ -48,13 +48,13 @@ If BannerID>0 Then
 	If tipoUtente=999 Then
 		backpage = "/easyAdmin/animazioni/BannerMod.asp?FotoExtraID=" & FotoExtraID & ParamBack 
 	Else
-		backPage = "/easyPages/foto/CoverMod.asp?PageID=" & pagNewsHome
+		backPage = "/easyPages/foto/CoverMod.asp?pageid=" & pagNewsHome
 	End If
 Else
 	If FotoGruppoSel = 9 Then
 		backpage = "/easyPages/AccordionMod.asp?" & TblRifID & "=" & eval(TblRifID) & ParamBack 
 	Else
-		backpage = "/easyPages/Foto/FotoMod.asp?PageID="& PageID &"&FotoGruppoSel="& FotoGruppoSel & ParamBack 
+		backpage = "/easyPages/Foto/FotoMod.asp?pageid="& PageID &"&FotoGruppoSel="& FotoGruppoSel & ParamBack 
 	End If
 End If
 

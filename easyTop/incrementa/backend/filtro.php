@@ -17,20 +17,16 @@ require_once $_SERVER['DOCUMENT_ROOT'] . '/easyAdmin-php/init.php';
 require_once $pathSysfile . "dashboard/dashboard_init.php";
 require_once $pathSysfile . 'dbConn.php';
 
-use App\AutoLoader;
-
-$autoloader = new AutoLoader;
-
 $autoloader->ClassLoader("Utility", "AldClDb");
 
 $Db = new AldClDb($conn);
 
-$action = (empty($_POST['action'])) ? "0" : $_POST['action'];
-$preset = (empty($_POST['presetNome'])) ? "0" : $_POST['presetNome'];
-$presetCopia = (empty($_POST['copiaPresetNome'])) ? "0" : $_POST['copiaPresetNome'];
-$presetID = (empty($_POST['presetID'])) ? "0" : $_POST['presetID'];
-$allPresetCheck = (empty($_POST['allPresetCheck'])) ? "0" : json_decode($_POST['allPresetCheck']);
-$stringSEO = (empty($_POST['arrStringhe'])) ? "0" : json_decode($_POST['arrStringhe']); // Array criteri in stringa
+$action = $Frm::fncVerify($_POST["action"] ?? null, "");
+$preset = $Frm::fncVerify($_POST["presetNome"] ?? null, "0");
+$presetCopia = $Frm::fncVerify($_POST["copiaPresetNome"] ?? null, "");
+$presetID = $Frm::fncVerify($_POST["presetID"] ?? null, "");
+$allPresetCheck = json_decode($Frm::fncVerify($_POST["allPresetCheck"] ?? null, "0"));
+$stringSEO =  json_decode($Frm::fncVerify($_POST["arrStringhe"] ?? null, "0")); // Array criteri in stringa
 
 if ($stringSEO != "0") {
     foreach ($stringSEO as $key => $criterio) {
@@ -127,26 +123,46 @@ switch ($action) {
             // Filtro eccezioni - ciclo i criteri e li modifico a  seconda delle eccezioni. Faccio l'insert update con le righe modificate
             if ($res_queryEccezioni) {
 
+                $tempArrCriteriNome = array();
+
+                foreach ($arrCriteri as $criterio) {
+                    array_push($tempArrCriteriNome, $criterio['CriterioNome']);
+                }
+
+
                 foreach ($res_queryEccezioni as $e) {
 
                     foreach ($arrCriteri as $criterio) {
 
-                        $pattern = '/\b(' . $e['eccezione'] . ')\b/i'; // spazio + parola + spazio, rimuovo solo i matchdi parole per intero
+                        $pattern = '/\b(' . $e['eccezione'] . ')\b/i'; // spazio + parola + spazio, rimuovo solo i matchn di parole per intero
                         //$pattern = '/' . $rowEccezioni['eccezione'] . '\s/'; // Parola + spazio (\s)
 
                         // Se la parola nella stringa è nella tabella delle eccezioni
                         if (preg_match($pattern, $criterio['CriterioNome'])) {
-                            // Sostituisco la parola con la sua eccezione
-                            array_push($arrCriteriUpd, $criterio['CriterioID']);
-                            $arrCriteri[$criterio['CriterioID']]['CriterioNome'] = preg_replace($pattern, $e['res_eccezione'] . ' ', $criterio['CriterioNome']);
+
+                            $newCriterio = preg_replace($pattern, $e['res_eccezione'], $criterio['CriterioNome']);
+
+                            if (in_array($newCriterio, $tempArrCriteriNome) == true) {
+                                array_push($arrCriteriDel, $criterio['CriterioID']);
+                            } else {
+                                // Sostituisco la parola con la sua eccezione
+                                array_push($arrCriteriUpd, $criterio['CriterioID']);
+                                $arrCriteri[$criterio['CriterioID']]['CriterioNome'] = preg_replace($pattern, $e['res_eccezione'] . ' ', $criterio['CriterioNome']);
+                            }
                         } else {
                             // Pattern per riconoscere la parola alla fine di una stringa
                             $pattern = '/' . $e['eccezione'] . '$/';
 
                             if (preg_match($pattern, $criterio['CriterioNome'])) {
-                                array_push($arrCriteriUpd, $criterio['CriterioID']);
 
-                                $arrCriteri[$criterio['CriterioID']]['CriterioNome'] = preg_replace($pattern, $e['res_eccezione'] . ' ', $criterio['CriterioNome']);
+                                $newCriterio = preg_replace($pattern, $e['res_eccezione'], $criterio['CriterioNome']);
+
+                                if (in_array($newCriterio, $tempArrCriteriNome)) {
+                                    array_push($arrCriteriDel, $criterio['CriterioID']);
+                                } else {
+                                    array_push($arrCriteriUpd, $criterio['CriterioID']);
+                                    $arrCriteri[$criterio['CriterioID']]['CriterioNome'] = preg_replace($pattern, $e['res_eccezione'] . ' ', $criterio['CriterioNome']);
+                                }
                             }
                         }
                     }
@@ -174,6 +190,8 @@ switch ($action) {
             }
 
             $queryUpdate .= " ELSE CriterioNome END";
+
+            //echo $queryUpdate;
 
             $res = $Db->php_Alder_setDbData($queryUpdate);
 

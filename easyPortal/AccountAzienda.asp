@@ -166,7 +166,7 @@ Set rs = Nothing
     <% End If %>
   </ul>-->
 </div>         
-          <form  method="POST" action="/easyPortal/ePAgg.asp" id="FrmDati" name="FrmDati">
+          <form  method="POST" action="/easyPortal/ePSchedaAgg.asp" id="FrmDati" name="FrmDati">
            <div class="no-table-xs">
               <table class="table">
                 <tr>
